@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Warna & Bentuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<script src="../shared/siapsedia.js"></script>
+<style>
+/* IDEA: dengar/baca arahan → tekan bentuk yang betul daripada 6 pilihan.
+   Pusingan 1–4 warna, 5–8 bentuk, 9–12 warna + bentuk. Petunjuk visual kecil untuk yang belum membaca.
+   (susun atur asas, butang & jalur dari ../shared/surih.css) */
+.ask{display:flex;align-items:center;justify-content:center;gap:12px;min-height:72px;font:800 clamp(22px,4vw,28px)/1.2 "Baloo 2",sans-serif;color:var(--paperInk);text-align:center;margin:4px 0}
+.cue{flex:none;width:56px;height:56px;border-radius:14px;background:#eef3f9;display:grid;place-items:center}
+.cue svg{width:44px;height:44px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:6px}
+.sh{aspect-ratio:1;min-height:56px;border:0;border-radius:20px;background:#f4f7fb;cursor:pointer;display:grid;place-items:center;padding:8%}
+.sh svg{width:100%;height:100%}
+.sh:active{transform:scale(.96)}
+.sh:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.sh.ok{background:#dff6e8;box-shadow:0 0 0 5px var(--leaf)}
+.sh.no{animation:shake .4s}
+.sh.hint{box-shadow:0 0 0 5px var(--sun);animation:pulse 1s infinite}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.sh.no,.sh.hint{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a class="home" id="home" href="../index.html">🏠</a><h1 id="title">Warna & Bentuk</h1></div>
+  <div class="score">
+    <div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div>
+    <span class="pill" id="total"></span>
+  </div>
+</header>
+<main>
+  <section class="card" id="card">
+    <div class="ask"><span class="cue" id="cue" aria-hidden="true"></span><span id="ask"></span></div>
+    <div class="grid" id="grid" role="group"></div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+  <aside class="side">
+    <div class="btns">
+      <button class="btn" id="say"></button><button class="btn" id="again"></button>
+      <button class="btn" id="prev"></button><button class="btn go" id="next"></button>
+    </div>
+  </aside>
+</main>
+<div class="stripWrap"><nav class="strip" id="strip"></nav><p class="note" id="note"></p></div>
+
+<script>
+{
+/* Modul Warna & Bentuk — 12 pusingan tetap (sasaran tetap, susunan & pengacau rawak).
+   Arahan setiap pusingan juga boleh dirakam: audio/<bahasa>/<arahan>.m4a (lihat senarai rakaman). */
+const COL={merah:["#ef4444","red"],biru:["#3b82f6","blue"],kuning:["#facc15","yellow"],hijau:["#22c55e","green"],ungu:["#a855f7","purple"]};
+const SHP={bulatan:"circle","segi tiga":"triangle","segi empat":"square",bintang:"star",hati:"heart"};
+const SVG={
+  bulatan:c=>`<circle cx="50" cy="50" r="40" fill="${c}"/>`,
+  "segi tiga":c=>`<polygon points="50,10 92,88 8,88" fill="${c}"/>`,
+  "segi empat":c=>`<rect x="14" y="14" width="72" height="72" rx="6" fill="${c}"/>`,
+  bintang:c=>`<polygon points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="${c}"/>`,
+  hati:c=>`<path d="M50 88C10 60 4 30 26 18C38 12 48 20 50 28C52 20 62 12 74 18C96 30 90 60 50 88Z" fill="${c}"/>`
+};
+const svg=(s,c,stroke="#14263b")=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="${stroke}" stroke-width="3" stroke-linejoin="round">${SVG[s](c)}</g></svg>`;
+// [jenis, bentuk, warna]  jenis: c = warna sahaja, s = bentuk sahaja, b = kedua-duanya
+const R=[["c",null,"merah"],["c",null,"biru"],["c",null,"kuning"],["c",null,"hijau"],
+         ["s","bulatan",null],["s","segi tiga",null],["s","segi empat",null],["s","bintang",null],
+         ["b","bulatan","biru"],["b","segi tiga","merah"],["b","segi empat","kuning"],["b","bintang","hijau"]];
+const TX={
+  ms:{title:"Warna & Bentuk",say:"🔊 Dengar",again:"🔁 Ulang",prev:"◀ Sebelum",next:"Seterusnya ▶",
+    ask:([k,s,c])=>k==="c"?`Tekan yang berwarna ${c}`:k==="s"?`Tekan bentuk ${s}`:`Tekan ${s} ${c}`,
+    name:(s,c)=>`${s} ${c}`,wrong:"Cuba lagi. Dengar arahan sekali lagi 🙂",hint:"Cari yang bercahaya ✨",
+    good:n=>`Betul! ${n}! 👍`,note:"Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",
+    aHome:"Menu utama",aLang:"Bahasa",aCard:"Arahan dan pilihan",aStrip:"Pilih pusingan",round:"Pusingan",stars:"bintang"},
+  en:{title:"Colours & Shapes",say:"🔊 Listen",again:"🔁 Again",prev:"◀ Back",next:"Next ▶",
+    ask:([k,s,c])=>k==="c"?`Tap the ${COL[c][1]} one`:k==="s"?`Tap the ${SHP[s]}`:`Tap the ${COL[c][1]} ${SHP[s]}`,
+    name:(s,c)=>`${COL[c][1]} ${SHP[s]}`,wrong:"Try again. Listen once more 🙂",hint:"Find the glowing one ✨",
+    good:n=>`Yes! ${n}! 👍`,note:"Stars and language choice are saved on this device only.",
+    aHome:"Home",aLang:"Language",aCard:"Instruction and choices",aStrip:"Choose a round",round:"Round",stars:"stars"}
+};
+const $=id=>document.getElementById(id);
+const SK=SiapSedia.keys.warna,N=R.length,CS=Object.keys(COL),SS=Object.keys(SHP);
+let lang=SiapSedia.getLang(),idx=0,items=[],mistakes=0,done=false;
+let store=SiapSedia.readJSON(SK);if(!store||typeof store!=="object")store={};
+if(!store.N||typeof store.N!=="object")store.N={};
+const tx=()=>TX[lang];
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const msg=t=>$("msg").textContent=t;
+const ask=()=>tx().ask(R[idx]);
+const say=()=>SiapSedia.speakSeq([[ask(),0,SiapSedia.clip(lang,ask())]],lang);
+// Betul jika padan dengan apa yang diminta (warna, bentuk, atau kedua-duanya)
+const isAns=([s,c])=>{const [k,ts,tc]=R[idx];return (k!=="s"||s===ts)&&(k!=="c"||c===tc)&&(k!=="b"||(s===ts&&c===tc))};
+
+function build(){
+  const [k,ts,tc]=R[idx],out=[];
+  const s0=ts||pick(SS),c0=tc||pick(CS);out.push([s0,c0]);
+  if(k==="c")while(out.length<6)out.push([pick(SS),pick(CS.filter(c=>c!==tc))]);
+  else if(k==="s")while(out.length<6)out.push([pick(SS.filter(s=>s!==ts)),pick(CS)]);
+  else{ // pengacau yang berkongsi warna ATAU bentuk, supaya kedua-dua perkataan perlu didengar
+    const oc=shuffle(CS.filter(c=>c!==tc)),os=shuffle(SS.filter(s=>s!==ts));
+    out.push([ts,oc[0]],[ts,oc[1]],[os[0],tc],[os[1],tc],[os[2],oc[2]]);
+  }
+  return shuffle(out);
+}
+function load(i){
+  SiapSedia.stopSpeech();idx=(i+N)%N;mistakes=0;done=false;items=build();
+  SiapSedia.preload([SiapSedia.clip(lang,ask())]);
+  const [k,ts,tc]=R[idx];
+  $("cue").innerHTML=k==="c"?svg("bulatan",COL[tc][0],"none"):k==="s"?svg(ts,"#ffffff","#7a8aa0"):svg(ts,COL[tc][0]);
+  $("ask").textContent=ask();
+  $("grid").innerHTML=items.map(([s,c],j)=>`<button class="sh" data-j="${j}" aria-label="${tx().name(s,c)}">${svg(s,COL[c][0])}</button>`).join("");
+  msg("");renderStrip();
+  const st=$("strip"),b=st.children[idx];
+  if(b){const br=b.getBoundingClientRect(),sr=st.getBoundingClientRect();st.scrollBy({left:br.left+br.width/2-(sr.left+sr.width/2),behavior:reduced()?"auto":"smooth"})}
+}
+function answer(b){
+  if(done)return;
+  document.querySelectorAll(".sh.hint").forEach(x=>x.classList.remove("hint"));
+  const it=items[+b.dataset.j];
+  if(isAns(it)){
+    done=true;b.classList.add("ok");const st=mistakes===0?3:mistakes===1?2:1;
+    store.N[idx]=Math.max(store.N[idx]||0,st);SiapSedia.writeJSON(SK,store);
+    const n=tx().name(it[0],it[1]);msg(tx().good(n)+" "+"⭐".repeat(st));SiapSedia.speak(n,lang);renderStrip();renderTotal();
+  }else{
+    mistakes++;b.classList.remove("no");void b.offsetWidth;b.classList.add("no");
+    if(mistakes>=2){const j=items.findIndex(isAns);document.querySelector(`.sh[data-j="${j}"]`).classList.add("hint");msg(tx().hint)}
+    else{msg(tx().wrong);say()}
+  }
+}
+function renderStrip(){
+  const t=tx();let h="";
+  for(let i=0;i<N;i++){const s=store.N[i]||0;h+=`<button data-i="${i}" ${i===idx?'aria-current="true"':''} aria-label="${t.round} ${i+1}${s?", "+s+" "+t.stars:""}">${i+1}<small>${"★".repeat(s)}</small></button>`}
+  $("strip").innerHTML=h;
+}
+function renderTotal(){let s=0;for(const k in store.N)s+=+store.N[k]||0;$("total").textContent=`⭐ ${s} / ${N*3}`}
+function applyLang(){
+  const t=tx();document.documentElement.lang=lang;document.title=t.title;$("title").textContent=t.title;
+  for(const id of ["say","again","prev","next","note"])$(id).textContent=t[id];
+  $("home").setAttribute("aria-label",t.aHome);$("langGrp").setAttribute("aria-label",t.aLang);$("card").setAttribute("aria-label",t.aCard);$("strip").setAttribute("aria-label",t.aStrip);
+  $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
+}
+// Tukar bahasa: arahan & label bertukar, susunan bentuk kekal
+function setLang(l){
+  lang=l;SiapSedia.setLang(l);applyLang();$("ask").textContent=ask();renderStrip();
+  document.querySelectorAll(".sh").forEach(b=>{const [s,c]=items[+b.dataset.j];b.setAttribute("aria-label",tx().name(s,c))});
+  SiapSedia.preload([SiapSedia.clip(lang,ask())]);
+}
+
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".sh");if(b)answer(b)});
+$("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(+b.dataset.i)});
+$("say").onclick=say;
+$("again").onclick=()=>load(idx);
+$("prev").onclick=()=>load(idx-1);$("next").onclick=()=>load(idx+1);
+$("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")load(idx+1);if(e.key==="ArrowLeft")load(idx-1)});
+try{speechSynthesis.getVoices()}catch(e){}
+applyLang();renderTotal();load(0);
+}
+</script>
+</body>
+</html>
