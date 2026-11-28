@@ -50,6 +50,9 @@ SiapSedia.surih({
   glyph:i=>GL[i],
   card:(i,l)=>({pic:i<1?OBJ[0]:`<span class="many">${`<i>${OBJ[i]}</i>`.repeat(i)}</span>`,word:NAMES[l][i]}),
   say:(i,l)=>NAMES[l][i],
+  // Rakaman dikongsi (jika ada): audio/<bahasa>/tiga … — sama dengan Kira & Padan
+  clips:(i,l)=>[SiapSedia.clip(l,NAMES[l][i])],
+  sayItems:(i,l)=>[[NAMES[l][i],0,SiapSedia.clip(l,NAMES[l][i])]],
   tx:{
     ms:{title:"Surih Nombor",item:"nombor",Item:"Nombor"},
     en:{title:"Trace Numbers",item:"number",Item:"Number"}

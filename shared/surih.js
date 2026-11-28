@@ -282,6 +282,7 @@ function applyLang(){
 function setLang(l){
   lang=l;SiapSedia.setLang(l);
   applyLang();updWord();renderStrip();if(!done)msg(tx().start(tx().item,ch()));
+  if(cfg.clips)SiapSedia.preload(cfg.clips(idx,lang)); // rakaman bahasa baharu
 }
 
 /* ---------- Butang ---------- */

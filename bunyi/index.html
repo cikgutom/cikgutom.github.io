@@ -94,10 +94,14 @@ const tx=()=>TX[lang],W=()=>WORDS[lang][idx],L=()=>ABC[idx];
 const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const msg=t=>$("msg").textContent=t;
-const say=t=>SiapSedia.speak(t,lang);
+// Rakaman dikongsi (jika ada): audio/<bahasa>/<perkataan>, huruf-a, untuk/for — jika tiada, suara mesin
+const C=t=>SiapSedia.clip(lang,t);
+const sayWord=()=>SiapSedia.speakSeq([[W()[0],0,C(W()[0])]],lang);
+const sayFull=()=>SiapSedia.speakSeq([[L(),250,C("huruf "+L())],[tx().for,250,C(tx().for)],[W()[0],0,C(W()[0])]],lang);
 
 function load(i){
   SiapSedia.stopSpeech();idx=(i+N)%N;mistakes=0;done=false;
+  SiapSedia.preload([C(W()[0]),C("huruf "+L()),C(tx().for)]);
   const others=shuffle([...ABC].filter(c=>c!==L()));opts=shuffle([L(),others[0],others[1]]);
   render();renderStrip();
   const st=$("strip"),b=st.children[idx];
@@ -117,11 +121,11 @@ function answer(b){
     done=true;b.classList.add("ok");const g=$("gap");g.textContent=L();g.classList.add("on");
     const st=mistakes===0?3:mistakes===1?2:1;
     store[lang][L()]=Math.max(store[lang][L()]||0,st);SiapSedia.writeJSON(SK,store);
-    msg(tx().good(L(),W()[0])+" "+"⭐".repeat(st));say(`${L()} ${tx().for} ${W()[0]}`);renderStrip();renderTotal();
+    msg(tx().good(L(),W()[0])+" "+"⭐".repeat(st));sayFull();renderStrip();renderTotal();
   }else{
     mistakes++;b.classList.remove("no");void b.offsetWidth;b.classList.add("no");
     if(mistakes>=2){const h=[...document.querySelectorAll(".tile")].find(x=>x.dataset.c===L());if(h)h.classList.add("hint");msg(tx().hint)}
-    else{msg(tx().wrong);say(W()[0])}
+    else{msg(tx().wrong);sayWord()}
   }
 }
 function renderStrip(){
@@ -142,7 +146,7 @@ function setLang(l){lang=l;SiapSedia.setLang(l);applyLang();renderTotal();load(i
 
 $("tiles").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)answer(b)});
 $("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(+b.dataset.i)});
-$("say").onclick=()=>say(W()[0]);
+$("say").onclick=sayWord;
 $("again").onclick=()=>load(idx);
 $("prev").onclick=()=>load(idx-1);$("next").onclick=()=>load(idx+1);
 $("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");

@@ -95,6 +95,9 @@ SiapSedia.surih({
   card:(i,l)=>({pic:WORDS[l][i][1],word:FOR[l]+" "+WORDS[l][i][0]}),
   // Huruf besar supaya suara EN tak baca "a" sebagai kata sendi
   say:(i,l)=>`${ABC[i]} ${FOR[l]} ${WORDS[l][i][0]}`,
+  // Rakaman dikongsi (jika ada): audio/<bahasa>/huruf-a, untuk/for, ayam … — jika tiada, suara mesin
+  clips:(i,l)=>[SiapSedia.clip(l,"huruf "+ABC[i]),SiapSedia.clip(l,FOR[l]),SiapSedia.clip(l,WORDS[l][i][0])],
+  sayItems:(i,l)=>[[ABC[i],250,SiapSedia.clip(l,"huruf "+ABC[i])],[FOR[l],250,SiapSedia.clip(l,FOR[l])],[WORDS[l][i][0],0,SiapSedia.clip(l,WORDS[l][i][0])]],
   tx:{
     ms:{title:"Surih Huruf ABC",item:"huruf",Item:"Huruf",aMode:"Jenis huruf"},
     en:{title:"Trace the ABC",item:"letter",Item:"Letter",aMode:"Letter type"}

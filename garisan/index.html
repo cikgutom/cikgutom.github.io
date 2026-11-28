@@ -51,6 +51,9 @@ SiapSedia.surih({
   glyph:i=>P[i][4],
   card:(i,l)=>({pic:P[i][1],word:l==="en"?P[i][3]:P[i][2]}),
   say:(i,l)=>l==="en"?P[i][3]:P[i][2],
+  // Rakaman dikongsi (jika ada): audio/<bahasa>/garis-tegak …
+  clips:(i,l)=>[SiapSedia.clip(l,l==="en"?P[i][3]:P[i][2])],
+  sayItems:(i,l)=>{const n=l==="en"?P[i][3]:P[i][2];return [[n,0,SiapSedia.clip(l,n)]]},
   tx:{
     ms:{title:"Garisan Asas",item:"garisan",Item:"Garisan",start:()=>"Ikut anak panah dengan jari kamu!",retry:()=>"Cuba lagi! Ikut anak panah."},
     en:{title:"Warm-up Lines",item:"line",Item:"Line",start:()=>"Follow the arrows with your finger!",retry:()=>"Try again! Follow the arrows."}
