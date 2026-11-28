@@ -1,0 +1,17 @@
+{
+  "name": "SiapSedia Tahun 1",
+  "short_name": "SiapSedia",
+  "description": "Latihan huruf, nombor dan suku kata untuk kanak-kanak prasekolah dan Tahun 1.",
+  "lang": "ms",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2f9bdc",
+  "theme_color": "#2f9bdc",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

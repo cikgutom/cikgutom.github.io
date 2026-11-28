@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Surih Nombor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/surih.js"></script>
+</head>
+<body>
+<script>
+{
+/* Modul Surih Nombor 0–10 — hanya data. Enjin: ../shared/surih.js
+   Kad contoh: nombor + perkataan nombor + objek untuk dikira. */
+const NAMES={
+  ms:["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh"],
+  en:["zero","one","two","three","four","five","six","seven","eight","nine","ten"]
+};
+// Objek untuk dikira (sama untuk kedua-dua bahasa). 0 = bakul kosong.
+const OBJ=["🧺","🐘","🐱","🐟","🍎","🦆","🎈","🐞","🍓","🌸","🚗"];
+
+/* Garisan setiap nombor, ikut urutan tulisan. Perlu disemak guru. */
+const {T,B,ln,ar,cat}=SiapSedia.path;
+const GL=[
+  [ar(.5,.45,.18,.3,-90,-450)],                                              // 0: dari atas, lawan jam
+  [cat(ln(.38,.27,.5,T),ln(.5,T,.5,B))],                                     // 1: serong naik, terus turun
+  [cat(ar(.5,.31,.17,.16,-160,30),ln(.647,.39,.3,B),ln(.3,B,.72,B))],         // 2
+  [cat(ar(.5,.3,.16,.15,-160,90),ar(.5,.6,.18,.15,-90,160))],                // 3: dua lengkok
+  [cat(ln(.6,T,.28,.58),ln(.28,.58,.74,.58)),ln(.6,T,.6,B)],                 // 4
+  [cat(ln(.36,T,.36,.46),ar(.5,.58,.18,.17,-135,150)),ln(.36,T,.7,T)],        // 5: badan dulu, topi kemudian
+  [cat(ar(.6,.55,.28,.4,-100,-180),ar(.5,.6,.18,.15,180,540))],              // 6
+  [cat(ln(.3,T,.72,T),ln(.72,T,.42,B))],                                     // 7
+  [cat(ar(.5,.3,.15,.15,-90,-270),ar(.5,.6,.17,.15,-90,270),ar(.5,.3,.15,.15,90,-90))], // 8: S kemudian naik
+  [cat(ar(.5,.32,.17,.17,0,-360),ln(.67,.32,.64,B))],                        // 9: bulatan, kemudian batang
+  [cat(ln(.24,.27,.34,T),ln(.34,T,.34,B)),ar(.62,.45,.16,.3,-90,-450)]       // 10: 1 kemudian 0
+];
+
+SiapSedia.surih({
+  storeKey:SiapSedia.keys.nombor,
+  count:11,
+  label:i=>String(i),
+  glyph:i=>GL[i],
+  card:(i,l)=>({pic:i<1?OBJ[0]:`<span class="many">${`<i>${OBJ[i]}</i>`.repeat(i)}</span>`,word:NAMES[l][i]}),
+  say:(i,l)=>NAMES[l][i],
+  tx:{
+    ms:{title:"Surih Nombor",item:"nombor",Item:"Nombor"},
+    en:{title:"Trace Numbers",item:"number",Item:"Number"}
+  }
+});
+}
+</script>
+</body>
+</html>

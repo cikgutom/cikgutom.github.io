@@ -1,0 +1,42 @@
+/* Gaya enjin surihan dikongsi (huruf, nombor, ...). Perlukan tema.css dahulu.
+   IDEA: buku latihan surih tadika, satu muka surat satu item
+   PICTURE: kad kertas besar dengan item pucat, nombor dan anak panah arah tulisan
+   LAYOUT: kad surih dominan, kad contoh + butang di sisi, jalur pilihan di bawah */
+.score{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);max-width:1100px;margin:0 auto;padding:12px max(4vw,16px)}
+.card{background:var(--paper);border-radius:28px;padding:14px;box-shadow:0 10px 0 var(--band),0 24px 40px rgba(0,0,0,.18);position:relative}
+.stage{position:relative;width:100%;aspect-ratio:1/1;touch-action:none;border-radius:18px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#ink{cursor:crosshair}
+#fx{pointer-events:none}
+.bar{height:12px;background:#e8eef5;border-radius:99px;margin:12px 4px 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--leaf);border-radius:99px;transition:width .2s}
+.msg{min-height:28px;text-align:center;color:var(--paperInk);font:700 17px Nunito,sans-serif;margin:6px 0 2px}
+.side{display:flex;flex-direction:column;gap:16px}
+.word{background:var(--sun);color:var(--paperInk);border-radius:28px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;box-shadow:0 8px 0 var(--sunDk)}
+.pic{font-size:clamp(64px,10vw,96px);line-height:1}
+/* Objek untuk dikira: baris 5 (macam bingkai sepuluh) */
+.pic .many{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:4px;font-size:clamp(22px,3.4vw,32px)}
+.pic .many i{font-style:normal}
+.word b{font:800 clamp(40px,7vw,64px)/1 "Baloo 2",sans-serif;display:block}
+.word span{font:700 20px Nunito,sans-serif}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{border:0;border-radius:18px;min-height:56px;padding:4px 8px;font:800 19px/1.1 "Baloo 2",sans-serif;cursor:pointer;background:#fff;color:var(--paperInk);box-shadow:0 5px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn.go{background:var(--leaf);color:#fff}.btn.check{background:var(--tomato);color:#fff;grid-column:1/-1}
+.btn.show{background:#ffe8d6}
+.btn:focus-visible,.strip button:focus-visible,.sw:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.colors{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.colors small{font-weight:700;margin-right:4px}
+.sw{width:48px;height:48px;border-radius:50%;border:4px solid rgba(255,255,255,.7);cursor:pointer}
+.sw[aria-pressed=true]{border-color:#fff;transform:scale(1.12);box-shadow:0 0 0 3px var(--paperInk)}
+.stripWrap{max-width:1100px;margin:0 auto;padding:8px max(4vw,16px) 28px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}
+.strip button{flex:none;scroll-snap-align:center;min-width:58px;height:70px;padding:0 8px;border:0;border-radius:16px;background:rgba(255,255,255,.92);color:var(--paperInk);font:800 28px/1 "Baloo 2",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.strip button[aria-current=true]{background:var(--sun);box-shadow:0 4px 0 var(--sunDk)}
+.strip small{font-size:11px;letter-spacing:1px;color:var(--sunDk);min-height:13px}
+.strip button[aria-current=true] small{color:var(--paperInk)}
+.note{font-size:13px;opacity:.85;margin:4px 2px 0}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.word{padding:12px 16px}.btns.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.btn{font-size:16px}}
+@media(max-width:420px){.btns.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}

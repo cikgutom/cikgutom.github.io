@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Suku Kata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<script src="../shared/siapsedia.js"></script>
+<style>
+/* IDEA: bina perkataan dengan menekan kepingan suku kata ikut urutan
+   LAYOUT: kad gambar + slot jawapan; kepingan besar + butang di sisi; jalur perkataan di bawah
+   (susun atur asas, butang & jalur dari ../shared/surih.css) */
+.pic{font-size:clamp(96px,18vw,150px);line-height:1.1;text-align:center;margin-top:8px}
+.slots{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.slot{min-width:84px;height:72px;padding:0 12px;border:4px dashed #b9c9db;border-radius:18px;display:grid;place-items:center;font:800 36px/1 "Baloo 2",sans-serif;color:var(--paperInk)}
+.slot.on{border-style:solid;border-color:var(--sunDk);background:var(--sun)}
+.answer{min-height:60px;text-align:center;font:800 clamp(40px,7vw,56px)/1.2 "Baloo 2",sans-serif;color:var(--paperInk);letter-spacing:2px}
+.tiles{display:grid;gap:12px}
+.tile{min-height:84px;border:0;border-radius:22px;background:#fff;color:var(--paperInk);font:800 clamp(32px,6vw,40px)/1 "Baloo 2",sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.18);cursor:pointer}
+.tile:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.tile:disabled{opacity:.25;box-shadow:none;cursor:default}
+.tile:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.tile.no{animation:shake .4s}
+.tile.hint{box-shadow:0 0 0 5px var(--sun),0 6px 0 rgba(0,0,0,.18);animation:pulse 1s infinite}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.strip button{font-size:30px}
+@media(prefers-reduced-motion:reduce){.tile.no,.tile.hint{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a class="home" id="home" href="../index.html">🏠</a><h1 id="title">Suku Kata</h1></div>
+  <div class="score">
+    <div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div>
+    <span class="pill" id="total"></span>
+  </div>
+</header>
+<main>
+  <section class="card" id="card">
+    <div class="pic" id="pic" aria-hidden="true"></div>
+    <div class="slots" id="slots"></div>
+    <div class="answer" id="answer" aria-live="polite"></div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+  <aside class="side">
+    <div class="tiles" id="tiles" role="group"></div>
+    <div class="btns">
+      <button class="btn" id="say"></button><button class="btn" id="again"></button>
+      <button class="btn" id="prev"></button><button class="btn go" id="next"></button>
+    </div>
+  </aside>
+</main>
+<div class="stripWrap"><nav class="strip" id="strip"></nav><p class="note" id="note"></p></div>
+
+<script>
+{
+/* Perkataan, dipecah ikut suku kata dengan "-". Disusun mudah → susah (2 suku kata dahulu).
+   BM: suku kata KV terbuka, ikut susunan awal bacaan Tahun 1.
+   EN: perkataan dipecah ikut syllable (bukan terjemahan perkataan BM). */
+const DATA={
+  ms:[["bu-ku","📘"],["ba-ju","👕"],["bo-la","⚽"],["ku-da","🐴"],["ma-ta","👁️"],["ro-ti","🍞"],["ka-ki","🦶"],["su-su","🥛"],["ke-re-ta","🚗"],["ke-la-pa","🥥"]],
+  en:[["pan-da","🐼"],["ba-by","👶"],["ro-bot","🤖"],["ti-ger","🐯"],["ap-ple","🍎"],["mon-key","🐒"],["pen-cil","✏️"],["rab-bit","🐰"],["ba-na-na","🍌"],["to-ma-to","🍅"]]
+};
+const TX={
+  ms:{title:"Suku Kata",say:"🔊 Dengar",again:"🔁 Ulang",prev:"◀ Sebelum",next:"Seterusnya ▶",
+    start:"Tekan suku kata ikut urutan 👇",good:"Betul! 👍",wrong:"Cuba lagi 🙂",hint:"Cari yang bercahaya ✨",
+    res:["","Siap! Cuba lagi tanpa silap.","Bagus!","Hebat sekali!"],
+    note:"Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",
+    aHome:"Menu utama",aLang:"Bahasa",aCard:"Gambar dan jawapan",aTiles:"Pilihan suku kata",aStrip:"Pilih perkataan",word:"Perkataan",stars:"bintang"},
+  en:{title:"Syllables",say:"🔊 Listen",again:"🔁 Again",prev:"◀ Back",next:"Next ▶",
+    start:"Tap the parts in order 👇",good:"Yes! 👍",wrong:"Try again 🙂",hint:"Find the glowing one ✨",
+    res:["","Done! Try again with no mistakes.","Good job!","Awesome!"],
+    note:"Stars and language choice are saved on this device only.",
+    aHome:"Home",aLang:"Language",aCard:"Picture and answer",aTiles:"Syllable choices",aStrip:"Choose a word",word:"Word",stars:"stars"}
+};
+
+const $=id=>document.getElementById(id);
+const SK=SiapSedia.keys.sukukata;
+let lang=SiapSedia.getLang(),idx=0,parts=[],filled=0,mistakes=0,done=false;
+let store=SiapSedia.readJSON(SK);if(!store||typeof store!=="object")store={};
+for(const l of ["ms","en"])if(!store[l]||typeof store[l]!=="object")store[l]={};
+const list=()=>DATA[lang],tx=()=>TX[lang];
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const msg=t=>$("msg").textContent=t;
+// BM: suku kata dieja tetap, jadi boleh disebut satu-satu. EN: suara mesin kurang tepat untuk
+// suku kata seperti "ple", jadi EN hanya sebut perkataan penuh.
+const sayPart=s=>{if(lang==="ms")SiapSedia.speak(s,"ms",{rate:.7})};
+
+function load(i){
+  idx=(i+list().length)%list().length;
+  const [w,pic]=list()[idx];parts=w.split("-");filled=0;mistakes=0;done=false;
+  const pool=shuffle([...new Set(list().flatMap(x=>x[0].split("-")))].filter(s=>!parts.includes(s)));
+  const tiles=shuffle(parts.concat(pool.slice(0,parts.length===2?2:3)));
+  $("pic").textContent=pic;$("answer").textContent="";
+  $("slots").innerHTML=parts.map(()=>`<span class="slot"></span>`).join("");
+  $("tiles").style.gridTemplateColumns=`repeat(${tiles.length>4?3:2},minmax(0,1fr))`;
+  $("tiles").innerHTML=tiles.map(s=>`<button class="tile" data-s="${s}">${s}</button>`).join("");
+  msg(tx().start);renderStrip();
+  const st=$("strip"),b=st.children[idx];if(b)st.scrollTo({left:b.offsetLeft-st.offsetLeft-st.clientWidth/2+b.offsetWidth/2,behavior:reduced()?"auto":"smooth"});
+}
+function tap(b){
+  if(done||b.disabled)return;
+  document.querySelectorAll(".tile.hint").forEach(t=>t.classList.remove("hint"));
+  if(b.dataset.s===parts[filled]){
+    const slot=$("slots").children[filled];slot.textContent=parts[filled];slot.classList.add("on");
+    b.disabled=true;filled++;sayPart(b.dataset.s);
+    if(filled===parts.length)complete();else msg(tx().good);
+  }else{
+    mistakes++;b.classList.remove("no");void b.offsetWidth;b.classList.add("no");
+    if(mistakes>=2){const h=[...document.querySelectorAll(".tile")].find(t=>!t.disabled&&t.dataset.s===parts[filled]);if(h)h.classList.add("hint");msg(tx().hint)}
+    else msg(tx().wrong);
+  }
+}
+function complete(){
+  done=true;const word=parts.join(""),st=mistakes===0?3:mistakes<=2?2:1;
+  store[lang][idx]=Math.max(store[lang][idx]||0,st);SiapSedia.writeJSON(SK,store);
+  $("answer").textContent=word;msg(tx().res[st]+" "+"⭐".repeat(st));
+  SiapSedia.speak(word,lang,{queue:true});renderStrip();renderTotal();
+}
+function renderStrip(){
+  const t=tx();
+  $("strip").innerHTML=list().map(([,pic],i)=>{const s=store[lang][i]||0;return `<button data-i="${i}" ${i===idx?'aria-current="true"':''} aria-label="${t.word} ${i+1}${s?", "+s+" "+t.stars:""}">${pic}<small>${"★".repeat(s)}</small></button>`}).join("");
+}
+function renderTotal(){let n=0;for(const k in store[lang])n+=+store[lang][k]||0;$("total").textContent=`⭐ ${n} / ${list().length*3}`}
+function applyLang(){
+  const t=tx();document.documentElement.lang=lang;document.title=t.title;$("title").textContent=t.title;
+  for(const id of ["say","again","prev","next","note"])$(id).textContent=t[id];
+  $("home").setAttribute("aria-label",t.aHome);$("langGrp").setAttribute("aria-label",t.aLang);$("card").setAttribute("aria-label",t.aCard);
+  $("tiles").setAttribute("aria-label",t.aTiles);$("strip").setAttribute("aria-label",t.aStrip);
+  $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
+}
+// Kandungan berbeza ikut bahasa, jadi tukar bahasa = muat semula perkataan pada kedudukan sama.
+function setLang(l){lang=l;SiapSedia.setLang(l);applyLang();renderTotal();load(idx)}
+
+$("tiles").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)tap(b)});
+$("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(+b.dataset.i)});
+$("say").onclick=()=>{const w=parts.join("");SiapSedia.speak(lang==="ms"?parts.join(", ")+". "+w:w,lang,{rate:.75})};
+$("again").onclick=()=>load(idx);
+$("prev").onclick=()=>load(idx-1);$("next").onclick=()=>load(idx+1);
+$("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")load(idx+1);if(e.key==="ArrowLeft")load(idx-1)});
+try{speechSynthesis.getVoices()}catch(e){}
+applyLang();renderTotal();load(0);
+}
+</script>
+</body>
+</html>

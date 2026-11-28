@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Surih Huruf ABC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/surih.js"></script>
+</head>
+<body>
+<script>
+{
+/* Modul Surih Huruf ABC — hanya data. Enjin: ../shared/surih.js */
+const ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const WORDS={
+  ms:[["Ayam","🐔"],["Bola","⚽"],["Cawan","☕"],["Dinosaur","🦕"],["Epal","🍎"],["Feri","⛴️"],["Gajah","🐘"],["Harimau","🐯"],["Ikan","🐟"],["Jam","⏰"],["Kucing","🐱"],["Lebah","🐝"],["Monyet","🐒"],["Nanas","🍍"],["Oren","🍊"],["Pisang","🍌"],["Quran","📖"],["Rama-rama","🦋"],["Sudu","🥄"],["Topi","🎩"],["Ular","🐍"],["Van","🚐"],["Wau","🪁"],["Xilofon","🎶"],["Yoyo","🪀"],["Zirafah","🦒"]],
+  en:[["Apple","🍎"],["Ball","⚽"],["Cat","🐱"],["Dog","🐶"],["Egg","🥚"],["Fish","🐟"],["Goat","🐐"],["Hat","🎩"],["Ice cream","🍦"],["Juice","🧃"],["Kite","🪁"],["Lion","🦁"],["Moon","🌙"],["Nose","👃"],["Owl","🦉"],["Pig","🐷"],["Queen","👑"],["Rabbit","🐰"],["Sun","☀️"],["Tiger","🐯"],["Umbrella","☂️"],["Violin","🎻"],["Whale","🐳"],["Xylophone","🎶"],["Yo-yo","🪀"],["Zebra","🦓"]]
+};
+const FOR={ms:"untuk",en:"for"};
+
+/* Garisan setiap huruf, ikut urutan tulisan. Perlu disemak guru. */
+const {T,X,B,D,ln,ar,cat,dot}=SiapSedia.path;
+const ring=()=>ar(.47,.6,.15,.15,-30,-390);
+const GL={
+  A:[ln(.5,T,.28,B),ln(.5,T,.72,B),ln(.36,.55,.64,.55)],
+  B:[ln(.32,T,.32,B),cat(ln(.32,T,.5,T),ar(.5,.3,.15,.15,-90,90),ln(.5,X,.32,X)),cat(ln(.32,X,.52,X),ar(.52,.6,.16,.15,-90,90),ln(.52,B,.32,B))],
+  C:[ar(.52,.45,.22,.3,-40,-320)],
+  D:[ln(.32,T,.32,B),cat(ln(.32,T,.42,T),ar(.42,.45,.26,.3,-90,90),ln(.42,B,.32,B))],
+  E:[ln(.34,T,.34,B),ln(.34,T,.68,T),ln(.34,X,.62,X),ln(.34,B,.68,B)],
+  F:[ln(.34,T,.34,B),ln(.34,T,.68,T),ln(.34,X,.62,X)],
+  G:[cat(ar(.5,.45,.24,.3,-40,-345),ln(.732,.528,.56,.528))],
+  H:[ln(.3,T,.3,B),ln(.7,T,.7,B),ln(.3,X,.7,X)],
+  I:[ln(.5,T,.5,B)],
+  J:[cat(ln(.6,T,.6,.6),ar(.45,.6,.15,.15,0,180))],
+  K:[ln(.32,T,.32,B),cat(ln(.68,T,.32,.5),ln(.32,.5,.7,B))],
+  L:[cat(ln(.35,T,.35,B),ln(.35,B,.68,B))],
+  M:[ln(.24,T,.24,B),cat(ln(.24,T,.5,.6),ln(.5,.6,.76,T),ln(.76,T,.76,B))],
+  N:[ln(.3,T,.3,B),cat(ln(.3,T,.7,B),ln(.7,B,.7,T))],
+  O:[ar(.5,.45,.24,.3,-90,-450)],
+  P:[ln(.32,T,.32,B),cat(ln(.32,T,.5,T),ar(.5,.3,.15,.15,-90,90),ln(.5,X,.32,X))],
+  Q:[ar(.5,.45,.24,.3,-90,-450),ln(.56,.6,.74,.8)],
+  R:[ln(.32,T,.32,B),cat(ln(.32,T,.5,T),ar(.5,.3,.15,.15,-90,90),ln(.5,X,.32,X)),ln(.48,X,.7,B)],
+  S:[cat(ar(.5,.3,.18,.15,-20,-270),ar(.5,.6,.2,.15,-90,160))],
+  T:[ln(.28,T,.72,T),ln(.5,T,.5,B)],
+  U:[cat(ln(.3,T,.3,.55),ar(.5,.55,.2,.2,180,0),ln(.7,.55,.7,T))],
+  V:[cat(ln(.28,T,.5,B),ln(.5,B,.72,T))],
+  W:[cat(ln(.2,T,.35,B),ln(.35,B,.5,.35),ln(.5,.35,.65,B),ln(.65,B,.8,T))],
+  X:[ln(.3,T,.7,B),ln(.7,T,.3,B)],
+  Y:[ln(.3,T,.5,X),cat(ln(.7,T,.5,X),ln(.5,X,.5,B))],
+  Z:[cat(ln(.3,T,.7,T),ln(.7,T,.3,B),ln(.3,B,.7,B))],
+  a:[ring(),ln(.62,X,.62,B)],
+  b:[ln(.36,T,.36,B),ar(.51,.6,.15,.15,180,540)],
+  c:[ar(.5,.6,.15,.15,-40,-320)],
+  d:[ring(),ln(.62,T,.62,B)],
+  e:[cat(ln(.35,.6,.65,.6),ar(.5,.6,.15,.15,0,-310))],
+  f:[cat(ar(.56,.28,.1,.1,-20,-180),ln(.46,.28,.46,B)),ln(.36,X,.62,X)],
+  g:[ring(),cat(ln(.62,X,.62,.85),ar(.5,.85,.12,.08,0,160))],
+  h:[ln(.36,T,.36,B),cat(ar(.5,.6,.14,.14,180,360),ln(.64,.6,.64,B))],
+  i:[ln(.5,X,.5,B),dot(.5,.33)],
+  j:[cat(ln(.56,X,.56,.85),ar(.44,.85,.12,.08,0,160)),dot(.56,.33)],
+  k:[ln(.36,T,.36,B),cat(ln(.62,X,.36,.63),ln(.36,.63,.64,B))],
+  l:[ln(.5,T,.5,B)],
+  m:[ln(.26,X,.26,B),cat(ar(.38,.58,.12,.12,180,360),ln(.5,.58,.5,B)),cat(ar(.62,.58,.12,.12,180,360),ln(.74,.58,.74,B))],
+  n:[ln(.36,X,.36,B),cat(ar(.5,.6,.14,.14,180,360),ln(.64,.6,.64,B))],
+  o:[ar(.5,.6,.15,.15,-90,-450)],
+  p:[ln(.36,X,.36,D),ar(.51,.6,.15,.15,180,540)],
+  q:[ring(),ln(.62,X,.62,D)],
+  r:[ln(.38,X,.38,B),ar(.52,.6,.14,.14,180,300)],
+  s:[cat(ar(.5,.52,.11,.07,-20,-270),ar(.5,.67,.12,.08,-90,160))],
+  t:[cat(ln(.48,.25,.48,.68),ar(.56,.68,.08,.07,180,20)),ln(.36,X,.62,X)],
+  u:[cat(ln(.36,X,.36,.6),ar(.5,.6,.14,.15,180,0),ln(.64,.6,.64,X)),ln(.64,X,.64,B)],
+  v:[cat(ln(.32,X,.5,B),ln(.5,B,.68,X))],
+  w:[cat(ln(.22,X,.36,B),ln(.36,B,.5,.52),ln(.5,.52,.64,B),ln(.64,B,.78,X))],
+  x:[ln(.34,X,.66,B),ln(.66,X,.34,B)],
+  y:[ln(.34,X,.5,B),ln(.66,X,.42,D)],
+  z:[cat(ln(.34,X,.66,X),ln(.66,X,.34,B),ln(.34,B,.66,B))]
+};
+
+const lab=(i,m)=>m==="U"?ABC[i]:ABC[i].toLowerCase();
+SiapSedia.surih({
+  storeKey:SiapSedia.keys.huruf,
+  count:26,
+  modes:[{id:"U",label:"A B C"},{id:"L",label:"a b c"}],
+  key:i=>ABC[i],
+  label:lab,
+  glyph:(i,m)=>GL[lab(i,m)],
+  card:(i,l)=>({pic:WORDS[l][i][1],word:FOR[l]+" "+WORDS[l][i][0]}),
+  // Huruf besar supaya suara EN tak baca "a" sebagai kata sendi
+  say:(i,l)=>`${ABC[i]} ${FOR[l]} ${WORDS[l][i][0]}`,
+  tx:{
+    ms:{title:"Surih Huruf ABC",item:"huruf",Item:"Huruf",aMode:"Jenis huruf"},
+    en:{title:"Trace the ABC",item:"letter",Item:"Letter",aMode:"Letter type"}
+  }
+});
+}
+</script>
+</body>
+</html>

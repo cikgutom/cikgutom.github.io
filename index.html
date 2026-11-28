@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>SiapSedia Tahun 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/tema.css">
+<script src="shared/siapsedia.js"></script>
+<style>
+/* VOICE: riang, mesra, satu arahan sahaja
+   IDEA: rak buku latihan — setiap modul satu kad besar yang boleh ditekan
+   LAYOUT: salam ringkas di atas, grid kad modul, nota privasi di bawah */
+main{max-width:1100px;margin:0 auto;padding:8px max(4vw,16px) 28px}
+.hello{font:800 clamp(22px,4vw,30px)/1.2 "Baloo 2",sans-serif;margin:8px 0 18px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.mod{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;min-height:132px;padding:18px 20px;border-radius:28px;background:var(--paper);color:var(--paperInk);text-decoration:none;box-shadow:0 8px 0 var(--band),0 18px 30px rgba(0,0,0,.15)}
+a.mod:active{transform:translateY(4px);box-shadow:0 4px 0 var(--band)}
+a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
+.mod .ic{font-size:64px;line-height:1}
+.mod b{display:block;font:800 26px/1.1 "Baloo 2",sans-serif}
+.mod small{display:inline-block;margin-top:8px;font:800 15px Nunito,sans-serif;padding:4px 12px;border-radius:999px;background:var(--sun);color:var(--paperInk)}
+.mod.soon{opacity:.6;box-shadow:0 8px 0 var(--band)}
+.mod.soon small{background:#e3ebf4}
+.note{font-size:13px;opacity:.85;margin:28px 2px 0}
+/* Butang pasang aplikasi: untuk ibu bapa/guru, jadi diletak di bawah, kecil sedikit */
+.install{margin-top:24px;min-height:56px;padding:8px 22px;border:0;border-radius:999px;background:#fff;color:var(--paperInk);font:800 18px "Baloo 2",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer}
+.install:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.install[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="home" aria-hidden="true">🎒</span><h1>SiapSedia Tahun 1</h1></div>
+  <div class="seg" role="group" id="langGrp" aria-label="Bahasa">
+    <button id="langMs" lang="ms" aria-pressed="true">BM</button>
+    <button id="langEn" lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+  <p class="hello" id="hello">Jom belajar! 👋</p>
+  <ul class="mods" id="mods"></ul>
+  <button class="install" id="install" hidden></button>
+  <p class="note" id="note"></p>
+</main>
+
+<script>
+{
+/* Senarai modul. Tambah modul baharu di sini: href kosong = "akan datang". */
+const MODS=[
+  {id:"huruf",href:"huruf/index.html",ic:"🔤",max:156,ms:"Surih Huruf",en:"Trace Letters"},
+  {id:"nombor",href:"nombor/index.html",ic:"🔢",max:33,ms:"Surih Nombor",en:"Trace Numbers"},
+  // perLang: kandungan berbeza ikut bahasa, jadi bintang & max dikira untuk bahasa semasa sahaja
+  {id:"sukukata",href:"suku-kata/index.html",ic:"🧩",max:30,perLang:true,ms:"Suku Kata",en:"Syllables"}
+];
+const TX={
+  ms:{hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama"},
+  en:{hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen"}
+};
+const $=id=>document.getElementById(id);
+let lang=SiapSedia.getLang();
+
+// Jumlah bintang modul (hanya kemajuan tanpa nama)
+function stars(m){
+  const s=SiapSedia.readJSON(SiapSedia.keys[m.id]);if(!s||typeof s!=="object")return 0;
+  const groups=m.perLang?[s[lang]]:Object.values(s);
+  let t=0;for(const g of groups)if(g&&typeof g==="object")for(const v of Object.values(g))t+=+v||0;return t;
+}
+function render(){
+  const t=TX[lang];document.documentElement.lang=lang;
+  $("hello").textContent=t.hello;$("note").textContent=t.note;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
+  $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
+  $("mods").innerHTML=MODS.map(m=>m.href
+    ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${m.max}</small></span></a></li>`
+    :`<li><div class="mod soon" aria-disabled="true"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>${t.soon}</small></span></div></li>`).join("");
+}
+function setLang(l){lang=l;SiapSedia.setLang(l);render()}
+$("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
+// Bila kembali dari modul (butang Back / cache), baca semula bahasa & bintang
+addEventListener("pageshow",()=>{lang=SiapSedia.getLang();render()});
+// Pasang aplikasi: butang hanya muncul bila pelayar menawarkannya (Chrome/Edge/Android).
+// Di iPhone/iPad: Kongsi → "Tambah ke Skrin Utama".
+let installEv=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;$("install").hidden=false});
+addEventListener("appinstalled",()=>{installEv=null;$("install").hidden=true});
+$("install").onclick=async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;$("install").hidden=true};
+render();
+}
+</script>
+</body>
+</html>

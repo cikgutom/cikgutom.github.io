@@ -1,0 +1,7 @@
+# Tetapan Claude Code peribadi — jangan terbitkan
+.claude/
+
+# Fail sistem
+Thumbs.db
+Desktop.ini
+.DS_Store
