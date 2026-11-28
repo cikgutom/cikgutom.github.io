@@ -82,28 +82,46 @@ window.SiapSedia=(()=>{
     preload(bases){for(const b of bases||[])loadClip(b)},
     // Untuk semakan: adakah rakaman ini ada & sudah dimuat?
     hasClip(base){return !!ready[base]},
+    /* Rakaman dikongsi semua modul: audio/<bahasa>/<nama>.m4a di akar laman.
+       Perkataan yang sama (contoh "ayam" dalam Huruf & Bunyi Awal) hanya perlu dirakam SEKALI.
+       clip("ms","Ayam") → ".../audio/ms/ayam" (tanpa sambungan; .m4a/.mp3/.wav dicari automatik).
+       Senarai penuh: bahan-kongsi/senarai-rakaman-ms.md & -en.md (alat/jana-senarai-rakaman-semua.js). */
+    slug(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")},
+    clip(lang,text){return new URL(`audio/${lang}/${this.slug(text)}`,ROOT).href},
     // Kunci kemajuan setiap modul (supaya menu utama boleh papar bintang)
-    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1"},
+    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1"},
     /* Senarai modul — SATU sumber untuk menu utama dan Halaman Ibu Bapa.
        Tambah modul baharu di sini (href kosong = "akan datang"). href relatif kepada akar laman.
        parts: kumpulan kemajuan dalam storan modul [kunci, label, max bintang].
        perLang: kandungan berbeza ikut bahasa → menu kira bintang bahasa semasa sahaja.
-       beta: papar label "Percubaan" sehingga disemak guru. */
+       beta: papar label "Percubaan" sehingga disemak guru.
+       sticker: pelekat ganjaran [emoji, bintang diperlukan] — lebih kurang ⅓ daripada satu bahasa/mod. */
     modules:[
-      {id:"garisan",href:"garisan/index.html",ic:"✏️",ms:"Garisan Asas",en:"Warm-up Lines",parts:[["N","",39]]},
-      {id:"huruf",href:"huruf/index.html",ic:"🔤",ms:"Surih Huruf",en:"Trace Letters",parts:[["U","A B C",78],["L","a b c",78]]},
-      {id:"bunyi",href:"bunyi/index.html",ic:"👂",ms:"Bunyi Awal",en:"First Sounds",perLang:true,parts:[["ms","BM",78],["en","EN",78]]},
-      {id:"nombor",href:"nombor/index.html",ic:"🔢",ms:"Surih Nombor",en:"Trace Numbers",parts:[["N","0–10",33]]},
-      {id:"sukukata",href:"suku-kata/index.html",ic:"🧩",ms:"Suku Kata",en:"Syllables",perLang:true,parts:[["ms","BM",30],["en","EN",30]]},
-      {id:"kira",href:"kira/index.html",ic:"🧮",ms:"Kira & Padan",en:"Count & Match",parts:[["A","🍎 → 3",30],["B","3 → 🍎",30]]}
+      {id:"garisan",href:"garisan/index.html",ic:"✏️",ms:"Garisan Asas",en:"Warm-up Lines",parts:[["N","",39]],sticker:["🐢",12]},
+      {id:"huruf",href:"huruf/index.html",ic:"🔤",ms:"Surih Huruf",en:"Trace Letters",parts:[["U","A B C",78],["L","a b c",78]],sticker:["🦁",26]},
+      {id:"padan",href:"padan/index.html",ic:"🔠",ms:"Padan Huruf",en:"Match Letters",parts:[["U","A → a",78],["L","a → A",78]],sticker:["🦋",26]},
+      {id:"bunyi",href:"bunyi/index.html",ic:"👂",ms:"Bunyi Awal",en:"First Sounds",perLang:true,parts:[["ms","BM",78],["en","EN",78]],sticker:["🦜",26]},
+      {id:"sukukata",href:"suku-kata/index.html",ic:"🧩",ms:"Suku Kata",en:"Syllables",perLang:true,parts:[["ms","BM",90],["en","EN",90]],sticker:["🐼",30]},
+      {id:"nombor",href:"nombor/index.html",ic:"🔢",ms:"Surih Nombor",en:"Trace Numbers",parts:[["N","0–10",33]],sticker:["🚀",11]},
+      {id:"kira",href:"kira/index.html",ic:"🧮",ms:"Kira & Padan",en:"Count & Match",parts:[["A","🍎 → 3",30],["B","3 → 🍎",30]],sticker:["🐙",20]},
+      {id:"warna",href:"warna/index.html",ic:"🎨",ms:"Warna & Bentuk",en:"Colours & Shapes",parts:[["N","",36]],sticker:["🌈",12]}
       // Surih Hijaiyah & Surih Jawi Tunggal: di cabang modul-jawi, menunggu semakan guru
     ],
+    // Jumlah bintang modul (semua kumpulan & bahasa) — untuk pelekat
+    totalStars(m){return m.parts.reduce((t,p)=>t+this.partStars(m,p[0]),0)},
+    // Pelekat: diperoleh bila jumlah bintang ≥ sasaran. "Dilihat" disimpan supaya sambutan dipapar sekali sahaja.
+    stickerEarned(m){return !!m.sticker&&this.totalStars(m)>=m.sticker[1]},
+    stickersSeen(){const s=this.readJSON("siapsedia-pelekat-dilihat");return Array.isArray(s)?s:[]},
+    markStickerSeen(id){const s=this.stickersSeen();if(!s.includes(id)){s.push(id);this.writeJSON("siapsedia-pelekat-dilihat",s)}},
     // Bintang satu kumpulan kemajuan (contoh huruf besar "U"), dibaca dari storan
     partStars(m,part){
       const s=this.readJSON(this.keys[m.id]),g=s&&typeof s==="object"?s[part]:null;
       let t=0;if(g&&typeof g==="object")for(const v of Object.values(g))t+=+v||0;return t;
     },
     // Padam kemajuan satu modul (hanya data dalam peranti ini)
-    clearProgress(id){try{localStorage.removeItem(this.keys[id])}catch(e){}}
+    clearProgress(id){
+      try{localStorage.removeItem(this.keys[id])}catch(e){}
+      this.writeJSON("siapsedia-pelekat-dilihat",this.stickersSeen().filter(x=>x!==id)); // pelekat boleh diraikan semula
+    }
   };
 })();
