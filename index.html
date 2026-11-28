@@ -32,6 +32,10 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
 .install{margin-top:24px;min-height:56px;padding:8px 22px;border:0;border-radius:999px;background:#fff;color:var(--paperInk);font:800 18px "Baloo 2",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer}
 .install:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .install[hidden]{display:none}
+/* Kredit pembuat (nama/gelaran sahaja — tiada maklumat hubungan peribadi) */
+.credit{margin:28px 2px 0;font:700 16px Nunito,sans-serif}
+.credit b{font-family:"Baloo 2",sans-serif;font-size:18px}
+.credit+.note{margin-top:6px}
 </style>
 </head>
 <body>
@@ -47,6 +51,7 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
   <p class="hello" id="hello">Jom belajar! 👋</p>
   <ul class="mods" id="mods"></ul>
   <button class="install" id="install" hidden></button>
+  <p class="credit" id="credit"></p>
   <p class="note" id="note"></p>
 </main>
 
@@ -59,9 +64,10 @@ const MODS=[
   // perLang: kandungan berbeza ikut bahasa, jadi bintang & max dikira untuk bahasa semasa sahaja
   {id:"sukukata",href:"suku-kata/index.html",ic:"🧩",max:30,perLang:true,ms:"Suku Kata",en:"Syllables"}
 ];
+const AUTHOR="Cikgu Tom"; // nama/gelaran pembuat yang dipaparkan di menu
 const TX={
-  ms:{hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama"},
-  en:{hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen"}
+  ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama"},
+  en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen"}
 };
 const $=id=>document.getElementById(id);
 let lang=SiapSedia.getLang();
@@ -74,7 +80,7 @@ function stars(m){
 }
 function render(){
   const t=TX[lang];document.documentElement.lang=lang;
-  $("hello").textContent=t.hello;$("note").textContent=t.note;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
+  $("hello").textContent=t.hello;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
   $("mods").innerHTML=MODS.map(m=>m.href
     ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${m.max}</small></span></a></li>`
