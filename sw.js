@@ -6,7 +6,7 @@
    Strategi: papar dari cache serta-merta (laju & berfungsi tanpa internet), dan kemas kini
    cache di latar belakang bila ada internet. Perubahan kelihatan pada lawatan seterusnya.
    Tiada data peribadi disimpan di sini — hanya fail laman & fon. */
-const VERSION="v2";
+const VERSION="v3";
 const CACHE="siapsedia-"+VERSION,FONTS="siapsedia-fonts";
 const FILES=[
   "./","index.html","manifest.webmanifest",

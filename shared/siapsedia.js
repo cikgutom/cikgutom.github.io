@@ -30,14 +30,21 @@ window.SiapSedia=(()=>{
     //   speakSeq([["bu",1000],["ku",2000],["buku",0]],"ms") → bu … ku … … buku
     // Setiap bahagian ialah ucapan berasingan, supaya suara (terutama iPad) tidak menggabungkannya.
     // Jeda dikira selepas bahagian itu habis disebut. Panggilan speak/speakSeq/stopSpeech baharu membatalkannya.
+    // Kita tidak bergantung pada "onend": Safari iPad kadang-kadang menghantarnya sebaik suara MULA,
+    // jadi jeda termakan oleh masa bercakap. Sebaliknya, semak setiap 100ms sehingga suara benar-benar senyap.
     speakSeq(items,lang,opt={}){
       stop();const id=seqId;
+      const busy=()=>{try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){return false}};
       const next=i=>{
         if(id!==seqId||i>=items.length)return;
-        const [text,gap]=items[i];let moved=false;
-        const go=()=>{if(moved)return;moved=true;setTimeout(()=>next(i+1),gap||0)};
-        say(text,lang,{...opt,onend:go});
-        setTimeout(go,2500+text.length*250); // jaga-jaga jika pelayar tidak hantar "onend"
+        const [text,gap]=items[i],t0=Date.now(),max=2500+text.length*250;
+        say(text,lang,opt);
+        const poll=setInterval(()=>{
+          if(id!==seqId){clearInterval(poll);return}
+          const el=Date.now()-t0;
+          // tunggu sekurang-kurangnya 300ms supaya suara sempat bermula; had masa jika pelayar tersekat
+          if((el>300&&!busy())||el>max){clearInterval(poll);setTimeout(()=>next(i+1),gap||0)}
+        },100);
       };
       next(0);
     },
