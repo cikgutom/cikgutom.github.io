@@ -95,7 +95,7 @@ const msg=t=>$("msg").textContent=t;
 // suku kata seperti "ple", jadi EN hanya sebut perkataan penuh.
 // Setiap bahagian disebut sebagai ucapan berasingan dengan jeda sebenar (iPad menggabungkan
 // "bu, ku. buku" jika dihantar sebagai satu ayat, jadi kedengaran "buku buku").
-const GAP_PART=1000,GAP_WORD=2000,RATE=.75; // ms: jeda antara suku kata, jeda sebelum perkataan penuh
+const GAP_PART=1000,GAP_WORD=1000,RATE=.75; // ms: jeda antara suku kata, jeda sebelum perkataan penuh
 const sayPart=s=>{if(lang==="ms")SiapSedia.speak(s,"ms",{rate:RATE})};
 // bu … ku … … buku (EN: perkataan sahaja)
 function sayWord(fromPart){
