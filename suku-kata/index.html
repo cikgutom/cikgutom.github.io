@@ -93,10 +93,20 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const msg=t=>$("msg").textContent=t;
 // BM: suku kata dieja tetap, jadi boleh disebut satu-satu. EN: suara mesin kurang tepat untuk
 // suku kata seperti "ple", jadi EN hanya sebut perkataan penuh.
-const sayPart=s=>{if(lang==="ms")SiapSedia.speak(s,"ms",{rate:.7})};
+// Setiap bahagian disebut sebagai ucapan berasingan dengan jeda sebenar (iPad menggabungkan
+// "bu, ku. buku" jika dihantar sebagai satu ayat, jadi kedengaran "buku buku").
+const GAP_PART=1000,GAP_WORD=2000,RATE=.75; // ms: jeda antara suku kata, jeda sebelum perkataan penuh
+const sayPart=s=>{if(lang==="ms")SiapSedia.speak(s,"ms",{rate:RATE})};
+// bu … ku … … buku (EN: perkataan sahaja)
+function sayWord(fromPart){
+  const w=parts.join("");
+  if(lang!=="ms"){SiapSedia.speak(w,lang,{rate:RATE});return}
+  const seq=parts.slice(fromPart).map((p,i,a)=>[p,i<a.length-1?GAP_PART:GAP_WORD]);
+  SiapSedia.speakSeq(seq.concat([[w,0]]),"ms",{rate:RATE});
+}
 
 function load(i){
-  idx=(i+list().length)%list().length;
+  SiapSedia.stopSpeech();idx=(i+list().length)%list().length;
   const [w,pic]=list()[idx];parts=w.split("-");filled=0;mistakes=0;done=false;
   const pool=shuffle([...new Set(list().flatMap(x=>x[0].split("-")))].filter(s=>!parts.includes(s)));
   const tiles=shuffle(parts.concat(pool.slice(0,parts.length===2?2:3)));
@@ -112,8 +122,8 @@ function tap(b){
   document.querySelectorAll(".tile.hint").forEach(t=>t.classList.remove("hint"));
   if(b.dataset.s===parts[filled]){
     const slot=$("slots").children[filled];slot.textContent=parts[filled];slot.classList.add("on");
-    b.disabled=true;filled++;sayPart(b.dataset.s);
-    if(filled===parts.length)complete();else msg(tx().good);
+    b.disabled=true;filled++;
+    if(filled===parts.length)complete();else{sayPart(b.dataset.s);msg(tx().good)}
   }else{
     mistakes++;b.classList.remove("no");void b.offsetWidth;b.classList.add("no");
     if(mistakes>=2){const h=[...document.querySelectorAll(".tile")].find(t=>!t.disabled&&t.dataset.s===parts[filled]);if(h)h.classList.add("hint");msg(tx().hint)}
@@ -124,7 +134,7 @@ function complete(){
   done=true;const word=parts.join(""),st=mistakes===0?3:mistakes<=2?2:1;
   store[lang][idx]=Math.max(store[lang][idx]||0,st);SiapSedia.writeJSON(SK,store);
   $("answer").textContent=word;msg(tx().res[st]+" "+"⭐".repeat(st));
-  SiapSedia.speak(word,lang,{queue:true});renderStrip();renderTotal();
+  sayWord(parts.length-1);renderStrip();renderTotal(); // ku … … buku
 }
 function renderStrip(){
   const t=tx();
@@ -143,7 +153,7 @@ function setLang(l){lang=l;SiapSedia.setLang(l);applyLang();renderTotal();load(i
 
 $("tiles").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)tap(b)});
 $("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(+b.dataset.i)});
-$("say").onclick=()=>{const w=parts.join("");SiapSedia.speak(lang==="ms"?parts.join(", ")+". "+w:w,lang,{rate:.75})};
+$("say").onclick=()=>sayWord(0);
 $("again").onclick=()=>load(idx);
 $("prev").onclick=()=>load(idx-1);$("next").onclick=()=>load(idx+1);
 $("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
