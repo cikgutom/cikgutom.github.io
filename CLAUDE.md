@@ -9,15 +9,24 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
 - **Senarai modul ada dalam `SiapSedia.modules` (`shared/siapsedia.js`).** Menu utama dan Halaman Ibu Bapa sama-sama guna senarai ini.
   - Setiap modul ada `parts: [kunci kumpulan, label, max bintang]`.
   - Modul dengan `href` kosong dipaparkan sebagai "Akan datang".
+  - `sticker: [emoji, bintang diperlukan]` ialah **pelekat ganjaran**. Menu memaparkan koleksi pelekat; yang belum diperoleh dipaparkan pudar dengan kemajuannya.
+  - Pelekat baharu diraikan sekali sahaja. Senarai pelekat yang sudah diraikan disimpan dalam `siapsedia-pelekat-dilihat`, dan `clearProgress()` membuang modul itu daripada senarai.
 - `ibubapa/index.html`: Halaman Ibu Bapa. Ia memaparkan kemajuan semua modul dan membolehkan kemajuan dipadam, sama ada satu modul atau semua.
   - Pemadaman dilindungi oleh pagar ibu bapa, iaitu soalan tambah rawak, supaya kanak-kanak tidak tersilap padam.
   - Pilihan bahasa tidak dipadam. Semuanya dalam peranti sahaja.
 - `garisan/index.html`: modul Garisan Asas, iaitu 13 corak pra-tulisan (garis tegak, melintang, serong, pagar, zigzag, ombak, bukit, mangkuk, bulatan, lingkaran, segi tiga, segi empat) guna enjin surihan. Ia modul pertama di menu.
 - `huruf/index.html`: modul Surih Huruf ABC. Fail ini hanya mengandungi data: perkataan contoh dan garisan setiap huruf dalam objek `GL`.
 - `nombor/index.html`: modul Surih Nombor 0–10. Fail ini hanya mengandungi data: perkataan nombor, objek untuk dikira dan garisan dalam `GL`.
+- `padan/index.html`: modul Padan Huruf. Mod U (A → a) dan mod L (a → A).
+  - Pengacau diambil daripada `MIX`, iaitu huruf yang mudah tertukar (b/d/p/q, m/n/w …).
+  - Kemajuan disimpan ikut mod (`{U:{}, L:{}}`).
+- `warna/index.html`: modul Warna & Bentuk, dengan 12 pusingan tetap dalam `R`: 1–4 warna, 5–8 bentuk, 9–12 warna + bentuk.
+  - Pengacau pusingan gabungan berkongsi warna **atau** bentuk, dan setiap soalan mesti ada tepat satu jawapan.
+  - Arahan setiap pusingan juga boleh dirakam.
 - `suku-kata/index.html`: modul Suku Kata. Kanak-kanak tekan kepingan suku kata ikut urutan untuk membina perkataan.
-  - Senarai `DATA` berbeza ikut bahasa: BM guna suku kata KV, EN guna syllable perkataan Inggeris.
-  - Kemajuan disimpan ikut bahasa (`{ms:{}, en:{}}`). Dalam menu, modul ini ditanda `perLang:true`.
+  - Ada dua tahap dalam `LEVELS`, setiap satu berbeza ikut bahasa: Tahap 1 ada 10 perkataan (KV), dan Tahap 2 ada 20 perkataan, termasuk KVK seperti ka-sut dan bin-tang.
+  - EN guna syllable perkataan Inggeris.
+  - Kemajuan disimpan ikut bahasa (`{ms:{}, en:{}}`, `perLang:true`). Kunci Tahap 1 ialah `"0".."9"` dan kunci Tahap 2 ialah `"t2-N"`.
   - Suara EN hanya sebut perkataan penuh, sebab suara mesin kurang tepat untuk suku kata Inggeris.
 - `bunyi/index.html`: modul Bunyi Awal (A–Z, BM/EN).
   - Gambar dan perkataan ditunjukkan tanpa huruf pertama (?yam). Kanak-kanak pilih huruf awal yang betul daripada 3 pilihan.
@@ -52,6 +61,12 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - `speakSeq([[teks, jeda, rakaman?], ...])` memainkan rakaman jika ada, dan guna suara mesin jika tiada.
   - Panggil `preload([...])` bila item dibuka, supaya rakaman sedia dimainkan terus dari sentuhan. Ini penting untuk iPad.
   - Rakaman mesti suara **guru**, tidak sekali-kali suara kanak-kanak.
+- **Rakaman dikongsi:** `audio/ms/` dan `audio/en/` di akar laman. `SiapSedia.clip(bahasa, teks)` menukar teks kepada nama fail dengan `slug()`, contohnya "Ayam" → `audio/ms/ayam`.
+  - Satu rakaman digunakan oleh semua modul yang menyebut perkataan itu.
+  - Nama huruf: `huruf-a`. Suku kata: `sk-ka`. Arahan pula ikut teks penuhnya.
+  - Senarai rakaman: jalankan `node alat/jana-senarai-rakaman-semua.js bahan-kongsi`. Ia menghasilkan `senarai-rakaman-ms.md` dan `senarai-rakaman-en.md`, dan menukar fail `.ogg` daripada Telegram (sebenarnya M4A) kepada `.m4a`.
+  - Jika data perkataan dalam modul ditukar, jana semula senarai rakaman. `slug()` dalam alat itu mesti sama dengan `SiapSedia.slug()`.
+  - `sw.js` menyimpan rakaman dalam cache `siapsedia-audio`, yang tidak dibuang bila `VERSION` naik.
 - `shared/surih.css` juga menyediakan susun atur asas (`main`, `.card`, `.btn`, `.strip`). Modul bukan surihan seperti Suku Kata pun menggunakannya.
 - `sw.js` + `manifest.webmanifest` + `icons/`: mod tanpa internet (PWA). `siapsedia.js` mendaftarkan service worker secara automatik, tetapi hanya pada http/https dan tidak dari file://.
   - **Setiap kali fail diubah dan dimuat naik, naikkan `VERSION` dalam `sw.js`.** Jika tidak, peranti akan terus guna fail lama dari cache.
