@@ -40,6 +40,24 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
 .credit{margin:28px 2px 0;font:700 16px Nunito,sans-serif}
 .credit b{font-family:"Baloo 2",sans-serif;font-size:18px}
 .credit+.note{margin-top:6px}
+/* Pelekat ganjaran: koleksi di atas kad modul; yang belum diperoleh dipapar pudar (kanak-kanak nampak apa boleh dikumpul) */
+.stk{background:rgba(255,255,255,.16);border-radius:24px;padding:12px 14px;margin:0 0 18px}
+.stk h2{margin:0 0 8px;font:800 20px "Baloo 2",sans-serif}
+.stk ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.stk li{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:16px;background:rgba(255,255,255,.14)}
+.stk .e{font-size:38px;line-height:1.1}
+.stk li.lock .e{filter:grayscale(1) brightness(.55);opacity:.4}
+.stk small{font:800 12px Nunito,sans-serif;white-space:nowrap}
+.mod .won{margin-left:6px;font-size:22px;vertical-align:middle}
+dialog.yay{border:0;border-radius:28px;padding:26px 22px;max-width:min(90vw,360px);text-align:center;background:var(--paper);color:var(--paperInk)}
+dialog.yay::backdrop{background:rgba(10,25,45,.55)}
+.yay .big{font-size:110px;line-height:1.1;animation:pop .6s ease-out}
+.yay h3{margin:6px 0 4px;font:800 26px "Baloo 2",sans-serif}
+.yay p{margin:0 0 16px;font-weight:800}
+.yay button{min-height:56px;min-width:140px;border:0;border-radius:18px;background:var(--leaf);color:#fff;font:800 20px "Baloo 2",sans-serif;cursor:pointer}
+.yay button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.yay .big{animation:none}}
 </style>
 </head>
 <body>
@@ -53,12 +71,14 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
 
 <main>
   <p class="hello" id="hello">Jom belajar! 👋</p>
+  <section class="stk" id="stk" aria-labelledby="stkT"><h2 id="stkT"></h2><ul id="stkList"></ul></section>
   <ul class="mods" id="mods"></ul>
   <button class="install" id="install" hidden></button>
   <a class="parents" id="parents" href="ibubapa/index.html"></a>
   <p class="credit" id="credit"></p>
   <p class="note" id="note"></p>
 </main>
+<dialog class="yay" id="yay" aria-labelledby="yayT"><div class="big" id="yayE" aria-hidden="true"></div><h3 id="yayT"></h3><p id="yayP"></p><button id="yayOk"></button></dialog>
 
 <script>
 {
@@ -66,8 +86,12 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
 const MODS=SiapSedia.modules;
 const AUTHOR="Cikgu Tom"; // nama/gelaran pembuat yang dipaparkan di menu
 const TX={
-  ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",beta:"🧪 Percubaan",parents:"👪 Untuk ibu bapa"},
-  en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",beta:"🧪 Trial",parents:"👪 For parents"}
+  ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",beta:"🧪 Percubaan",parents:"👪 Untuk ibu bapa",
+    stk:n=>`🏅 Pelekat saya (${n})`,yayT:"🎉 Pelekat baharu!",yayP:m=>`Hebat! Kamu dapat pelekat untuk ${m}.`,yayOk:"Yay! 🎉",
+    stkGot:m=>`Pelekat ${m}: sudah dapat`,stkLock:(m,s,n)=>`Pelekat ${m}: ${s} daripada ${n} bintang`},
+  en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",beta:"🧪 Trial",parents:"👪 For parents",
+    stk:n=>`🏅 My stickers (${n})`,yayT:"🎉 New sticker!",yayP:m=>`Awesome! You earned the sticker for ${m}.`,yayOk:"Yay! 🎉",
+    stkGot:m=>`${m} sticker: earned`,stkLock:(m,s,n)=>`${m} sticker: ${s} of ${n} stars`}
 };
 const $=id=>document.getElementById(id);
 let lang=SiapSedia.getLang();
@@ -81,13 +105,30 @@ function render(){
   $("hello").textContent=t.hello;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("parents").textContent=t.parents;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
   $("mods").innerHTML=MODS.map(m=>m.href
-    ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${maxOf(m)}</small>${m.beta?` <small class="beta">${t.beta}</small>`:""}</span></a></li>`
+    ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${maxOf(m)}</small>${SiapSedia.stickerEarned(m)?`<span class="won" aria-hidden="true">${m.sticker[0]}</span>`:""}${m.beta?` <small class="beta">${t.beta}</small>`:""}</span></a></li>`
     :`<li><div class="mod soon" aria-disabled="true"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>${t.soon}</small></span></div></li>`).join("");
+  renderStickers();
 }
+// Koleksi pelekat (diperoleh bila jumlah bintang modul ≥ sasaran dalam SiapSedia.modules)
+function renderStickers(){
+  const t=TX[lang],ms=MODS.filter(m=>m.href&&m.sticker);
+  const got=ms.filter(m=>SiapSedia.stickerEarned(m)).length;
+  $("stkT").textContent=t.stk(`${got}/${ms.length}`);
+  $("stkList").innerHTML=ms.map(m=>{const ok=SiapSedia.stickerEarned(m),s=Math.min(SiapSedia.totalStars(m),m.sticker[1]);
+    return `<li class="${ok?"":"lock"}" aria-label="${ok?t.stkGot(m[lang]):t.stkLock(m[lang],s,m.sticker[1])}"><span class="e" aria-hidden="true">${m.sticker[0]}</span><small aria-hidden="true">${ok?"✓":`${s}/${m.sticker[1]}⭐`}</small></li>`}).join("");
+}
+// Sambutan pelekat baharu — sekali sahaja untuk setiap pelekat (disimpan sebagai "dilihat")
+function celebrate(){
+  const d=$("yay");if(d.open)return;
+  const m=MODS.find(m=>m.href&&SiapSedia.stickerEarned(m)&&!SiapSedia.stickersSeen().includes(m.id));if(!m)return;
+  const t=TX[lang];$("yayE").textContent=m.sticker[0];$("yayT").textContent=t.yayT;$("yayP").textContent=t.yayP(m[lang]);$("yayOk").textContent=t.yayOk;
+  SiapSedia.markStickerSeen(m.id);try{d.showModal()}catch(e){}
+}
+$("yayOk").onclick=()=>{$("yay").close();celebrate()}; // jika ada lebih daripada satu pelekat baharu
 function setLang(l){lang=l;SiapSedia.setLang(l);render()}
 $("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
 // Bila kembali dari modul (butang Back / cache), baca semula bahasa & bintang
-addEventListener("pageshow",()=>{lang=SiapSedia.getLang();render()});
+addEventListener("pageshow",()=>{lang=SiapSedia.getLang();render();celebrate()});
 // Pasang aplikasi: butang hanya muncul bila pelayar menawarkannya (Chrome/Edge/Android).
 // Di iPhone/iPad: Kongsi → "Tambah ke Skrin Utama".
 let installEv=null;
