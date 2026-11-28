@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Garisan Asas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/surih.js"></script>
+<style>
+.word b{font-size:clamp(40px,7vw,56px)}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Garisan Asas — corak pra-tulisan sebelum menulis huruf (prasekolah).
+   Hanya data. Enjin: ../shared/surih.js. Disusun mudah → susah: garis lurus, serong,
+   corak berulang, lengkung, bulatan, lingkaran, bentuk. */
+const {ln,ar,cat,pl}=SiapSedia.path;
+const spiral=()=>{const p=[];for(let i=0;i<=160;i++){const t=i/160,r=.03+.27*t,a=(-90-720*t)*Math.PI/180;p.push([.5+r*Math.cos(a),.5+r*Math.sin(a)])}return p};
+
+// [simbol jalur, emoji kad, nama BM, nama BI, garisan]
+const P=[
+  ["|","⬇️","Garis tegak","Straight down",[ln(.5,.15,.5,.85)]],
+  ["—","➡️","Garis melintang","Straight across",[ln(.15,.5,.85,.5)]],
+  ["╲","↘️","Garis serong","Slanting line",[ln(.22,.2,.78,.8)]],
+  ["╱","↙️","Garis serong","Slanting line",[ln(.78,.2,.22,.8)]],
+  ["┃┃","🪵","Pagar","Fence",[ln(.24,.25,.24,.75),ln(.41,.25,.41,.75),ln(.58,.25,.58,.75),ln(.75,.25,.75,.75)]],
+  ["⋀⋀","⚡","Zigzag","Zigzag",[pl(.12,.65,.27,.35,.42,.65,.57,.35,.72,.65,.87,.35)]],
+  ["〰","🌊","Ombak","Waves",[cat(ar(.2,.5,.1,.15,180,360),ar(.4,.5,.1,.15,180,0),ar(.6,.5,.1,.15,180,360),ar(.8,.5,.1,.15,180,0))]],
+  ["∩∩","⛰️","Bukit","Hills",[cat(ar(.26,.62,.12,.22,180,360),ar(.5,.62,.12,.22,180,360),ar(.74,.62,.12,.22,180,360))]],
+  ["∪∪","🥣","Mangkuk","Cups",[cat(ar(.26,.38,.12,.22,180,0),ar(.5,.38,.12,.22,180,0),ar(.74,.38,.12,.22,180,0))]],
+  ["○","⭕","Bulatan","Circle",[ar(.5,.5,.27,.27,-90,-450)]],
+  ["🌀","🐌","Lingkaran","Spiral",[spiral()]],
+  ["△","🔺","Segi tiga","Triangle",[pl(.5,.2,.2,.75,.8,.75,.5,.2)]],
+  ["□","🟦","Segi empat","Square",[pl(.25,.25,.25,.75,.75,.75,.75,.25,.25,.25)]]
+];
+
+SiapSedia.surih({
+  storeKey:SiapSedia.keys.garisan,
+  count:P.length,
+  label:i=>P[i][0],
+  glyph:i=>P[i][4],
+  card:(i,l)=>({pic:P[i][1],word:l==="en"?P[i][3]:P[i][2]}),
+  say:(i,l)=>l==="en"?P[i][3]:P[i][2],
+  tx:{
+    ms:{title:"Garisan Asas",item:"garisan",Item:"Garisan",start:()=>"Ikut anak panah dengan jari kamu!",retry:()=>"Cuba lagi! Ikut anak panah."},
+    en:{title:"Warm-up Lines",item:"line",Item:"Line",start:()=>"Follow the arrows with your finger!",retry:()=>"Try again! Follow the arrows."}
+  }
+});
+}
+</script>
+</body>
+</html>

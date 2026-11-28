@@ -5,19 +5,53 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
 
 ## Struktur
 
-- `index.html`: menu utama. Senarai modul ada dalam tatasusunan `MODS`. Modul dengan `href` kosong dipaparkan sebagai "Akan datang".
+- `index.html`: menu utama. Ia ada pautan "👪 Untuk ibu bapa".
+- **Senarai modul ada dalam `SiapSedia.modules` (`shared/siapsedia.js`).** Menu utama dan Halaman Ibu Bapa sama-sama guna senarai ini.
+  - Setiap modul ada `parts: [kunci kumpulan, label, max bintang]`.
+  - Modul dengan `href` kosong dipaparkan sebagai "Akan datang".
+- `ibubapa/index.html`: Halaman Ibu Bapa. Ia memaparkan kemajuan semua modul dan membolehkan kemajuan dipadam, sama ada satu modul atau semua.
+  - Pemadaman dilindungi oleh pagar ibu bapa, iaitu soalan tambah rawak, supaya kanak-kanak tidak tersilap padam.
+  - Pilihan bahasa tidak dipadam. Semuanya dalam peranti sahaja.
+- `garisan/index.html`: modul Garisan Asas, iaitu 13 corak pra-tulisan (garis tegak, melintang, serong, pagar, zigzag, ombak, bukit, mangkuk, bulatan, lingkaran, segi tiga, segi empat) guna enjin surihan. Ia modul pertama di menu.
 - `huruf/index.html`: modul Surih Huruf ABC. Fail ini hanya mengandungi data: perkataan contoh dan garisan setiap huruf dalam objek `GL`.
 - `nombor/index.html`: modul Surih Nombor 0–10. Fail ini hanya mengandungi data: perkataan nombor, objek untuk dikira dan garisan dalam `GL`.
 - `suku-kata/index.html`: modul Suku Kata. Kanak-kanak tekan kepingan suku kata ikut urutan untuk membina perkataan.
   - Senarai `DATA` berbeza ikut bahasa: BM guna suku kata KV, EN guna syllable perkataan Inggeris.
   - Kemajuan disimpan ikut bahasa (`{ms:{}, en:{}}`). Dalam menu, modul ini ditanda `perLang:true`.
   - Suara EN hanya sebut perkataan penuh, sebab suara mesin kurang tepat untuk suku kata Inggeris.
+- `bunyi/index.html`: modul Bunyi Awal (A–Z, BM/EN).
+  - Gambar dan perkataan ditunjukkan tanpa huruf pertama (?yam). Kanak-kanak pilih huruf awal yang betul daripada 3 pilihan.
+  - Perkataan dan gambar ialah **salinan** senarai dalam `huruf/index.html`. Jika satu ditukar, tukar juga yang satu lagi.
+  - Kemajuan disimpan ikut bahasa (`perLang`).
+- `kira/index.html`: modul Kira & Padan (nombor 1–10), tanpa enjin surihan.
+  - Mod A (🍎 → 3): kanak-kanak tekan setiap objek untuk mengira; objek ditanda 1, 2, 3 … dan disebut. Kemudian pilih nombor yang betul.
+  - Mod B (3 → 🍎): nombor dan perkataannya ditunjukkan; kanak-kanak pilih kumpulan objek yang sama banyak.
+  - Ada 3 pilihan jawapan: jawapan betul + 2 pengacau yang dekat (±1, ±2). Objek dipilih secara rawak supaya kanak-kanak mengira, bukan menghafal gambar.
+  - Kemajuan disimpan ikut mod (`{A:{}, B:{}}`, max 60).
+- ⚠️ **Dua modul di bawah (Hijaiyah dan Jawi Tunggal) belum diterbitkan.** Ia hanya ada di cabang tempatan `modul-jawi`, bersama `shared/huruf-arab.js` dan `alat/`, sementara menunggu semakan guru dan rakaman suara. Jangan tambah modul ini ke `main` tanpa kebenaran pengguna.
+- `hijaiyah/index.html`: modul Surih Hijaiyah. **🧪 Versi percubaan.**
+  - 30 huruf hijaiyah, dengan susunan dan nama (tsa, kho, dzal, ro, shod, dhod, tho, zho, lam alif …) ikut poster "Mari belajar huruf hijaiyah" yang diberi pengguna. Tiada huruf khas Jawi.
+  - Data ada dalam `L` (huruf, nama, perkataan Arab, sebutan rumi, emoji, maksud BM, maksud BI) dan garisan dalam `GL`.
+  - Arah tulisan kanan → kiri (`rtl:true`). Titik ditulis selepas badan huruf.
+  - Bentuk garisan dan perkataan contoh **belum disemak guru Pendidikan Islam**. Kad menu ditanda `beta:true` sehingga disemak; buang `beta` selepas disemak. Helaian semakan ada di `bahan-kongsi/hijaiyah-untuk-semakan-guru.png`.
+  - **Rakaman suara guru** diletakkan dalam `hijaiyah/audio/`, dengan nama `NN-huruf-<nama>` dan `NN-kata-<rumi>` (`.m4a`, `.mp3` atau `.wav`). Rakaman yang tiada akan diganti dengan suara mesin.
+  - Senarai rakaman ada di `bahan-kongsi/senarai-rakaman-hijaiyah.md`. Jana semula senarai ini dengan `node alat/jana-senarai-rakaman.js hijaiyah/index.html bahan-kongsi/senarai-rakaman-hijaiyah.md hijaiyah/audio` setiap kali data `L` berubah. Nama fail ikut data, jadi jika nama huruf atau perkataan ditukar, rakaman lama perlu dinamakan semula.
+- `jawi/index.html`: modul Surih Jawi Tunggal. **🧪 Versi percubaan.**
+  - 35 huruf, dengan susunan dan nama ikut carta "Huruf-huruf Jawi Tunggal" yang diberi pengguna (alif … kho, cha, dal … ghain, nga, fa, pa, qaf, kaf, ga … wau, va, ha, hamzah, ya, nya).
+  - Data ada dalam `L` (huruf, nama, perkataan Melayu dalam Jawi, rumi, emoji, maksud BI). Bentuk garisan ada dalam `shared/huruf-arab.js` (`SiapSedia.arab`).
+  - Modul ini **berasingan daripada Surih Hijaiyah**, dan pengguna mahu kedua-duanya kekal. Hijaiyah ada salinan bentuk garisan sendiri, jadi pembetulan bentuk huruf yang dikongsi perlu dibuat di kedua-dua tempat.
+  - Dalam carta, PA ditunjukkan sebagai kotak kosong dan GA sebagai ک tanpa titik. Kita guna ڤ dan ݢ; kedua-duanya perlu disahkan guru.
+  - Rakaman: `jawi/audio/`. Senarai rakaman: `bahan-kongsi/senarai-rakaman-jawi.md` (jana dengan `alat/jana-senarai-rakaman.js`). Helaian semakan: `bahan-kongsi/jawi-tunggal-untuk-semakan-guru.png`.
 - `shared/surih.js` + `shared/surih.css`: enjin surihan yang dikongsi.
   - Enjin ini mengendalikan kanvas, nombor urutan, anak panah, demo Tunjuk, semakan arah, bintang dan jalur pilihan.
-  - Modul memanggil `SiapSedia.surih({...})` dan membina garisan dengan `SiapSedia.path` (`ln`, `ar`, `cat`, `dot`).
+  - Modul memanggil `SiapSedia.surih({...})` dan membina garisan dengan `SiapSedia.path` (`ln`, `ar`, `cat`, `dot`, `pl`).
+  - Pilihan tambahan: `rtl` (tulisan kanan ke kiri), `sayLang` (bahasa suara butang Dengar) dan `card()` boleh pulangkan `html`.
   - Pembaikan pada enjin terpakai kepada semua modul surihan.
 - `shared/tema.css`: warna, fon, pengepala, butang 🏠 dan butang segmen. Semua halaman guna fail ini.
 - `shared/siapsedia.js`: `SiapSedia.getLang/setLang` (bahasa dikongsi semua halaman), `readJSON/writeJSON` (storan yang selamat), `speak(teks, bahasa)` (suara) dan `keys` (kunci kemajuan setiap modul).
+  - `speakSeq([[teks, jeda, rakaman?], ...])` memainkan rakaman jika ada, dan guna suara mesin jika tiada.
+  - Panggil `preload([...])` bila item dibuka, supaya rakaman sedia dimainkan terus dari sentuhan. Ini penting untuk iPad.
+  - Rakaman mesti suara **guru**, tidak sekali-kali suara kanak-kanak.
 - `shared/surih.css` juga menyediakan susun atur asas (`main`, `.card`, `.btn`, `.strip`). Modul bukan surihan seperti Suku Kata pun menggunakannya.
 - `sw.js` + `manifest.webmanifest` + `icons/`: mod tanpa internet (PWA). `siapsedia.js` mendaftarkan service worker secara automatik, tetapi hanya pada http/https dan tidak dari file://.
   - **Setiap kali fail diubah dan dimuat naik, naikkan `VERSION` dalam `sw.js`.** Jika tidak, peranti akan terus guna fail lama dari cache.
@@ -27,7 +61,7 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - guna `../shared/`,
   - ada butang 🏠 yang kembali ke `../index.html`,
   - daftarkan kunci kemajuannya dalam `SiapSedia.keys`,
-  - ditambah ke `MODS` dalam menu utama.
+  - ditambah ke `SiapSedia.modules`, dengan `parts` yang betul supaya Halaman Ibu Bapa boleh memaparkan dan memadamnya.
 
 ## Peraturan
 
@@ -36,6 +70,8 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - Perkataan contoh setiap huruf mesti ikut bahasa, dan emoji/gambar pun ikut perkataan itu. Contohnya "A untuk Ayam 🐔" / "A for Apple 🍎".
   - Jangan terjemah perkataan contoh secara literal. Pilih perkataan yang memang bermula dengan huruf itu dalam bahasa tersebut.
   - Suara (speechSynthesis) guna `ms-MY` untuk BM dan `en-GB`/`en-US` untuk EN. Tukar juga `<html lang>`.
+  - **Pengecualian Jawi Tunggal:** Jawi ialah tulisan bahasa Melayu. Dalam mod EN, butang dan mesej menjadi BI, tetapi perkataan contoh kekal Melayu dalam Jawi dengan maksud BI, contohnya چيچق (cicak) — house lizard. Suara butang Dengar sentiasa BM.
+  - **Pengecualian Hijaiyah:** Perkataan contoh ialah perkataan Arab yang sama dalam kedua-dua bahasa. Hanya maksudnya bertukar, contohnya كتاب kitab — buku / book. Suara butang Dengar sentiasa BM.
 - **Sasaran pengguna:** Kanak-kanak 5–7 tahun yang guna jari pada phone/tablet.
   - Butang besar: kawasan sentuh minimum 48px (sasarkan 56px atau lebih), dengan jarak yang cukup antara butang.
   - Teks ringkas dan mudah. Satu arahan pendek sahaja, dan guna ikon/emoji untuk sokong teks.

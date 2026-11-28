@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Untuk Ibu Bapa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<script src="../shared/siapsedia.js"></script>
+<style>
+/* IDEA: halaman ringkas untuk ibu bapa/guru — lihat kemajuan semua modul & padam kemajuan.
+   Padam dilindungi soalan tambah (pagar ibu bapa) supaya kanak-kanak tidak tersilap tekan. */
+main{max-width:760px;margin:0 auto;padding:8px max(4vw,16px) 32px}
+.intro{margin:6px 0 16px;font-weight:700}
+.list{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.row{background:var(--paper);color:var(--paperInk);border-radius:22px;padding:14px 16px;box-shadow:0 6px 0 var(--band)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.ic{font-size:40px;line-height:1}
+.head b{display:block;font:800 21px/1.15 "Baloo 2",sans-serif}
+.head small{font-weight:800;color:#55667d}
+.beta{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#e8defc;font-size:12px}
+.bar{height:12px;background:#e8eef5;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--leaf);border-radius:99px}
+.parts{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700;font-size:14px;color:#55667d}
+.del{min-height:48px;min-width:48px;padding:6px 14px;border:0;border-radius:14px;background:#fde8e3;color:#b4361c;font:800 15px "Baloo 2",sans-serif;cursor:pointer}
+.delAll{margin-top:22px;width:100%;min-height:56px;border:0;border-radius:18px;background:#fff;color:#b4361c;font:800 18px "Baloo 2",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer}
+.status{min-height:24px;margin:12px 2px 0;font-weight:800}
+h2{font:800 22px "Baloo 2",sans-serif;margin:28px 0 8px}
+.tips{margin:0;padding-left:20px;font-weight:600}
+.tips li{margin:6px 0}
+.note{font-size:13px;opacity:.85;margin:22px 2px 0}
+dialog{border:0;border-radius:24px;padding:22px;max-width:min(92vw,380px);background:var(--paper);color:var(--paperInk)}
+dialog::backdrop{background:rgba(10,25,45,.55)}
+dialog h3{margin:0 0 6px;font:800 22px "Baloo 2",sans-serif}
+dialog p{margin:6px 0 12px;font-weight:700}
+dialog input{width:100%;min-height:56px;font:800 28px "Baloo 2",sans-serif;text-align:center;border:3px solid #c9d6e5;border-radius:14px}
+.dbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dbtns button{min-height:52px;border:0;border-radius:14px;font:800 17px "Baloo 2",sans-serif;cursor:pointer}
+#gNo{background:#e8eef5;color:var(--paperInk)}#gYes{background:var(--tomato);color:#fff}
+.gerr{color:#b4361c;min-height:22px;margin:8px 0 0}
+.del:focus-visible,.delAll:focus-visible,.dbtns button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a class="home" id="home" href="../index.html">🏠</a><h1 id="title">Untuk Ibu Bapa</h1></div>
+  <div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div>
+</header>
+<main>
+  <p class="intro" id="intro"></p>
+  <ul class="list" id="list"></ul>
+  <button class="delAll" id="delAll"></button>
+  <p class="status" id="status" role="status"></p>
+  <h2 id="tipsT"></h2>
+  <ul class="tips" id="tips"></ul>
+  <p class="note" id="note"></p>
+</main>
+
+<dialog id="gate" aria-labelledby="gT">
+  <h3 id="gT"></h3>
+  <p id="gQ"></p>
+  <input id="gA" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3">
+  <p class="gerr" id="gErr" role="alert"></p>
+  <div class="dbtns"><button id="gNo"></button><button id="gYes"></button></div>
+</dialog>
+
+<script>
+{
+/* Halaman Ibu Bapa — kemajuan semua modul (dari SiapSedia.modules) & padam kemajuan.
+   Privasi: hanya membaca/memadam bintang dalam storan peranti ini. Tiada nama, tiada akaun,
+   tiada data dihantar. Pilihan bahasa tidak dipadam. */
+const TX={
+  ms:{title:"Untuk Ibu Bapa",intro:"Kemajuan anak dalam peranti ini.",del:"🗑️ Padam",delAll:"🗑️ Padam semua kemajuan",
+    gT:"Untuk ibu bapa sahaja",gQ:(a,b,what)=>`Untuk padam kemajuan ${what}, jawab: berapa ${a} + ${b}?`,
+    allName:"SEMUA modul",gNo:"Batal",gYes:"Padam",gErr:"Jawapan salah. Cuba lagi.",done:what=>`✅ Kemajuan ${what} sudah dipadam.`,
+    tipsT:"💡 Tips",tips:["Biar anak cuba sendiri dahulu. Jika keliru, tekan 👆 Tunjuk untuk lihat cara menulis.","Mula dengan ✏️ Garisan Asas sebelum huruf, terutama untuk anak 5 tahun.","10–15 minit sehari sudah cukup. Puji usaha anak, bukan bilangan bintang sahaja."],
+    note:"Semua data disimpan dalam peranti ini sahaja. Tiada nama, akaun atau maklumat peribadi anak disimpan atau dihantar.",
+    aHome:"Menu utama",aLang:"Bahasa",beta:"🧪 Percubaan"},
+  en:{title:"For Parents",intro:"Your child's progress on this device.",del:"🗑️ Clear",delAll:"🗑️ Clear all progress",
+    gT:"For parents only",gQ:(a,b,what)=>`To clear progress for ${what}, answer: what is ${a} + ${b}?`,
+    allName:"ALL modules",gNo:"Cancel",gYes:"Clear",gErr:"Wrong answer. Try again.",done:what=>`✅ Progress for ${what} has been cleared.`,
+    tipsT:"💡 Tips",tips:["Let your child try first. If they are unsure, tap 👆 Show me to see how to write it.","Start with ✏️ Warm-up Lines before letters, especially for 5-year-olds.","10–15 minutes a day is enough. Praise the effort, not just the stars."],
+    note:"All data is stored on this device only. No names, accounts or personal information about your child are stored or sent.",
+    aHome:"Home",aLang:"Language",beta:"🧪 Trial"}
+};
+const $=id=>document.getElementById(id),MODS=SiapSedia.modules.filter(m=>m.href);
+let lang=SiapSedia.getLang(),pending=null,ans=0;
+const tx=()=>TX[lang];
+const total=m=>m.parts.reduce((t,p)=>t+SiapSedia.partStars(m,p[0]),0);
+const max=m=>m.parts.reduce((t,p)=>t+p[2],0);
+
+function render(){
+  const t=tx();document.documentElement.lang=lang;document.title=t.title;$("title").textContent=t.title;
+  $("intro").textContent=t.intro;$("delAll").textContent=t.delAll;$("tipsT").textContent=t.tipsT;$("note").textContent=t.note;
+  $("tips").innerHTML=t.tips.map(s=>`<li>${s}</li>`).join("");
+  $("home").setAttribute("aria-label",t.aHome);$("langGrp").setAttribute("aria-label",t.aLang);
+  $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
+  $("list").innerHTML=MODS.map(m=>{
+    const s=total(m),mx=max(m),pc=Math.round(100*s/mx);
+    const parts=m.parts.length>1?`<div class="parts">${m.parts.map(p=>`<span>${p[1]}: ⭐ ${SiapSedia.partStars(m,p[0])} / ${p[2]}</span>`).join("")}</div>`:"";
+    return `<li class="row"><div class="head"><span class="ic" aria-hidden="true">${m.ic}</span>
+      <span><b>${m[lang]}${m.beta?`<span class="beta">${t.beta}</span>`:""}</b><small>⭐ ${s} / ${mx} · ${pc}%</small></span>
+      <button class="del" data-id="${m.id}" aria-label="${t.del} — ${m[lang]}">${t.del}</button></div>
+      <div class="bar" aria-hidden="true"><i style="width:${pc}%"></i></div>${parts}</li>`}).join("");
+}
+// Pagar ibu bapa: soalan tambah rawak (jawapan 10–18) sebelum memadam
+function ask(id){
+  const t=tx(),a=5+Math.floor(Math.random()*5),b=5+Math.floor(Math.random()*5);ans=a+b;pending=id;
+  const what=id==="*"?t.allName:`"${MODS.find(m=>m.id===id)[lang]}"`;
+  $("gT").textContent=t.gT;$("gQ").textContent=t.gQ(a,b,what);$("gNo").textContent=t.gNo;$("gYes").textContent=t.gYes;
+  $("gA").value="";$("gErr").textContent="";$("status").textContent="";
+  $("gate").showModal();$("gA").focus();
+}
+function confirmDel(){
+  const t=tx();
+  if(+$("gA").value.trim()!==ans){$("gErr").textContent=t.gErr;$("gA").select();return}
+  const ids=pending==="*"?MODS.map(m=>m.id):[pending];
+  ids.forEach(id=>SiapSedia.clearProgress(id));
+  const what=pending==="*"?t.allName:`"${MODS.find(m=>m.id===pending)[lang]}"`;
+  $("gate").close();render();$("status").textContent=t.done(what);
+}
+$("list").addEventListener("click",e=>{const b=e.target.closest(".del");if(b)ask(b.dataset.id)});
+$("delAll").onclick=()=>ask("*");
+$("gNo").onclick=()=>$("gate").close();
+$("gYes").onclick=confirmDel;
+$("gA").addEventListener("keydown",e=>{if(e.key==="Enter")confirmDel()});
+$("langMs").onclick=()=>{lang="ms";SiapSedia.setLang("ms");render()};
+$("langEn").onclick=()=>{lang="en";SiapSedia.setLang("en");render()};
+addEventListener("pageshow",()=>{lang=SiapSedia.getLang();render()});
+render();
+}
+</script>
+</body>
+</html>

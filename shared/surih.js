@@ -14,7 +14,9 @@ const ln=(x1,y1,x2,y2)=>{const n=Math.max(2,Math.ceil(Math.hypot(x2-x1,y2-y1)/.0
 const ar=(cx,cy,rx,ry,a0,a1)=>{const r=Math.PI/180,n=Math.max(6,Math.ceil(Math.abs(a1-a0)*r*Math.max(rx,ry)/.008)),p=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*r;p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}return p};
 const cat=(...s)=>s.reduce((a,b)=>a.concat(a.length?b.slice(1):b),[]);
 const dot=(x,y)=>[[x,y]];
-SiapSedia.path={T,X,B,D,ln,ar,cat,dot};
+// Garisan berbilang titik: pl(x1,y1, x2,y2, x3,y3, ...) — sambungan garis lurus pendek
+const pl=(...v)=>{const s=[];for(let i=2;i<v.length;i+=2)s.push(ln(v[i-2],v[i-1],v[i],v[i+1]));return cat(...s)};
+SiapSedia.path={T,X,B,D,ln,ar,cat,dot,pl};
 
 /* Teks umum enjin. Modul tambah: title, item ("huruf"/"letter"), Item ("Huruf"/"Letter"), dan boleh tindih yang lain. */
 const BASE={
@@ -43,8 +45,13 @@ const BASE={
    key(i)    kunci simpanan bintang item i (lalai: String(i))
    label(i,mode)        teks item (jalur & kad)
    glyph(i,mode)        senarai garisan item
-   card(i,lang,mode)    {pic:HTML gambar, word:teks}
+   card(i,lang,mode)    {pic:HTML gambar, word:teks} atau {pic, html:HTML perkataan}
    say(i,lang)          teks untuk butang Dengar
+   sayLang              bahasa suara butang Dengar jika berbeza daripada bahasa UI (contoh Jawi: "ms")
+   sayItems(i,lang)     (pilihan) jujukan Dengar dengan rakaman: [[teks, jeda ms, "audio/nama-asas"], ...]
+                        menggantikan say(); bahagian tanpa rakaman disebut dengan suara mesin
+   clips(i,lang)        (pilihan) senarai nama asas rakaman untuk dimuat lebih awal bila item dibuka
+   rtl                  true = tulisan kanan ke kiri (jalur & butang Sebelum/Seterusnya diterbalikkan)
    tx {ms:{...},en:{...}} */
 SiapSedia.surih=function(cfg){
 const modes=cfg.modes||[{id:"N"}],N=cfg.count,MAX=N*3*modes.length;
@@ -79,6 +86,7 @@ document.body.innerHTML=`
   </aside>
 </main>
 <div class="stripWrap"><nav class="strip" id="strip"></nav><p class="note" id="note"></p></div>`;
+if(cfg.rtl)document.body.classList.add("rtl");
 
 /* ---------- Keadaan ---------- */
 const COLS=["#ff6b4a","#2f9bdc","#2fbf71","#8b5cf6","#14263b"];
@@ -242,12 +250,16 @@ new ResizeObserver(()=>resize()).observe(stage);
 
 /* ---------- Muat item & paparan ---------- */
 function updWord(){
-  const c=cfg.card(idx,lang,mode);$("pic").innerHTML=c.pic;$("big").textContent=ch();$("wordTxt").textContent=c.word;
+  const c=cfg.card(idx,lang,mode);$("pic").innerHTML=c.pic;$("big").textContent=ch();
+  if(c.html!=null)$("wordTxt").innerHTML=c.html;else $("wordTxt").textContent=c.word;
 }
 function load(i){
-  idx=(i+N)%N;strokes=[];cur=null;done=false;clearFx();
+  idx=(i+N)%N;strokes=[];cur=null;done=false;clearFx();SiapSedia.stopSpeech();
+  if(cfg.clips)SiapSedia.preload(cfg.clips(idx,lang));
   buildTpl();kCur=0;updWord();drawGuide();redrawInk();setProg();msg(tx().start(tx().item,ch()));renderStrip();
-  const st=$("strip"),b=st.children[idx];if(b)st.scrollTo({left:b.offsetLeft-st.offsetLeft-st.clientWidth/2+b.offsetWidth/2,behavior:reduced()?"auto":"smooth"});
+  // Tengahkan butang dalam jalur (tatal jalur sahaja, bukan halaman; berfungsi untuk kiri→kanan & kanan→kiri)
+  const st=$("strip"),b=st.children[idx];
+  if(b){const br=b.getBoundingClientRect(),sr=st.getBoundingClientRect();st.scrollBy({left:br.left+br.width/2-(sr.left+sr.width/2),behavior:reduced()?"auto":"smooth"})}
 }
 function renderStrip(){
   const t=tx();let h="";
@@ -276,7 +288,9 @@ function setLang(l){
 $("colors").insertAdjacentHTML("beforeend",COLS.map((c,i)=>`<button class="sw" style="background:${c}" data-c="${c}" aria-pressed="${i===0}"></button>`).join(""));
 $("colors").addEventListener("click",e=>{const b=e.target.closest(".sw");if(!b)return;color=b.dataset.c;for(const s of document.querySelectorAll(".sw"))s.setAttribute("aria-pressed",s===b)});
 $("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(+b.dataset.i)});
-$("say").onclick=()=>speak(cfg.say(idx,lang));
+$("say").onclick=()=>cfg.sayItems
+  ?SiapSedia.speakSeq(cfg.sayItems(idx,lang),cfg.sayLang||lang)
+  :SiapSedia.speak(cfg.say(idx,lang),cfg.sayLang||lang);
 $("show").onclick=demo;
 $("undo").onclick=()=>{if(done)return;strokes.pop();redrawInk();setProg()};
 $("clear").onclick=()=>{strokes=[];done=false;clearFx();redrawInk();setProg();msg(tx().retry(tx().item,ch()))};
@@ -284,7 +298,8 @@ $("check").onclick=()=>{if(!done)finish()};
 $("next").onclick=()=>load(idx+1);$("prev").onclick=()=>load(idx-1);
 if($("modeGrp"))$("modeGrp").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
 $("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")load(idx+1);if(e.key==="ArrowLeft")load(idx-1)});
+const fwd=cfg.rtl?"ArrowLeft":"ArrowRight",back=cfg.rtl?"ArrowRight":"ArrowLeft";
+document.addEventListener("keydown",e=>{if(e.key===fwd)load(idx+1);if(e.key===back)load(idx-1)});
 try{speechSynthesis.getVoices()}catch(e){}
 
 document.querySelectorAll("#modeGrp button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));

@@ -18,7 +18,29 @@ window.SiapSedia=(()=>{
     if(v){u.voice=v;u.lang=v.lang}else u.lang=lang==="ms"?"ms-MY":"en-GB";
     u.rate=opt.rate||.85;if(opt.onend){u.onend=opt.onend;u.onerror=opt.onend}
     speechSynthesis.speak(u)}catch(e){if(opt.onend)opt.onend()}}
-  function stop(){seqId++;try{speechSynthesis.cancel()}catch(e){}}
+  /* Rakaman suara (fail audio guru). Fail dicari ikut "nama asas" tanpa sambungan:
+     audio/01-huruf-alif → cuba .m4a, kemudian .mp3, kemudian .wav. Jika tiada, guna suara mesin.
+     Fail dimuat dahulu (preload) sebagai blob supaya:
+       - main serta-merta bila butang ditekan (iPad hanya benarkan bunyi terus dari sentuhan),
+       - service worker boleh cache fail penuh (berfungsi tanpa internet selepas dimainkan sekali).
+     Rakaman hanya fail statik dalam projek; tiada apa-apa dirakam atau dihantar dari peranti pengguna. */
+  const player=new Audio(),clips={},ready={};
+  function loadClip(base){
+    if(!clips[base])clips[base]=(async()=>{
+      for(const ext of [".m4a",".mp3",".wav"]){
+        try{const r=await fetch(base+ext);if(r.ok){const b=await r.blob();if(b.size>0)return ready[base]=URL.createObjectURL(b)}}catch(e){}
+      }
+      return null;
+    })();
+    return clips[base];
+  }
+  // Main rakaman; ok() bila habis, fail() jika pelayar enggan memainkannya
+  function playClip(url,ok,fail){
+    let fin=false;const end=f=>{if(fin)return;fin=true;player.onended=player.onerror=null;f()};
+    player.onended=()=>end(ok);player.onerror=()=>end(fail);
+    try{player.src=url;const p=player.play();if(p&&p.catch)p.catch(()=>end(fail))}catch(e){end(fail)}
+  }
+  function stop(){seqId++;try{speechSynthesis.cancel()}catch(e){}try{player.onended=player.onerror=null;player.pause()}catch(e){}}
   return{
     getLang(){return get(LANG_KEY)==="en"?"en":"ms"},
     setLang(l){set(LANG_KEY,l==="en"?"en":"ms")},
@@ -32,24 +54,56 @@ window.SiapSedia=(()=>{
     // Jeda dikira selepas bahagian itu habis disebut. Panggilan speak/speakSeq/stopSpeech baharu membatalkannya.
     // Kita tidak bergantung pada "onend": Safari iPad kadang-kadang menghantarnya sebaik suara MULA,
     // jadi jeda termakan oleh masa bercakap. Sebaliknya, semak setiap 100ms sehingga suara benar-benar senyap.
+    // Setiap bahagian boleh ada rakaman: [teks, jeda, "audio/01-huruf-alif"]. Jika rakaman sudah
+    // dimuat (lihat preload), ia dimainkan; jika tidak, teks disebut dengan suara mesin.
     speakSeq(items,lang,opt={}){
       stop();const id=seqId;
       const busy=()=>{try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){return false}};
-      const next=i=>{
-        if(id!==seqId||i>=items.length)return;
+      const after=(i,gap)=>{if(id===seqId)setTimeout(()=>next(i+1),gap||0)};
+      const tts=i=>{
         const [text,gap]=items[i],t0=Date.now(),max=2500+text.length*250;
         say(text,lang,opt);
         const poll=setInterval(()=>{
           if(id!==seqId){clearInterval(poll);return}
           const el=Date.now()-t0;
           // tunggu sekurang-kurangnya 300ms supaya suara sempat bermula; had masa jika pelayar tersekat
-          if((el>300&&!busy())||el>max){clearInterval(poll);setTimeout(()=>next(i+1),gap||0)}
+          if((el>300&&!busy())||el>max){clearInterval(poll);after(i,gap)}
         },100);
+      };
+      const next=i=>{
+        if(id!==seqId||i>=items.length)return;
+        const [,gap,clip]=items[i],url=clip&&ready[clip];
+        if(url)playClip(url,()=>after(i,gap),()=>{if(id===seqId)tts(i)});else tts(i);
       };
       next(0);
     },
     stopSpeech:stop,
+    // Muat rakaman lebih awal (contoh bila huruf dibuka), supaya sedia bila butang Dengar ditekan.
+    preload(bases){for(const b of bases||[])loadClip(b)},
+    // Untuk semakan: adakah rakaman ini ada & sudah dimuat?
+    hasClip(base){return !!ready[base]},
     // Kunci kemajuan setiap modul (supaya menu utama boleh papar bintang)
-    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1"}
+    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1"},
+    /* Senarai modul — SATU sumber untuk menu utama dan Halaman Ibu Bapa.
+       Tambah modul baharu di sini (href kosong = "akan datang"). href relatif kepada akar laman.
+       parts: kumpulan kemajuan dalam storan modul [kunci, label, max bintang].
+       perLang: kandungan berbeza ikut bahasa → menu kira bintang bahasa semasa sahaja.
+       beta: papar label "Percubaan" sehingga disemak guru. */
+    modules:[
+      {id:"garisan",href:"garisan/index.html",ic:"✏️",ms:"Garisan Asas",en:"Warm-up Lines",parts:[["N","",39]]},
+      {id:"huruf",href:"huruf/index.html",ic:"🔤",ms:"Surih Huruf",en:"Trace Letters",parts:[["U","A B C",78],["L","a b c",78]]},
+      {id:"bunyi",href:"bunyi/index.html",ic:"👂",ms:"Bunyi Awal",en:"First Sounds",perLang:true,parts:[["ms","BM",78],["en","EN",78]]},
+      {id:"nombor",href:"nombor/index.html",ic:"🔢",ms:"Surih Nombor",en:"Trace Numbers",parts:[["N","0–10",33]]},
+      {id:"sukukata",href:"suku-kata/index.html",ic:"🧩",ms:"Suku Kata",en:"Syllables",perLang:true,parts:[["ms","BM",30],["en","EN",30]]},
+      {id:"kira",href:"kira/index.html",ic:"🧮",ms:"Kira & Padan",en:"Count & Match",parts:[["A","🍎 → 3",30],["B","3 → 🍎",30]]}
+      // Surih Hijaiyah & Surih Jawi Tunggal: di cabang modul-jawi, menunggu semakan guru
+    ],
+    // Bintang satu kumpulan kemajuan (contoh huruf besar "U"), dibaca dari storan
+    partStars(m,part){
+      const s=this.readJSON(this.keys[m.id]),g=s&&typeof s==="object"?s[part]:null;
+      let t=0;if(g&&typeof g==="object")for(const v of Object.values(g))t+=+v||0;return t;
+    },
+    // Padam kemajuan satu modul (hanya data dalam peranti ini)
+    clearProgress(id){try{localStorage.removeItem(this.keys[id])}catch(e){}}
   };
 })();

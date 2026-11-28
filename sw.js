@@ -6,13 +6,13 @@
    Strategi: papar dari cache serta-merta (laju & berfungsi tanpa internet), dan kemas kini
    cache di latar belakang bila ada internet. Perubahan kelihatan pada lawatan seterusnya.
    Tiada data peribadi disimpan di sini — hanya fail laman & fon. */
-const VERSION="v5";
+const VERSION="v9";
 const CACHE="siapsedia-"+VERSION,FONTS="siapsedia-fonts";
 const FILES=[
   "./","index.html","manifest.webmanifest",
   "icons/icon-192.png","icons/icon-512.png",
   "shared/tema.css","shared/surih.css","shared/siapsedia.js","shared/surih.js",
-  "huruf/index.html","nombor/index.html","suku-kata/index.html"
+  "huruf/index.html","nombor/index.html","suku-kata/index.html","kira/index.html","garisan/index.html","ibubapa/index.html","bunyi/index.html"
 ];
 const isFont=u=>u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com";
 

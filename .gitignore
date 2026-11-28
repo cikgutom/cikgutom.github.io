@@ -1,6 +1,12 @@
 # Tetapan Claude Code peribadi — jangan terbitkan
 .claude/
 
+# Bahan untuk dikongsi (QR, poster) — bukan sebahagian laman
+bahan-kongsi/
+
+# Nota peribadi pengguna
+cara save audio.txt
+
 # Fail sistem
 Thumbs.db
 Desktop.ini
