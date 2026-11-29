@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Emosi & Keselamatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<script src="../shared/kuiz-soalan.js"></script>
+</head>
+<body>
+<script>
+{
+/* Modul Emosi, Nilai & Keselamatan (KSPK Sosioemosi, Keterampilan Diri, Pendidikan Moral) — data sahaja.
+   E: kenal emosi.  N: nilai murni (apa yang patut dibuat).  K: kebersihan & keselamatan diri. */
+SiapSedia.kuizSoalan({
+  storeKey:SiapSedia.keys.emosi,
+  title:{ms:"Emosi & Keselamatan",en:"Feelings & Safety"},
+  modes:[
+    {id:"E",label:"😀😢😠",rounds:[
+      ["Bagaimana perasaan dia?","How does this child feel?","😀",[["😀","gembira","happy"],["😢","sedih","sad"],["😠","marah","angry"]]],
+      ["Bagaimana perasaan dia?","How does this child feel?","😢",[["😢","sedih","sad"],["😀","gembira","happy"],["😨","takut","scared"]]],
+      ["Bagaimana perasaan dia?","How does this child feel?","😠",[["😠","marah","angry"],["😴","mengantuk","sleepy"],["😀","gembira","happy"]]],
+      ["Bagaimana perasaan dia?","How does this child feel?","😨",[["😨","takut","scared"],["😀","gembira","happy"],["😠","marah","angry"]]],
+      ["Bagaimana perasaan dia?","How does this child feel?","😲",[["😲","terkejut","surprised"],["😢","sedih","sad"],["😴","mengantuk","sleepy"]]],
+      ["Dapat hadiah hari jadi. Rasa …","You get a birthday present. You feel …","🎁",[["😀","gembira","happy"],["😢","sedih","sad"],["😠","marah","angry"]]],
+      ["Aiskrim jatuh ke lantai. Rasa …","Your ice cream falls on the floor. You feel …","🍦",[["😢","sedih","sad"],["😀","gembira","happy"],["😴","mengantuk","sleepy"]]],
+      ["Bila kawan sedih, kita …","When a friend is sad, we …","😢",[["🤗","peluk & pujuk","give a hug"],["😆","ketawakan dia","laugh at them"],["🚶","tinggalkan dia","walk away"]]]
+    ]},
+    {id:"N",label:"🤝💛",rounds:[ // nilai murni
+      ["Kawan jatuh. Apa patut kita buat?","A friend falls down. What should we do?","🤕",[["🤝","tolong dia","help them"],["😆","ketawa","laugh"],["🏃","lari","run away"]]],
+      ["Apa kita cakap bila diberi hadiah?","What do we say when we get a gift?","🎁",[["🙏","terima kasih","thank you"],["😠","tak mahu","no way"],["🤐","diam saja","say nothing"]]],
+      ["Ada satu mainan, dua kanak-kanak. Kita …","One toy, two children. We …","🧸",[["🤝","berkongsi","share"],["✊","rampas","grab it"],["😭","menangis","cry"]]],
+      ["Selepas bermain, mainan perlu …","After playing, toys should be …","🧸",[["🧺","dikemas","tidied up"],["🗑️","dibuang","thrown away"],["🌧️","dibiar di luar","left outside"]]],
+      ["Bila bertemu guru, kita …","When we meet our teacher, we …","👩‍🏫",[["👋","beri salam","greet them"],["🙈","sembunyi","hide"],["😝","jelir lidah","stick out tongue"]]],
+      ["Ibu sedang sibuk memasak. Kita …","Mum is busy cooking. We …","👩‍🍳",[["🤲","menolong","help"],["📢","menjerit","shout"],["🎮","main sahaja","just play"]]],
+      ["Tersilap pijak kaki kawan. Kita cakap …","You step on a friend's foot by mistake. You say …","🦶",[["🙇","minta maaf","sorry"],["😆","padan muka","serves you right"],["🤐","diam","nothing"]]],
+      ["Sampah di lantai kelas. Kita …","Rubbish on the classroom floor. We …","🍬",[["🗑️","buang ke tong sampah","put it in the bin"],["🙈","buat tak nampak","ignore it"],["👣","pijak","step on it"]]]
+    ]},
+    {id:"K",label:"🧼🚦",rounds:[ // kebersihan & keselamatan
+      ["Sebelum makan, kita …","Before eating, we …","🍚",[["🧼","basuh tangan","wash our hands"],["⚽","main bola","play ball"],["📺","tonton TV","watch TV"]]],
+      ["Lampu isyarat merah. Kita …","The traffic light is red. We …","🚦",[["✋","berhenti","stop"],["🏃","lintas cepat","run across"],["💃","menari","dance"]]],
+      ["Melintas jalan, kita pegang tangan …","When crossing the road, we hold hands with …","🚸",[["👩","ibu atau ayah","mum or dad"],["🐶","anjing","a dog"],["🎈","belon","a balloon"]]],
+      ["Orang tak dikenali beri gula-gula. Kita …","A stranger offers sweets. We …","🍭",[["🙅","tolak & beritahu ibu bapa","say no & tell a parent"],["😋","ambil & makan","take & eat"],["🚶","ikut dia","go with them"]]],
+      ["Benda ini panas! Kita …","This is hot! We …","🔥",[["🚫","jangan sentuh","don't touch"],["✋","pegang","touch it"],["👅","jilat","lick it"]]],
+      ["Naik kereta, kita pakai …","In the car, we wear a …","🚗",[["🔒","tali pinggang keledar","seat belt"],["🎩","topi","hat"],["🕶️","cermin mata hitam","sunglasses"]]],
+      ["Selepas bangun tidur, kita …","After waking up, we …","🛏️",[["🦷","gosok gigi","brush our teeth"],["🍬","makan gula-gula","eat sweets"],["📱","main telefon","play on a phone"]]],
+      ["Bila batuk, kita tutup mulut dengan …","When we cough, we cover our mouth with our …","🤧",[["💪","siku","elbow"],["🦶","kaki","foot"],["🍽️","pinggan","plate"]]]
+    ]}
+  ]
+});
+}
+</script>
+</body>
+</html>

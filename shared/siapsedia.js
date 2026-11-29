@@ -89,7 +89,7 @@ window.SiapSedia=(()=>{
     slug(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")},
     clip(lang,text){return new URL(`audio/${lang}/${this.slug(text)}`,ROOT).href},
     // Kunci kemajuan setiap modul (supaya menu utama boleh papar bintang)
-    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1",corak:"corak-susun-v1",wang:"wang-v1",masa:"masa-v1",sukujawi:"suku-kata-jawi-v1",sambungjawi:"sambung-jawi-v1"},
+    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1",corak:"corak-susun-v1",wang:"wang-v1",masa:"masa-v1",sukujawi:"suku-kata-jawi-v1",sambungjawi:"sambung-jawi-v1",kedudukan:"kedudukan-3d-v1",sains:"sains-awal-v1",emosi:"emosi-keselamatan-v1",komuniti:"keluarga-komuniti-v1",doa:"doa-adab-v1"},
     /* Senarai modul — SATU sumber untuk menu utama dan Halaman Ibu Bapa.
        Tambah modul baharu di sini (href kosong = "akan datang"). href relatif kepada akar laman.
        parts: kumpulan kemajuan dalam storan modul [kunci, label, max bintang].
@@ -116,14 +116,19 @@ window.SiapSedia=(()=>{
       {id:"corak",cat:"mat",href:"corak/index.html",ic:"🧩",ms:"Corak & Susun",en:"Patterns & Order",parts:[["C","🔴🔵❓",30],["S","🐭→🐘",24],["A","🍎🍌🚗",30]],sticker:["🦚",28]},
       {id:"wang",cat:"mat",href:"wang/index.html",ic:"💰",ms:"Wang",en:"Money",parts:[["K","👛 RM?",18],["B","🛒 RM",24]],sticker:["🐷",14]},
       {id:"masa",cat:"mat",href:"masa/index.html",ic:"🕒",ms:"Masa",en:"Time",perLang:true,parts:[["ms-W","BM 🌅🌙",24],["ms-H","BM 📅",21],["ms-J","BM 🕒",24],["en-W","EN 🌅🌙",24],["en-H","EN 📅",21],["en-J","EN 🕒",24]],sticker:["🐓",23]},
+      {id:"kedudukan",cat:"mat",href:"kedudukan/index.html",ic:"📦",ms:"Kedudukan & Bentuk 3D",en:"Position & 3D Shapes",parts:[["P","🐱📦",30],["B","⚽🎲🥫",30]],sticker:["🦓",20]},
+      {id:"sains",cat:"diri",href:"sains/index.html",ic:"🔬",ms:"Sains Awal",en:"Early Science",parts:[["D","👁️👂👃",24],["H","🐟🌊",30],["C","🌱☀️🌧️",24]],sticker:["🐞",26]},
+      {id:"emosi",cat:"diri",href:"emosi/index.html",ic:"😊",ms:"Emosi & Keselamatan",en:"Feelings & Safety",parts:[["E","😀😢😠",24],["N","🤝💛",24],["K","🧼🚦",24]],sticker:["🦄",24]},
+      {id:"komuniti",cat:"diri",href:"komuniti/index.html",ic:"🏘️",ms:"Keluarga & Komuniti",en:"Family & Community",parts:[["F","👨‍👩‍👧",24],["P","👨‍🚒👩‍⚕️",24],["M","🌺🐯",24]],sticker:["🐠",24]},
       {id:"warna",cat:"mat",href:"warna/index.html",ic:"🎨",ms:"Warna & Bentuk",en:"Colours & Shapes",parts:[["N","",36]],sticker:["🌈",12]},
       {id:"jawi",cat:"jawi",href:"jawi/index.html",ic:"🕌",ms:"Surih Jawi Tunggal",en:"Trace Jawi Letters",beta:true,parts:[["N","",105]]},
       {id:"sukujawi",cat:"jawi",href:"suku-jawi/index.html",ic:"🧩",ms:"Suku Kata Jawi",en:"Jawi Syllables",beta:true,parts:[["A","ba → با",45],["B","🧩 بوکو",54]]},
       {id:"sambungjawi",cat:"jawi",href:"sambung-jawi/index.html",ic:"🔗",ms:"Sambung Huruf Jawi",en:"Join Jawi Letters",beta:true,parts:[["A","🔤 → 🔗",54],["B","🧩 🔤",54]]},
-      {id:"hijaiyah",cat:"jawi",href:"hijaiyah/index.html",ic:"📜",ms:"Surih Hijaiyah",en:"Trace Hijaiyah",beta:true,parts:[["N","",90]]}
+      {id:"hijaiyah",cat:"jawi",href:"hijaiyah/index.html",ic:"📜",ms:"Surih Hijaiyah",en:"Trace Hijaiyah",beta:true,parts:[["N","",90]]},
+      {id:"doa",cat:"jawi",href:"doa/index.html",ic:"🤲",ms:"Doa Harian & Adab",en:"Daily Prayers & Manners",beta:true,parts:[["D","🤲",24],["A","🙋✋",24],["R","🕌📖",24]]}
     ],
     // Kategori menu utama (ikut susunan)
-    cats:[["bahasa","📖 Bahasa","📖 Language"],["mat","🔢 Matematik","🔢 Maths"],["jawi","🕌 Jawi","🕌 Jawi"]],
+    cats:[["bahasa","📖 Bahasa","📖 Language"],["mat","🔢 Matematik","🔢 Maths"],["diri","🌱 Diri & Dunia","🌱 Me & My World"],["jawi","🕌 Jawi & Agama","🕌 Jawi & Islam"]],
     // Kumpulan kemajuan bahasa semasa untuk modul perLang ("ms" atau "ms-A" …)
     partsFor(m,lang){return m.perLang?m.parts.filter(p=>p[0]===lang||p[0].startsWith(lang+"-")):m.parts},
     // Jumlah bintang modul (semua kumpulan & bahasa) — untuk pelekat

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Keluarga & Komuniti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<script src="../shared/kuiz-soalan.js"></script>
+</head>
+<body>
+<script>
+{
+/* Modul Keluarga & Komuniti (KSPK Kemanusiaan) — data sahaja (../shared/kuiz-soalan.js).
+   F: ahli keluarga.  P: pekerjaan dalam komuniti.  M: mengenal Malaysia.
+   Emoji pekerjaan guna bentuk lama (👨‍🚒, 👩‍⚕️ …) supaya dipapar pada peranti lama. */
+SiapSedia.kuizSoalan({
+  storeKey:SiapSedia.keys.komuniti,
+  title:{ms:"Keluarga & Komuniti",en:"Family & Community"},
+  modes:[
+    {id:"F",label:"👨‍👩‍👧",rounds:[
+      ["Siapa ini? Ayah kepada ayah kita.","Who is this? Our father's father.","👴",[["👴","datuk","grandfather"],["👶","adik","baby"],["👦","abang","big brother"]]],
+      ["Siapa ini? Ibu kepada ibu kita.","Who is this? Our mother's mother.","👵",[["👵","nenek","grandmother"],["👧","kakak","big sister"],["👩","ibu","mother"]]],
+      ["Siapa yang melahirkan kita?","Who gave birth to us?","🤱",[["👩","ibu","mother"],["👴","datuk","grandfather"],["👦","abang","big brother"]]],
+      ["Bayi dalam keluarga dipanggil …","The baby in the family is called …","👶",[["👶","adik","little sibling"],["👵","nenek","grandmother"],["👨","ayah","father"]]],
+      ["Anak lelaki yang lebih tua dipanggil …","An older boy in the family is our …","👦",[["👦","abang","big brother"],["👶","adik","baby"],["👴","datuk","grandfather"]]],
+      ["Anak perempuan yang lebih tua dipanggil …","An older girl in the family is our …","👧",[["👧","kakak","big sister"],["👵","nenek","grandmother"],["👶","adik","baby"]]],
+      ["Kita tinggal bersama keluarga di …","We live with our family in a …","👨‍👩‍👧",[["🏠","rumah","house"],["🏫","sekolah","school"],["🏥","hospital","hospital"]]],
+      ["Bagaimana kita sayang keluarga?","How do we show love to our family?","❤️",[["🤗","peluk & tolong","hug & help"],["😠","marah","get angry"],["🙉","tak dengar cakap","don't listen"]]]
+    ]},
+    {id:"P",label:"👨‍🚒👩‍⚕️",rounds:[
+      ["Siapa memadam api?","Who puts out fires?","🔥",[["👨‍🚒","bomba","firefighter"],["👨‍🍳","tukang masak","cook"],["👩‍🏫","guru","teacher"]]],
+      ["Siapa merawat orang sakit?","Who looks after sick people?","🤒",[["👩‍⚕️","doktor","doctor"],["👮","polis","police officer"],["👨‍🌾","petani","farmer"]]],
+      ["Siapa mengajar di sekolah?","Who teaches at school?","🏫",[["👩‍🏫","guru","teacher"],["👨‍✈️","juruterbang","pilot"],["👨‍🚒","bomba","firefighter"]]],
+      ["Siapa menjaga keselamatan & menangkap pencuri?","Who keeps us safe and catches thieves?","🚓",[["👮","polis","police officer"],["👩‍⚕️","doktor","doctor"],["👨‍🍳","tukang masak","cook"]]],
+      ["Siapa menanam padi & sayur?","Who grows rice and vegetables?","🌾",[["👨‍🌾","petani","farmer"],["👩‍🏫","guru","teacher"],["👮","polis","police officer"]]],
+      ["Siapa memandu kapal terbang?","Who flies an aeroplane?","✈️",[["👨‍✈️","juruterbang","pilot"],["👨‍🌾","petani","farmer"],["👩‍⚕️","doktor","doctor"]]],
+      ["Siapa memasak di restoran?","Who cooks in a restaurant?","🍳",[["👨‍🍳","tukang masak","cook"],["👨‍🚒","bomba","firefighter"],["👩‍🏫","guru","teacher"]]],
+      ["Siapa menghantar surat?","Who delivers letters?","✉️",[["📮","posmen","postman"],["👨‍✈️","juruterbang","pilot"],["👨‍🌾","petani","farmer"]]]
+    ]},
+    {id:"M",label:"🌺🐯",rounds:[
+      ["Negara kita ialah …","Our country is …","🗺️",[["🌺","Malaysia","Malaysia"],["🗼","Perancis","France"],["🗽","Amerika","America"]]],
+      ["Bunga kebangsaan Malaysia ialah …","Malaysia's national flower is the …","🌺",[["🌺","bunga raya","hibiscus"],["🌹","mawar","rose"],["🌻","matahari","sunflower"]]],
+      ["Haiwan pada jata negara Malaysia ialah …","The animal on Malaysia's coat of arms is the …","🛡️",[["🐯","harimau","tiger"],["🐘","gajah","elephant"],["🐒","monyet","monkey"]]],
+      ["Bahasa kebangsaan Malaysia ialah …","Malaysia's national language is …","🗣️",[["🇲","Bahasa Melayu","Malay"],["🇬","Bahasa Inggeris","English"],["🇯","Bahasa Jepun","Japanese"]].map(o=>["",o[1],o[2]])],
+      ["Ibu negara Malaysia ialah …","The capital city of Malaysia is …","🏙️",[["🏙️","Kuala Lumpur","Kuala Lumpur"],["🗼","Paris","Paris"],["🗽","New York","New York"]]],
+      ["Wang Malaysia dipanggil …","Malaysia's money is called …","💰",[["💵","Ringgit","Ringgit"],["💴","Yen","Yen"],["💶","Euro","Euro"]]],
+      ["Hari Kebangsaan disambut pada bulan …","National Day is celebrated in …","🎉",[["📅","Ogos","August"],["📅","Januari","January"],["📅","Disember","December"]]],
+      ["Kita hidup aman bersama rakan pelbagai kaum. Kita perlu …","We live peacefully with friends of many races. We should …","🤝",[["🤝","hormat-menghormati","respect each other"],["😠","bergaduh","fight"],["🙈","tak peduli","not care"]]]
+    ]}
+  ]
+});
+}
+</script>
+</body>
+</html>

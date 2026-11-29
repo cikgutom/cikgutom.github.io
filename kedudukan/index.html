@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Kedudukan & Bentuk 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+.scene{display:block;margin:0 auto;width:min(78vw,280px);height:auto}
+.s3{width:clamp(46px,11vw,60px);height:auto}
+.tile.tm .s3{margin-bottom:2px}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Kedudukan & Bentuk 3D (Ruang — KSPK Matematik). Enjin ../shared/kuiz.js.
+   P: kedudukan objek (atas, bawah, dalam, luar, depan, belakang, kiri, kanan) — pemandangan SVG ringkas.
+   B: bentuk 3D (sfera, kubus, kuboid, silinder, kon) — benda sebenar → nama bentuk. */
+const POS={atas:["di atas","on top"],bawah:["di bawah","under"],dalam:["di dalam","inside"],luar:["di luar","outside"],depan:["di depan","in front"],belakang:["di belakang","behind"],kiri:["di kiri","on the left"],kanan:["di kanan","on the right"]};
+// kotak terbuka (dalam/luar), meja (atas/bawah)
+const TABLE=`<g stroke="#6b4a2a" stroke-width="3"><rect x="40" y="96" width="140" height="14" rx="3" fill="#c98b4f"/><line x1="56" y1="110" x2="56" y2="182"/><line x1="164" y1="110" x2="164" y2="182"/></g>`;
+const FLOOR=`<line x1="10" y1="184" x2="210" y2="184" stroke="#b9c9db" stroke-width="3"/>`;
+const T=(e,x,y,s=52)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="middle">${e}</text>`;
+const svg=inner=>`<svg class="scene" viewBox="0 0 220 190" aria-hidden="true">${FLOOR}${inner}</svg>`;
+const SCENE={
+  atas:e=>svg(TABLE+T(e,110,72)),
+  bawah:e=>svg(TABLE+T(e,110,150,46)),
+  dalam:e=>svg(T(e,110,118,46)+`<path d="M60 120h100v62H60z" fill="#d9a25e" stroke="#8a5a24" stroke-width="3"/><path d="M60 120l-16-18M160 120l16-18" stroke="#8a5a24" stroke-width="3"/>`),
+  luar:e=>svg(`<path d="M30 120h90v62H30z" fill="#d9a25e" stroke="#8a5a24" stroke-width="3"/><path d="M30 120l-14-18M120 120l14-18" stroke="#8a5a24" stroke-width="3"/>`+T(e,170,156,46)),
+  depan:e=>svg(`<path d="M50 70h120v112H50z" fill="#d9a25e" stroke="#8a5a24" stroke-width="3"/>`+T(e,110,150,58)),
+  belakang:e=>svg(T(e,150,96,50)+`<path d="M40 70h120v112H40z" fill="#d9a25e" stroke="#8a5a24" stroke-width="3"/>`), // separuh tersorok di belakang tepi kotak
+  kiri:e=>svg(`<path d="M120 110h80v72h-80z" fill="#d9a25e" stroke="#8a5a24" stroke-width="3"/>`+T(e,62,152,50)),
+  kanan:e=>svg(`<path d="M20 110h80v72H20z" fill="#d9a25e" stroke="#8a5a24" stroke-width="3"/>`+T(e,158,152,50))
+};
+// [kedudukan betul, objek, 2 pengacau]
+const P=[["atas","🐱",["bawah","dalam"]],["bawah","🐶",["atas","belakang"]],["dalam","🐰",["luar","atas"]],["luar","🐸",["dalam","bawah"]],
+  ["depan","🐻",["belakang","atas"]],["belakang","🐼",["depan","bawah"]],["kiri","🐥",["kanan","atas"]],["kanan","🐢",["kiri","dalam"]],
+  ["atas","🍎",["bawah","depan"]],["dalam","⚽",["luar","belakang"]]];
+const NAME={"🐱":["kucing","cat"],"🐶":["anjing","dog"],"🐰":["arnab","rabbit"],"🐸":["katak","frog"],"🐻":["beruang","bear"],"🐼":["panda","panda"],"🐥":["anak ayam","chick"],"🐢":["kura-kura","turtle"],"🍎":["epal","apple"],"⚽":["bola","ball"]};
+const REF={atas:["meja","table"],bawah:["meja","table"]};
+// Bentuk 3D dilukis SVG
+const S3={
+  sfera:`<svg class="s3" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#7cc4f4" stroke="#14263b" stroke-width="2.5"/><ellipse cx="30" cy="30" rx="24" ry="7" fill="none" stroke="#14263b" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="22" cy="21" r="5" fill="#fff" opacity=".7"/></svg>`,
+  kubus:`<svg class="s3" viewBox="0 0 60 60"><path d="M12 22l18-10 18 10v22L30 54 12 44z" fill="#ffd36b" stroke="#14263b" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 22l18 10 18-10M30 32v22" fill="none" stroke="#14263b" stroke-width="2.5"/></svg>`,
+  kuboid:`<svg class="s3" viewBox="0 0 60 60"><path d="M4 26l16-9h36v20l-16 9H4z" fill="#a7e3b4" stroke="#14263b" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 26h36l16-9M40 26v20" fill="none" stroke="#14263b" stroke-width="2.5"/></svg>`,
+  silinder:`<svg class="s3" viewBox="0 0 60 60"><path d="M14 14v32a16 6 0 0 0 32 0V14" fill="#f9a8a8" stroke="#14263b" stroke-width="2.5"/><ellipse cx="30" cy="14" rx="16" ry="6" fill="#fcd0d0" stroke="#14263b" stroke-width="2.5"/></svg>`,
+  kon:`<svg class="s3" viewBox="0 0 60 60"><path d="M30 6L12 46a18 6 0 0 0 36 0z" fill="#c9b4f4" stroke="#14263b" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 46a18 6 0 0 1 36 0" fill="none" stroke="#14263b" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`
+};
+const SN={sfera:["sfera","sphere"],kubus:["kubus","cube"],kuboid:["kuboid","cuboid"],silinder:["silinder","cylinder"],kon:["kon","cone"]};
+const B=[["⚽","sfera"],["🎲","kubus"],["📦","kuboid"],["🥫","silinder"],["🍦","kon"],["🍊","sfera"],["🕯️","silinder"],["🌍","sfera"],["🎁","kubus"],["📚","kuboid"]];
+const TX={ms:{askP:(o,r)=>`Di mana ${o}?`,askB:"Benda ini berbentuk apa?",obj:"kotak"},en:{askP:(o,r)=>`Where is the ${o}?`,askB:"What shape is this?",obj:"box"}};
+const place=(arr,ans,i)=>{const o=arr.slice();o.splice(i%(arr.length+1),0,ans);return o};
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.kedudukan,
+  title:{ms:"Kedudukan & Bentuk 3D",en:"Position & 3D Shapes"},
+  modes:[{id:"P",label:"🐱📦"},{id:"B",label:"⚽🎲🥫"}],
+  count:m=>m==="P"?P.length:B.length,
+  item(i,m,l){
+    const L=l==="en"?1:0,t=TX[l];
+    if(m==="P"){const [pos,e,d]=P[i],ask=t.askP(NAME[e][L]);
+      return {strip:e,ask,q:SCENE[pos](e),say:[[ask,0]],type:"pick",tileClass:"word",
+        options:place(d.map(x=>({v:x,html:POS[x][L]})),{v:pos,html:POS[pos][L]},i),answer:pos,cols:1,done:{say:[[POS[pos][L],0]]}};}
+    const [e,s]=B[i],others=Object.keys(S3).filter(x=>x!==s),d=[others[i%4],others[(i+2)%4]];
+    return {strip:e,ask:t.askB,q:`<div class="qpic" aria-hidden="true">${e}</div>`,say:[[t.askB,0]],type:"pick",tileClass:"tm",
+      options:place(d.map(x=>({v:x,html:`${S3[x]}<span class="ol">${SN[x][L]}</span>`,label:SN[x][L]})),{v:s,html:`${S3[s]}<span class="ol">${SN[s][L]}</span>`,label:SN[s][L]},i),answer:s,cols:3,done:{say:[[SN[s][L],0]]}};
+  }
+});
+}
+</script>
+</body>
+</html>

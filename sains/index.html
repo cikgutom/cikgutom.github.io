@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Sains Awal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<script src="../shared/kuiz-soalan.js"></script>
+</head>
+<body>
+<script>
+{
+/* Modul Sains Awal (KSPK Sains Awal) — data sahaja (../shared/kuiz-soalan.js).
+   Soalan: [tanya BM, tanya EN, gambar, [[emoji, BM, EN] — yang pertama betul, …]] */
+SiapSedia.kuizSoalan({
+  storeKey:SiapSedia.keys.sains,
+  title:{ms:"Sains Awal",en:"Early Science"},
+  modes:[
+    {id:"D",label:"👁️👂👃",rounds:[ // anggota badan & 5 deria
+      ["Kita melihat dengan …","We see with our …","🌈",[["👁️","mata","eyes"],["👂","telinga","ears"],["👃","hidung","nose"]]],
+      ["Kita mendengar dengan …","We hear with our …","🎵",[["👂","telinga","ears"],["👅","lidah","tongue"],["👁️","mata","eyes"]]],
+      ["Kita menghidu dengan …","We smell with our …","🌸",[["👃","hidung","nose"],["✋","tangan","hand"],["👂","telinga","ears"]]],
+      ["Kita merasa makanan dengan …","We taste food with our …","🍭",[["👅","lidah","tongue"],["👃","hidung","nose"],["🦶","kaki","feet"]]],
+      ["Kita menyentuh dengan …","We touch with our …","🧸",[["✋","tangan","hands"],["👁️","mata","eyes"],["👅","lidah","tongue"]]],
+      ["Kita berjalan dengan …","We walk with our …","🚶",[["🦶","kaki","feet"],["✋","tangan","hands"],["👂","telinga","ears"]]],
+      ["Kita bercakap dengan …","We talk with our …","🗣️",[["👄","mulut","mouth"],["👂","telinga","ears"],["🦶","kaki","feet"]]],
+      ["Apa yang menolong kita berfikir?","What helps us think?","💭",[["🧠","otak","brain"],["🦶","kaki","feet"],["👃","hidung","nose"]]]
+    ]},
+    {id:"H",label:"🐟🌊",rounds:[ // haiwan & tempat tinggal, makanan
+      ["Di mana ikan tinggal?","Where does a fish live?","🐟",[["🌊","air","water"],["🌳","pokok","tree"],["🏜️","padang pasir","desert"]]],
+      ["Di mana burung membuat sarang?","Where does a bird make its nest?","🐦",[["🌳","pokok","tree"],["🌊","laut","sea"],["🕳️","lubang","hole"]]],
+      ["Di mana unta tinggal?","Where does a camel live?","🐫",[["🏜️","padang pasir","desert"],["🌊","laut","sea"],["❄️","kawasan sejuk","icy land"]]],
+      ["Di mana penguin tinggal?","Where does a penguin live?","🐧",[["❄️","kawasan sejuk","icy land"],["🏜️","padang pasir","desert"],["🌳","hutan","forest"]]],
+      ["Di mana monyet tinggal?","Where does a monkey live?","🐒",[["🌳","hutan","forest"],["🌊","laut","sea"],["❄️","kawasan sejuk","icy land"]]],
+      ["Lembu memberi kita …","A cow gives us …","🐄",[["🥛","susu","milk"],["🥚","telur","eggs"],["🍯","madu","honey"]]],
+      ["Ayam memberi kita …","A hen gives us …","🐔",[["🥚","telur","eggs"],["🥛","susu","milk"],["🍯","madu","honey"]]],
+      ["Lebah membuat …","Bees make …","🐝",[["🍯","madu","honey"],["🥛","susu","milk"],["🥚","telur","eggs"]]],
+      ["Apa yang arnab suka makan?","What does a rabbit like to eat?","🐰",[["🥕","lobak merah","carrot"],["🍖","daging","meat"],["🐟","ikan","fish"]]],
+      ["Rama-rama berasal daripada …","A butterfly grows from a …","🦋",[["🐛","ulat","caterpillar"],["🐟","ikan","fish"],["🐥","anak ayam","chick"]]]
+    ]},
+    {id:"C",label:"🌱☀️🌧️",rounds:[ // tumbuhan & cuaca
+      ["Apa yang tumbuhan perlukan untuk hidup?","What do plants need to grow?","🌱",[["💧","air","water"],["🍬","gula-gula","sweets"],["📺","televisyen","TV"]]],
+      ["Tumbuhan juga perlukan …","Plants also need …","🌿",[["☀️","cahaya matahari","sunlight"],["🌙","gelap","darkness"],["🧸","mainan","toys"]]],
+      ["Apa yang tumbuh dari biji benih?","What grows from a seed?","🌰",[["🌱","anak pokok","seedling"],["🐣","anak ayam","chick"],["🧱","batu-bata","brick"]]],
+      ["Cuaca apa ini?","What is the weather?","🌧️",[["🌧️","hujan","rainy"],["☀️","panas","sunny"],["❄️","salji","snowy"]]],
+      ["Cuaca apa ini?","What is the weather?","☀️",[["☀️","panas","sunny"],["🌧️","hujan","rainy"],["🌬️","berangin","windy"]]],
+      ["Apa kita guna bila hujan?","What do we use when it rains?","🌧️",[["☂️","payung","umbrella"],["🕶️","cermin mata hitam","sunglasses"],["🏖️","pantai","beach"]]],
+      ["Apa kita pakai bila panas terik?","What do we wear on a hot sunny day?","☀️",[["🧢","topi","cap"],["🧣","selendang tebal","scarf"],["🧤","sarung tangan","gloves"]]],
+      ["Apa yang muncul selepas hujan?","What can appear after the rain?","🌦️",[["🌈","pelangi","rainbow"],["⛄","orang salji","snowman"],["🌙","bulan","moon"]]]
+    ]}
+  ]
+});
+}
+</script>
+</body>
+</html>
