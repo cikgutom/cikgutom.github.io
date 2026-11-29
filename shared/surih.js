@@ -51,7 +51,7 @@ const BASE={
    sayItems(i,lang)     (pilihan) jujukan Dengar dengan rakaman: [[teks, jeda ms, "audio/nama-asas"], ...]
                         menggantikan say(); bahagian tanpa rakaman disebut dengan suara mesin
    clips(i,lang)        (pilihan) senarai nama asas rakaman untuk dimuat lebih awal bila item dibuka
-   rtl                  true = tulisan kanan ke kiri (jalur & butang Sebelum/Seterusnya diterbalikkan)
+   rtl                  true = tulisan kanan ke kiri (jalur huruf diterbalikkan; butang Sebelum/Seterusnya & kekunci anak panah kekal seperti BM/BI)
    tx {ms:{...},en:{...}} */
 SiapSedia.surih=function(cfg){
 const modes=cfg.modes||[{id:"N"}],N=cfg.count,MAX=N*3*modes.length;
@@ -299,7 +299,7 @@ $("check").onclick=()=>{if(!done)finish()};
 $("next").onclick=()=>load(idx+1);$("prev").onclick=()=>load(idx-1);
 if($("modeGrp"))$("modeGrp").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
 $("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
-const fwd=cfg.rtl?"ArrowLeft":"ArrowRight",back=cfg.rtl?"ArrowRight":"ArrowLeft";
+const fwd="ArrowRight",back="ArrowLeft";
 document.addEventListener("keydown",e=>{if(e.key===fwd)load(idx+1);if(e.key===back)load(idx-1)});
 try{speechSynthesis.getVoices()}catch(e){}
 

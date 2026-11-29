@@ -38,8 +38,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp
 .strip button[aria-current=true] small{color:var(--paperInk)}
 .note{font-size:13px;opacity:.85;margin:4px 2px 0}
 /* Tulisan kanan ke kiri (Jawi): jalur bermula di kanan, "Seterusnya" di sebelah kiri */
-.rtl .strip,.rtl .btns.nav{direction:rtl}
-.rtl .btns.nav .btn{direction:ltr} /* susunan butang terbalik, tetapi teks dalam butang kekal biasa */
+.rtl .strip{direction:rtl} /* jalur huruf ikut arah tulisan; butang Sebelum/Seterusnya kekal seperti BM/BI */
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.word{padding:12px 16px}.btns.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.btn{font-size:16px}}
 @media(max-width:420px){.btns.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
