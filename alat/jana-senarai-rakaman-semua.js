@@ -73,6 +73,24 @@ for(const lang of ["ms","en"])R.forEach(r=>{const a=wTX[lang].ask(r);add(lang,a,
   R.forEach(([ms,en])=>{for(const [lang,s] of [["ms",ms],["en",en]]){const c=s.replace(/[🍓]/gu,"").trim();add(lang,c,`"${c}"`,"7. Arahan","Banding & Ukur")}});
 }
 
+// Corak & Susun, Wang, Masa
+{
+  const cTX=getConst(read("corak/index.html"),"TX");
+  const cl=s=>s.replace(/[^\p{L}\d' ?]/gu,"").trim();
+  for(const lang of ["ms","en"])Object.values(cTX[lang]).forEach(s=>add(lang,cl(s),`"${cl(s)}"`,"7. Arahan","Corak & Susun"));
+  const wang=read("wang/index.html"),D=getConst(wang,"D"),wTX=getConst(wang,"TX",{D});
+  Object.values(D).forEach(d=>{add("ms",d[3],`"${d[3]}"`,"11. Wang & masa","Wang");add("en",d[4],`"${d[4]}"`,"11. Wang & masa","Wang")});
+  for(const lang of ["ms","en"]){add(lang,wTX[lang].find,`"${wTX[lang].find}"`,"7. Arahan","Wang");add(lang,cl(wTX[lang].askB),`"${cl(wTX[lang].askB)}"`,"7. Arahan","Wang")}
+  const masa=read("masa/index.html"),T=getConst(masa,"TIMES"),A=getConst(masa,"ACT"),DY=getConst(masa,"DAYS"),HR=getConst(masa,"HOURS"),NUM=getConst(masa,"NUM");
+  const mTX=getConst(masa,"TX",{NUM});
+  for(const lang of ["ms","en"]){
+    T[lang].forEach(([n])=>add(lang,n,`"${n}"`,"11. Wang & masa","Masa"));
+    A.forEach(a=>{const s=lang==="ms"?a[1]:a[2];add(lang,s,`"${s}"`,"11. Wang & masa","Masa")});
+    DY[lang].forEach(d=>add(lang,d,`"${d}"`,"11. Wang & masa","Masa"));
+    HR.forEach(h=>{const s=mTX[lang].pk(h);add(lang,s,`"${s}"`,"11. Wang & masa","Masa")});
+  }
+}
+
 // Semak fail sedia ada (+ betulkan .ogg yang sebenarnya M4A)
 const fixed=[];
 function have(lang,k){

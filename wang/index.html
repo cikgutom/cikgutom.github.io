@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+.money{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+.money svg{display:block;max-width:100%;height:auto}
+.tile svg{max-width:100%;height:auto}
+.tile.pic{min-height:96px;display:grid;place-items:center}
+.shop{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0}
+.shop .it{font-size:clamp(64px,14vw,96px);line-height:1}
+.price{background:var(--sun);border-radius:14px;padding:4px 14px;font:800 clamp(28px,6vw,40px)/1.2 "Baloo 2",sans-serif;color:var(--paperInk)}
+.big svg{width:min(70vw,220px);height:auto}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Wang — kenal syiling & wang kertas, dan bayar harga yang tepat (enjin ../shared/kuiz.js).
+   Gambar wang DILUKIS SENDIRI (bulatan/segi empat berlabel nilai) — bukan salinan reka bentuk Bank Negara. */
+const D={ // nilai dalam sen: [label, warna, jenis, sebutan BM, sebutan EN]
+  10:["10 sen","#c9ced6","c","sepuluh sen","ten sen"],20:["20 sen","#c9ced6","c","dua puluh sen","twenty sen"],50:["50 sen","#e2c35a","c","lima puluh sen","fifty sen"],
+  100:["RM1","#4f8fe0","n","satu ringgit","one ringgit"],500:["RM5","#3fae6a","n","lima ringgit","five ringgit"],1000:["RM10","#e0524f","n","sepuluh ringgit","ten ringgit"]
+};
+function pic(v,s=1){const [lab,col,k]=D[v];
+  return k==="c"
+    ?`<svg width="${64*s}" height="${64*s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${col}" stroke="#8a8f99" stroke-width="2"/><circle cx="32" cy="32" r="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="32" y="${lab.length>4?29:37}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${lab.length>4?17:20}" fill="#14263b">${lab.split(" ")[0]}</text>${lab.length>4?`<text x="32" y="45" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#14263b">sen</text>`:""}</svg>`
+    :`<svg width="${104*s}" height="${56*s}" viewBox="0 0 104 56" aria-hidden="true"><rect x="2" y="2" width="100" height="52" rx="8" fill="${col}" stroke="#14263b" stroke-opacity=".3" stroke-width="2"/><rect x="9" y="9" width="86" height="38" rx="5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><text x="52" y="36" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="22" fill="#fff">${lab}</text></svg>`}
+const set=(vs,s=.8)=>`<span class="money">${vs.map(v=>pic(v,s)).join("")}</span>`;
+const K=[500,10,100,50,1000,20]; // Kenal: cari wang ini (pengacau dari jenis lain)
+const B=[ // [barang, harga (sen), pilihan [set wang], indeks betul]
+  ["🍭",100,[[100],[50],[500]],0],["🍎",50,[[20],[50],[10]],1],["🧃",200,[[100],[500],[100,100]],2],["🍞",300,[[100,100,100],[100,100],[500]],0],
+  ["🍪",30,[[50],[20,10],[20]],1],["✏️",60,[[20,20],[50],[50,10]],2],["🧸",600,[[500,100],[100,100],[500]],0],["📚",1000,[[500],[1000],[500,100]],1]
+];
+const rm=c=>c>=100?`RM${c/100}`:`${c} sen`;
+const TX={ms:{find:"Cari",askK:v=>`Cari ${D[v][0]} 👇`,askB:"Pilih wang yang sama dengan harga 👇"},
+          en:{find:"Find",askK:v=>`Find ${D[v][0]} 👇`,askB:"Choose the money that matches the price 👇"}};
+const sayName=(v,l)=>l==="ms"?D[v][3]:D[v][4];
+const place=(arr,ans,i)=>{const o=arr.slice();o.splice(i%3,0,ans);return o};
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.wang,
+  title:{ms:"Wang",en:"Money"},
+  modes:[{id:"K",label:"👛 RM?"},{id:"B",label:"🛒 RM"}],
+  // emoji syiling baharu tidak dipapar pada peranti lama, jadi guna 👛
+  count:m=>m==="K"?K.length:B.length,
+  item(i,m,l){
+    const t=TX[l];
+    if(m==="K"){const v=K[i],others=Object.keys(D).map(Number).filter(x=>x!==v);
+      const d=[others[(i*2)%others.length],others[(i*2+3)%others.length]];
+      return {strip:D[v][0],ask:t.askK(v),q:`<div class="qpic" aria-hidden="true">👛</div>`,say:[[t.find,250],[sayName(v,l),0]],type:"pick",tileClass:"pic",
+        options:place(d.map(x=>({v:x,html:pic(x),label:D[x][0]})),{v,html:pic(v),label:D[v][0]},i),answer:v,cols:3,
+        done:{show:`<span class="big">${pic(v)}</span>`,say:[[sayName(v,l),0]]}};}
+    const [it,price,opts,ok]=B[i];
+    return {strip:it,ask:t.askB,q:`<div class="shop"><span class="it" aria-hidden="true">${it}</span><span class="price">${rm(price)}</span></div>`,
+      say:[[t.askB.replace(/[^\p{L} ]/gu,"").trim(),0]],type:"pick",tileClass:"pic",
+      options:opts.map((vs,k)=>({v:k,html:set(vs),label:vs.map(x=>D[x][0]).join(" + ")})),answer:ok,cols:1};
+  }
+});
+}
+</script>
+</body>
+</html>

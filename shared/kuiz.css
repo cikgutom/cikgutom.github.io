@@ -14,7 +14,7 @@
 .slots.many{gap:6px}.slots.many .slot{min-width:44px;padding:4px 6px;font-size:24px}
 .slot.on{border-style:solid;border-color:var(--sunDk);background:var(--sun)}
 .tiles{display:grid;gap:12px}
-.tile{min-height:84px;border:0;border-radius:22px;background:#fff;color:var(--paperInk);font:800 clamp(28px,6vw,38px)/1.1 "Baloo 2",sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.18);cursor:pointer;padding:8px;overflow-wrap:anywhere}
+.tile{text-align:center;min-height:84px;border:0;border-radius:22px;background:#fff;color:var(--paperInk);font:800 clamp(28px,6vw,38px)/1.1 "Baloo 2",sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.18);cursor:pointer;padding:8px;overflow-wrap:anywhere}
 .tile.pic{font-size:clamp(44px,10vw,60px);line-height:1}
 .tile.word{font-size:clamp(24px,5.5vw,32px)}
 .tile:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}

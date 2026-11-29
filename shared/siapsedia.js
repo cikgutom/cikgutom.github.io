@@ -89,7 +89,7 @@ window.SiapSedia=(()=>{
     slug(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")},
     clip(lang,text){return new URL(`audio/${lang}/${this.slug(text)}`,ROOT).href},
     // Kunci kemajuan setiap modul (supaya menu utama boleh papar bintang)
-    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1"},
+    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1",corak:"corak-susun-v1",wang:"wang-v1",masa:"masa-v1"},
     /* Senarai modul — SATU sumber untuk menu utama dan Halaman Ibu Bapa.
        Tambah modul baharu di sini (href kosong = "akan datang"). href relatif kepada akar laman.
        parts: kumpulan kemajuan dalam storan modul [kunci, label, max bintang].
@@ -113,6 +113,9 @@ window.SiapSedia=(()=>{
       {id:"nombor20",cat:"mat",href:"nombor20/index.html",ic:"🔟",ms:"Nombor 11–20",en:"Numbers 11–20",parts:[["A","🍎 → 13",30],["B","13 → 🍎",30]],sticker:["🦖",20]},
       {id:"tambah",cat:"mat",href:"tambah/index.html",ic:"➕",ms:"Tambah & Tolak",en:"Add & Take Away",parts:[["P","➕",30],["M","➖",30]],sticker:["🐨",20]},
       {id:"banding",cat:"mat",href:"banding/index.html",ic:"⚖️",ms:"Banding & Ukur",en:"Compare & Measure",parts:[["N","",45]],sticker:["🐳",15]},
+      {id:"corak",cat:"mat",href:"corak/index.html",ic:"🧩",ms:"Corak & Susun",en:"Patterns & Order",parts:[["C","🔴🔵❓",30],["S","🐭→🐘",24],["A","🍎🍌🚗",30]],sticker:["🦚",28]},
+      {id:"wang",cat:"mat",href:"wang/index.html",ic:"💰",ms:"Wang",en:"Money",parts:[["K","👛 RM?",18],["B","🛒 RM",24]],sticker:["🐷",14]},
+      {id:"masa",cat:"mat",href:"masa/index.html",ic:"🕒",ms:"Masa",en:"Time",perLang:true,parts:[["ms-W","BM 🌅🌙",24],["ms-H","BM 📅",21],["ms-J","BM 🕒",24],["en-W","EN 🌅🌙",24],["en-H","EN 📅",21],["en-J","EN 🕒",24]],sticker:["🐓",23]},
       {id:"warna",cat:"mat",href:"warna/index.html",ic:"🎨",ms:"Warna & Bentuk",en:"Colours & Shapes",parts:[["N","",36]],sticker:["🌈",12]},
       {id:"jawi",cat:"jawi",href:"jawi/index.html",ic:"🕌",ms:"Surih Jawi Tunggal",en:"Trace Jawi Letters",beta:true,parts:[["N","",105]]}
       // Surih Hijaiyah: di cabang modul-jawi, menunggu semakan guru

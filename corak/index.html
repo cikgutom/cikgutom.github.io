@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Corak & Susun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+.seq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;font-size:clamp(34px,8vw,48px);line-height:1.1;margin:8px 0}
+.seq .q{display:inline-grid;place-items:center;width:1.2em;height:1.2em;border:4px dashed var(--tomato);border-radius:12px;font:800 .7em "Baloo 2",sans-serif;color:var(--tomato)}
+.tile.pic{min-height:96px;display:grid;place-items:center}
+.sz{display:grid;place-items:center;line-height:1}
+.slot .sz{min-height:0}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Corak & Susun — pranombor (enjin ../shared/kuiz.js).
+   C: sambung corak (AB, AAB, ABB, ABC).  S: susun ikut saiz (kecil → besar / besar → kecil).
+   A: cari yang tidak sama kumpulan (pengelasan). */
+const C=[ // [corak yang dipapar, jawapan, pengacau, pengacau]
+  [["🔴","🔵","🔴","🔵","🔴"],"🔵","🟢","🔴"],
+  [["⭐","🌙","⭐","🌙","⭐"],"🌙","☀️","⭐"],
+  [["🍎","🍎","🍌","🍎","🍎"],"🍌","🍎","🍇"],
+  [["🐱","🐶","🐶","🐱","🐶"],"🐶","🐱","🐭"],
+  [["🔺","🟦","🟡","🔺","🟦"],"🟡","🔺","🟦"],
+  [["🚗","🚌","🚗","🚌","🚗"],"🚌","🚗","🚲"],
+  [["🌸","🌸","🍃","🌸","🌸"],"🍃","🌸","🌻"],
+  [["🐟","🐸","🐢","🐟","🐸"],"🐢","🐟","🐸"],
+  [["🟥","🟨","🟨","🟥","🟨"],"🟨","🟥","🟩"],
+  [["1","2","3","1","2"],"3","1","2"]
+];
+const S=[["🐘",1],["🎈",0],["🐟",1],["🌳",0],["🍎",1],["⭐",0],["🐱",1],["🚗",0]]; // [emoji, 1 = kecil→besar]
+const SZ=[30,44,60,78];
+const A=[ // [3 sekumpulan, 1 asing]
+  [["🍎","🍌","🍇"],"🚗"],[["🐱","🐶","🐰"],"🍕"],[["🚗","🚌","🚲"],"🐟"],[["🌸","🌻","🌹"],"⚽"],[["⚽","🏀","🎾"],"🍌"],
+  [["🐟","🐬","🐙"],"🐔"],[["👕","👖","👗"],"🥕"],[["🥕","🥦","🌽"],"✏️"],[["✏️","📏","📚"],"🐘"],[["☀️","🌧️","❄️"],"🎒"]
+];
+const TX={ms:{askC:"Apa seterusnya? 👇",askS1:"Susun dari kecil ke besar 👇",askS0:"Susun dari besar ke kecil 👇",askA:"Mana yang tidak sama kumpulan? 👇"},
+          en:{askC:"What comes next? 👇",askS1:"Order from small to big 👇",askS0:"Order from big to small 👇",askA:"Which one does not belong? 👇"}};
+const sayOf=s=>[[s.replace(/[^\p{L} ?]/gu,"").trim(),0]];
+const place=(arr,ans,i,n)=>{const o=arr.slice();o.splice(i%n,0,ans);return o};
+const sz=(e,k)=>`<span class="sz" style="font-size:${SZ[k]}px">${e}</span>`;
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.corak,
+  title:{ms:"Corak & Susun",en:"Patterns & Order"},
+  modes:[{id:"C",label:"🔴🔵❓"},{id:"S",label:"🐭→🐘"},{id:"A",label:"🍎🍌🚗"}],
+  count:m=>m==="C"?C.length:m==="S"?S.length:A.length,
+  item(i,m,l){
+    const t=TX[l];
+    if(m==="C"){const [sq,ans,d1,d2]=C[i];
+      return {strip:sq[0],ask:t.askC,q:`<div class="seq">${sq.map(x=>`<span>${x}</span>`).join("")}<span class="q">?</span></div>`,say:sayOf(t.askC),
+        type:"pick",tileClass:"pic",options:place([d1,d2].map(x=>({v:x,html:x})),{v:ans,html:ans},i,3),answer:ans,cols:3,
+        done:{show:`<div class="seq">${sq.concat(ans).map(x=>`<span>${x}</span>`).join("")}</div>`}};}
+    if(m==="S"){const [e,up]=S[i],ask=up?t.askS1:t.askS0,order=up?[0,1,2,3]:[3,2,1,0];
+      return {strip:e,ask,q:"",say:sayOf(ask),type:"order",tileClass:"pic",
+        options:[0,1,2,3].map(k=>({v:String(k),html:sz(e,k)})),seq:order.map(String),cols:2,
+        slotHtml:v=>`<span style="font-size:${Math.round(SZ[+v]*.55)}px;line-height:1">${e}</span>`};}
+    const [grp,odd]=A[i];const items=grp.slice();items.splice((i*3+1)%4,0,odd);
+    return {strip:grp[0],ask:t.askA,q:"",say:sayOf(t.askA),type:"pick",tileClass:"pic",
+      options:items.map(x=>({v:x,html:x})),answer:odd,cols:2,done:{show:`${grp.join(" ")} ✔ &nbsp; ${odd} ✖`}};
+  }
+});
+}
+</script>
+</body>
+</html>

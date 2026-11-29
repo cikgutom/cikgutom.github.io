@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Masa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+.clock{display:block;margin:0 auto;width:min(60vw,220px);height:auto}
+.tile.tm{font-size:clamp(20px,4.6vw,26px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tile.tm b{font-size:clamp(34px,8vw,44px);line-height:1}
+.act{font-size:clamp(80px,17vw,120px);line-height:1.1;text-align:center}
+.act small{display:block;font:800 clamp(20px,4.6vw,26px)/1.2 "Baloo 2",sans-serif;color:var(--paperInk)}
+.days{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0}
+.days span{padding:4px 10px;border-radius:12px;background:#eef3f9;font:800 clamp(18px,4.2vw,22px)/1.2 "Baloo 2",sans-serif;color:var(--paperInk)}
+.days .q{background:#fff;border:3px dashed var(--tomato);color:var(--tomato)}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Masa (enjin ../shared/kuiz.js).
+   W: waktu dalam sehari (pagi / tengah hari / petang / malam) ikut aktiviti.
+   H: hari dalam seminggu (selepas / sebelum).   J: jam — pukul tepat (jam dilukis SVG). */
+const TIMES={ms:[["pagi","🌅"],["tengah hari","☀️"],["petang","🌇"],["malam","🌙"]],en:[["morning","🌅"],["afternoon","☀️"],["evening","🌇"],["night","🌙"]]};
+const ACT=[ // [emoji, aktiviti BM, aktiviti EN, waktu 0–3]
+  ["🐓","ayam berkokok","the rooster crows",0],["🥣","sarapan","breakfast",0],["🍛","makan tengah hari","lunch",1],
+  ["☀️","matahari tinggi di langit","the sun is high in the sky",1],["⚽","main bola di padang","play football in the field",2],["🌇","matahari terbenam","sunset",2],
+  ["🛌","tidur","go to sleep",3],["⭐","bintang di langit","stars in the sky",3]
+];
+const DAYS={ms:["Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu","Ahad"],en:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]};
+const HOURS=[3,6,9,12,1,4,8,10];
+const NUM={ms:["","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh","sebelas","dua belas"],
+           en:["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"]};
+const TX={ms:{askW:"Bila kita buat ini? 👇",askA:d=>`Selepas ${d}, hari apa? 👇`,askB:d=>`Sebelum ${d}, hari apa? 👇`,askJ:"Pukul berapa? 👇",pk:h=>`pukul ${NUM.ms[h]}`,pkS:h=>`Pukul ${h}`},
+          en:{askW:"When do we do this? 👇",askA:d=>`What day comes after ${d}? 👇`,askB:d=>`What day comes before ${d}? 👇`,askJ:"What time is it? 👇",pk:h=>`${NUM.en[h]} o'clock`,pkS:h=>`${h} o'clock`}};
+function clock(h){
+  const a=(h%12)*30*Math.PI/180,hx=60+Math.sin(a)*26,hy=60-Math.cos(a)*26;
+  const nums=Array.from({length:12},(_,k)=>{const n=k+1,b=n*30*Math.PI/180;return `<text x="${(60+Math.sin(b)*42).toFixed(1)}" y="${(60-Math.cos(b)*42+5).toFixed(1)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#14263b">${n}</text>`}).join("");
+  return `<svg class="clock" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#2f9bdc" stroke-width="6"/>${nums}
+<line x1="60" y1="60" x2="60" y2="20" stroke="#ff6b4a" stroke-width="4" stroke-linecap="round"/>
+<line x1="60" y1="60" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#14263b" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#14263b"/></svg>`;
+}
+const place=(arr,ans,i,n=3)=>{const o=arr.slice();o.splice(i%n,0,ans);return o};
+const clean=s=>s.replace(/[^\p{L}\d' ?]/gu,"").trim();
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.masa,perLang:true,
+  title:{ms:"Masa",en:"Time"},
+  modes:[{id:"W",label:"🌅🌙"},{id:"H",label:"📅"},{id:"J",label:"🕒"}],
+  count:m=>m==="W"?ACT.length:m==="H"?7:HOURS.length,
+  item(i,m,l){
+    const t=TX[l];
+    if(m==="W"){const [e,ms,en,w]=ACT[i],act=l==="ms"?ms:en;
+      return {strip:e,ask:t.askW,q:`<div class="act">${e}<small>${act}</small></div>`,say:[[clean(t.askW),300,false],[act,0]],type:"pick",tileClass:"tm",
+        options:TIMES[l].map(([n,ic],k)=>({v:k,html:`<b>${ic}</b>${n}`,label:n})),answer:w,cols:2,done:{say:[[TIMES[l][w][0],0]]}};}
+    if(m==="H"){const D=DAYS[l],after=i%2===0,base=after?i:(i+1)%7,ans=after?(i+1)%7:i;
+      const ask=after?t.askA(D[base]):t.askB(D[base]);
+      const d=[(ans+2)%7,(ans+5)%7];
+      const row=D.map((x,k)=>k===ans?`<span class="q">?</span>`:`<span>${x}</span>`).join("");
+      return {strip:D[base].slice(0,3),ask,q:`<div class="days">${row}</div>`,say:[[clean(ask),0,false]],type:"pick",tileClass:"word",
+        options:place(d.map(k=>({v:k,html:D[k]})),{v:ans,html:D[ans]},i),answer:ans,cols:1,done:{say:[[D[ans],0]]}};}
+    const h=HOURS[i],d=[(h%12)+1,((h+5)%12)+1];
+    return {strip:`${h}`,ask:t.askJ,q:clock(h),say:[[clean(t.askJ),0,false]],type:"pick",tileClass:"word",
+      options:place(d.map(x=>({v:x,html:t.pkS(x)})),{v:h,html:t.pkS(h)},i),answer:h,cols:1,done:{say:[[t.pk(h),0]]}};
+  }
+});
+}
+</script>
+</body>
+</html>
