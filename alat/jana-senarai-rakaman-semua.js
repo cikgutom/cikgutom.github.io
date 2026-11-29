@@ -42,6 +42,16 @@ for(const lv of [1,2])for(const lang of ["ms","en"])for(const [w] of LV[lv][lang
   if(lang==="ms")parts.forEach(p=>add("ms","sk "+p,`suku kata "${p}"`,"5. Suku kata","Suku Kata"));
   add(lang,parts.join(""),`"${parts.join("")}"`,"3b. Perkataan suku kata","Suku Kata");
 }
+// Jom Baca (BM sahaja): bunyi vokal/konsonan & suku kata (sk-…), perkataan, perkataan dalam ayat
+{
+  const JM=getConst(read("jom-baca/index.html"),"M");
+  for(const m of JM){if(m.soon)continue;const mod=`Jom Baca Modul ${m.no}`;
+    for(const g of m.bunyi){if(g.k)add("ms","sk "+g.k,`bunyi "${g.k}"`,"5. Suku kata",mod);
+      for(const x of g.items){const s=Array.isArray(x)?x[0]:x;add("ms","sk "+s,`suku kata "${s}"`,"5. Suku kata",mod);if(Array.isArray(x))add("ms",x[1],`"${x[1]}"`,"3b. Perkataan suku kata",mod)}}
+    for(const [w] of m.kata){w.split("-").forEach(p=>add("ms","sk "+p,`suku kata "${p}"`,"5. Suku kata",mod));const r=w.replace(/-/g,"");add("ms",r,`"${r}"`,"3b. Perkataan suku kata",mod)}
+    for(const [s] of m.ayat)for(const w of s.replace(/[.,?!]/g,"").split(/\s+/).filter(Boolean))add("ms",w,`"${w}"`,"8. Perkataan bacaan",mod);
+  }
+}
 // Garisan Asas
 const garisan=read("garisan/index.html");
 const P=getConst(garisan,"P",{ln:()=>0,ar:()=>0,cat:()=>0,pl:()=>0,spiral:()=>0});

@@ -71,7 +71,9 @@ window.SiapSedia=(()=>{
         },100);
       };
       const next=i=>{
-        if(id!==seqId||i>=items.length)return;
+        if(id!==seqId)return;
+        if(i>=items.length){if(opt.ondone)opt.ondone();return}
+        if(opt.onstep)opt.onstep(i); // contoh: serlahkan perkataan yang sedang dibaca
         const [,gap,clip]=items[i],url=clip&&ready[clip];
         if(url)playClip(url,()=>after(i,gap),()=>{if(id===seqId)tts(i)});else tts(i);
       };
@@ -89,7 +91,7 @@ window.SiapSedia=(()=>{
     slug(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")},
     clip(lang,text){return new URL(`audio/${lang}/${this.slug(text)}`,ROOT).href},
     // Kunci kemajuan setiap modul (supaya menu utama boleh papar bintang)
-    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1",corak:"corak-susun-v1",wang:"wang-v1",masa:"masa-v1",sukujawi:"suku-kata-jawi-v1",sambungjawi:"sambung-jawi-v1",kedudukan:"kedudukan-3d-v1",sains:"sains-awal-v1",emosi:"emosi-keselamatan-v1",komuniti:"keluarga-komuniti-v1",doa:"doa-adab-v1"},
+    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1",corak:"corak-susun-v1",wang:"wang-v1",masa:"masa-v1",sukujawi:"suku-kata-jawi-v1",sambungjawi:"sambung-jawi-v1",kedudukan:"kedudukan-3d-v1",sains:"sains-awal-v1",emosi:"emosi-keselamatan-v1",komuniti:"keluarga-komuniti-v1",doa:"doa-adab-v1",jombaca:"jom-baca-v1"},
     /* Senarai modul — SATU sumber untuk menu utama dan Halaman Ibu Bapa.
        Tambah modul baharu di sini (href kosong = "akan datang"). href relatif kepada akar laman.
        parts: kumpulan kemajuan dalam storan modul [kunci, label, max bintang].
@@ -103,6 +105,7 @@ window.SiapSedia=(()=>{
       {id:"huruf",cat:"bahasa",href:"huruf/index.html",ic:"🔤",ms:"Surih Huruf",en:"Trace Letters",parts:[["U","A B C",78],["L","a b c",78]],sticker:["🦁",26]},
       {id:"padan",cat:"bahasa",href:"padan/index.html",ic:"🔠",ms:"Padan Huruf",en:"Match Letters",parts:[["U","A → a",78],["L","a → A",78]],sticker:["🦋",26]},
       {id:"bunyi",cat:"bahasa",href:"bunyi/index.html",ic:"👂",ms:"Bunyi Awal",en:"First Sounds",perLang:true,parts:[["ms","BM",78],["en","EN",78]],sticker:["🦜",26]},
+      {id:"jombaca",cat:"bahasa",href:"jom-baca/index.html",ic:"📗",ms:"Jom Baca",en:"Let's Read (BM)",parts:[["m1","Modul 1",10],["m2","Modul 2",10]],sticker:["🦊",8]},
       {id:"vokal",cat:"bahasa",href:"vokal/index.html",ic:"🅰️",ms:"Huruf Vokal",en:"Vowels",perLang:true,parts:[["ms-A","BM a e i o u",30],["ms-B","BM b_la",30],["en-A","EN a e i o u",30],["en-B","EN c_t",30]],sticker:["🐸",20]},
       {id:"sukukata",cat:"bahasa",href:"suku-kata/index.html",ic:"🧩",ms:"Suku Kata",en:"Syllables",perLang:true,parts:[["ms","BM",90],["en","EN",90]],sticker:["🐼",30]},
       {id:"baca",cat:"bahasa",href:"baca/index.html",ic:"📖",ms:"Baca Perkataan",en:"Read Words",perLang:true,parts:[["ms-A","BM abc → 🐱",60],["ms-B","BM 🐱 → abc",60],["en-A","EN abc → 🐱",60],["en-B","EN 🐱 → abc",60]],sticker:["🦉",40]},

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Jom Baca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kunci.js"></script>
+<style>
+/* IDEA: siri membaca fonik BM (bunyi → suku kata → perkataan → ayat), satu modul satu langkah
+   LAYOUT: pilih modul (1–8) → pilih bahagian (Bunyi/Perkataan/Ayat/Kuiz) → satu kad besar
+   WARNA: konsonan biru, vokal oren; suku kata berselang biru/oren; kata tinggi (ini, itu) ungu bergaris */
+:root{--kon:#1f6fd1;--vok:#e8692b;--s0:#1f6fd1;--s1:#e8692b;--tinggi:#7b4bc4}
+.wrap{max-width:900px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:grid;gap:14px}
+.mods{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}
+.mods button{flex:none;min-width:64px;min-height:64px;border:0;border-radius:18px;background:rgba(255,255,255,.92);color:var(--paperInk);cursor:pointer;display:grid;place-items:center;padding:4px 10px;font:800 24px/1 "Baloo 2",sans-serif}
+.mods button small{font:800 12px Nunito,sans-serif;opacity:.8;white-space:nowrap}
+.mods button[aria-current=true]{background:var(--sun);box-shadow:0 4px 0 var(--sunDk)}
+.mods button.soon{opacity:.55}
+.tabs[hidden]{display:none}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tabs button{min-height:56px;border:0;border-radius:16px;background:rgba(255,255,255,.22);color:#fff;font:800 17px/1.1 "Baloo 2",sans-serif;cursor:pointer;padding:4px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--paperInk)}
+.card{padding:clamp(14px,3vw,26px)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--paperInk)}
+.head h2{margin:0;font:800 clamp(22px,4vw,28px)/1.1 "Baloo 2",sans-serif}
+.k{color:var(--kon)}.v{color:var(--vok)}.s0{color:var(--s0)}.s1{color:var(--s1)}
+/* Bunyi */
+.big{display:grid;place-items:center;width:clamp(110px,24vw,150px);aspect-ratio:1;margin:8px auto;border-radius:26px;background:#eef4fb;border:3px dashed #b9c9db;font:800 clamp(80px,17vw,110px)/1 "Baloo 2",sans-serif;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(92px,22vw,130px),1fr));gap:10px;margin-top:10px}
+.sk{min-height:96px;border:0;border-radius:22px;background:#eef4fb;font:800 clamp(44px,9vw,60px)/1 "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.12);display:grid;place-items:center;gap:2px;padding:6px}
+.sk small{font:700 15px Nunito,sans-serif;color:var(--paperInk)}
+.sk:active,.big:active{transform:translateY(3px)}
+.sk.now{background:var(--sun)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-width:56px;min-height:52px;border:3px solid #d5e0ec;border-radius:16px;background:#fff;font:800 28px/1 "Baloo 2",sans-serif;color:var(--kon);cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--kon);background:#e3efff}
+/* Perkataan & ayat */
+.pic{font-size:clamp(84px,18vw,130px);line-height:1.1;text-align:center;margin-top:6px}
+.word{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:6px 0}
+.word button{border:0;background:transparent;font:800 clamp(56px,12vw,84px)/1.1 "Baloo 2",sans-serif;cursor:pointer;padding:0 2px;border-radius:14px}
+.sent{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:10px 0}
+.sent button{border:0;background:transparent;font:800 clamp(40px,9vw,64px)/1.15 "Baloo 2",sans-serif;cursor:pointer;padding:2px 8px;border-radius:14px;color:var(--paperInk)}
+.sent button.tinggi{color:var(--tinggi);text-decoration:underline dotted 4px;text-underline-offset:8px}
+.word button.now,.sent button.now{background:var(--sun)}
+.legend{font:700 14px Nunito,sans-serif;color:#55667d;text-align:center;margin:4px 0 0}
+.legend b{color:var(--tinggi)}
+/* Kuiz */
+.q{font:800 clamp(22px,4.5vw,28px)/1.2 "Baloo 2",sans-serif;text-align:center;color:var(--paperInk);margin:6px 0}
+.play{display:block;margin:8px auto;width:110px;height:110px;border-radius:50%;border:0;background:var(--leaf);color:#fff;font-size:52px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.opt{min-height:96px;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18),inset 0 0 0 3px #e3eaf2;font:800 clamp(36px,8vw,52px)/1 "Baloo 2",sans-serif;cursor:pointer;color:var(--paperInk)}
+.opt.ok{background:#dff5e8;box-shadow:0 6px 0 #1b7d47,inset 0 0 0 3px #1b7d47}
+.opt.no{animation:shake .4s}
+.opt.hint{box-shadow:0 0 0 5px var(--sun),0 6px 0 rgba(0,0,0,.18);animation:pulse 1s infinite}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:#d5e0ec}.dots i.on{background:var(--sunDk)}.dots i.cur{outline:3px solid var(--kon)}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+/* Kunci */
+.lock{text-align:center;color:var(--paperInk);display:grid;gap:10px;justify-items:center}
+.lock .ic{font-size:72px;line-height:1}
+.lock p{margin:0;font:700 17px/1.45 Nunito,sans-serif;max-width:46ch}
+.lock ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;text-align:left;font:700 16px Nunito,sans-serif}
+dialog{border:0;border-radius:24px;padding:22px;max-width:min(92vw,400px);background:var(--paper);color:var(--paperInk)}
+dialog::backdrop{background:rgba(10,25,45,.55)}
+dialog h3{margin:0 0 6px;font:800 22px "Baloo 2",sans-serif}dialog p{margin:6px 0 12px;font-weight:700}
+dialog input{width:100%;min-height:56px;font:800 26px "Baloo 2",sans-serif;text-align:center;border:3px solid #c9d6e5;border-radius:14px;letter-spacing:2px;text-transform:uppercase}
+.dbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dbtns button,.wide{min-height:52px;border:0;border-radius:14px;font:800 17px "Baloo 2",sans-serif;cursor:pointer}
+.no2{background:#e8eef5;color:var(--paperInk)}.yes2{background:#25a85f;color:#fff}
+.wide{width:100%;margin-top:10px;background:#e7f7ee;color:#1b7d47;border:2px solid #25a85f}
+.gerr{color:#b4361c;min-height:22px;margin:8px 0 0;font-weight:700}
+.ok2{color:#1b7d47}
+.btns{margin-top:12px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.opt.no,.opt.hint{animation:none}}
+@media(max-width:380px){.tabs button{font-size:15px}.opts{gap:6px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a class="home" id="home" href="../index.html">🏠</a><h1 id="title">Jom Baca</h1></div>
+  <div class="score">
+    <div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div>
+    <span class="pill" id="total"></span>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="mods" id="mods"></nav>
+  <div class="tabs" id="tabs" role="group"></div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <p class="note" id="note"></p>
+</div>
+
+<dialog id="gate" aria-labelledby="gT">
+  <h3 id="gT"></h3><p id="gQ"></p>
+  <input id="gA" type="text" inputmode="numeric" autocomplete="off" maxlength="3">
+  <p class="gerr" id="gErr" role="alert"></p>
+  <div class="dbtns"><button class="no2" id="gNo"></button><button class="yes2" id="gYes"></button></div>
+</dialog>
+<dialog id="unlock" aria-labelledby="uT">
+  <h3 id="uT"></h3><p id="uP"></p>
+  <input id="uKod" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="JB-XXXX-XXXX">
+  <p class="gerr" id="uErr" role="alert"></p>
+  <div class="dbtns"><button class="no2" id="uNo"></button><button class="yes2" id="uYes"></button></div>
+  <button class="wide" id="uBuy"></button>
+</dialog>
+
+<script>
+{
+/* ===== Kandungan (perkataan & ayat ditulis sendiri; ikut kaedah fonik: bunyi → suku kata → perkataan → ayat) =====
+   Jom Baca ialah siri membaca BAHASA MELAYU: dalam mod EN, butang & arahan jadi BI tetapi bacaan kekal BM dan suara sentiasa BM.
+   Modul 1 percuma. Modul 2 ke atas perlu kod (SiapSedia.kunci, produk "jombaca"). */
+const WA="601111154546", HARGA="RM14.90"; // nombor WhatsApp penjual & harga kod (semua modul Jom Baca)
+const TINGGI=["ini","itu"]; // kata tinggi kerap: dibaca sebagai satu perkataan, ditanda ungu
+const M=[
+ {id:"m1",no:1,ms:"Vokal",en:"Vowels",
+  bunyi:[{k:"",items:[["a","ayam","🐔"],["e","epal","🍎"],["i","ikan","🐟"],["o","oren","🍊"],["u","ular","🐍"]]}],
+  kata:[["a-yam","🐔"],["a-pi","🔥"],["a-wan","☁️"],["e-pal","🍎"],["i-kan","🐟"],["i-tik","🦆"],["i-bu","👩"],["o-ren","🍊"],["o-bor","🔦"],["u-lar","🐍"],["u-bi","🍠"],["u-dang","🦐"]],
+  ayat:[["a, a, ayam.","🐔"],["e, e, epal.","🍎"],["i, i, ikan.","🐟"],["o, o, oren.","🍊"],["u, u, ular.","🐍"],["a, i, u, ayam, ikan, ular.","🐔🐟🐍"]],
+  kuiz:[["d","a",["a","i","u"]],["w","🐟","ikan","i",["i","a","o"]],["d","o",["o","u","e"]],["w","🍎","epal","e",["e","a","u"]],["d","u",["u","i","a"]],
+        ["w","🐍","ular","u",["u","o","i"]],["d","e",["e","o","i"]],["w","🍊","oren","o",["o","u","a"]],["d","i",["i","e","u"]],["w","🔥","api","a",["a","e","o"]]]},
+ {id:"m2",no:2,ms:"b m k d",en:"b m k d",kunci:true,
+  bunyi:[{k:"b",items:["ba","bi","bu","be","bo"]},{k:"m",items:["ma","mi","mu","me","mo"]},{k:"k",items:["ka","ki","ku","ke","ko"]},{k:"d",items:["da","di","du","de","do"]}],
+  kata:[["bu-ku","📘"],["ka-ki","🦶"],["ku-da","🐴"],["ma-du","🍯"],["da-du","🎲"],["mu-ka","😊"],["bu-mi","🌍"],["i-bu","👩"],["u-bi","🍠"],["ku-bu","🏰"]],
+  ayat:[["ini buku.","📘"],["itu kuda.","🐴"],["ini madu.","🍯"],["itu dadu.","🎲"],["kaki kuda.","🐴"],["muka ibu.","👩"],["ini buku ibu.","📘"],["itu kubu.","🏰"]],
+  kuiz:[["d","ba",["ba","bi","bu"]],["p","🐴","kuda",["kuda","kaki","dadu"]],["d","mu",["mu","ma","mi"]],["p","📘","buku",["buku","bumi","kubu"]],["d","ki",["ki","ku","di"]],
+        ["p","🍯","madu",["madu","muka","dadu"]],["d","do",["do","bo","du"]],["p","🦶","kaki",["kaki","kuda","kubu"]],["d","me",["me","mo","be"]],["p","🌍","bumi",["bumi","buku","ibu"]]]},
+ {id:"m3",no:3,ms:"t s l p n",en:"t s l p n",soon:true},
+ {id:"m4",no:4,ms:"c g h j r w y z",en:"c g h j r w y z",soon:true},
+ {id:"m5",no:5,ms:"Suku kata tertutup",en:"Closed syllables",soon:true},
+ {id:"m6",no:6,ms:"3 suku kata",en:"3 syllables",soon:true},
+ {id:"m7",no:7,ms:"Diftong & digraf",en:"Diphthongs & digraphs",soon:true},
+ {id:"m8",no:8,ms:"Cerita pendek",en:"Short stories",soon:true}
+];
+const SYL={ini:"i-ni",itu:"i-tu",buku:"bu-ku",kaki:"ka-ki",kuda:"ku-da",madu:"ma-du",dadu:"da-du",muka:"mu-ka",bumi:"bu-mi",ibu:"i-bu",ubi:"u-bi",kubu:"ku-bu",
+  ayam:"a-yam",ikan:"i-kan",ular:"u-lar",epal:"e-pal",oren:"o-ren",api:"a-pi"};
+const TX={
+  ms:{title:"Jom Baca",tabs:["🔤 Bunyi","📖 Kata","📝 Ayat","⭐ Kuiz"],mod:"Modul",soonT:"🔜 Akan datang",soonP:"Modul ini sedang disediakan oleh Cikgu Tom.",
+    bunyiT:"Tekan dan sebut 👆",all:"🔊 Dengar semua",kataT:"Tekan suku kata, kemudian baca 👆",read:"🔊 Baca",prev:"◀ Sebelum",next:"Seterusnya ▶",
+    ayatT:"Baca ayat bersama 👆",readS:"🔊 Baca ayat",legend:"<b>ini</b>, <b>itu</b> = kata yang selalu dijumpa, baca terus",
+    qD:"Dengar. Bunyi yang mana?",qW:w=>`Bunyi awal "${w}"?`,qP:"Perkataan yang mana?",good:"Betul! 👍",wrong:"Cuba lagi 🙂",hint:"Cari yang bercahaya ✨",
+    end:(n,m)=>`Siap! ${n} / ${m} ⭐`,again:"🔁 Ulang kuiz",
+    lockT:"Modul 2–8 untuk ahli Jom Baca",lockP:"Modul 1 percuma. Satu kod membuka semua modul Jom Baca, termasuk modul baharu bila siap.",
+    lockL:["🔤 Bunyi suku kata ba bi bu …","📖 Perkataan & 📝 ayat pendek","⭐ Kuiz, bintang & pelekat"],lockB:"👪 Untuk ibu bapa: buka kunci",
+    gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Teruskan",gErr:"Jawapan salah. Cuba lagi.",
+    uT:"Buka kunci Jom Baca",uP:"Masukkan kod yang diterima daripada Cikgu Tom.",uNo:"Batal",uYes:"Buka",uErr:"Kod tidak sah. Semak semula huruf dan nombor.",uOk:"Berjaya! Semua modul Jom Baca dibuka 🎉",
+    uBuy:`Belum ada kod? Beli ${HARGA} melalui WhatsApp`,waMsg:`Assalamualaikum Cikgu Tom, saya nak beli kod Jom Baca (${HARGA}).`,
+    opened:k=>`✅ Kod ${k} aktif dalam peranti ini`,
+    note:"Bintang, pilihan bahasa dan kod disimpan dalam peranti ini sahaja.",aHome:"Menu utama",aLang:"Bahasa",aMods:"Pilih modul",aTabs:"Bahagian"},
+  en:{title:"Let's Read (BM)",tabs:["🔤 Sounds","📖 Words","📝 Sentences","⭐ Quiz"],mod:"Module",soonT:"🔜 Coming soon",soonP:"Cikgu Tom is preparing this module.",
+    bunyiT:"Tap and say 👆",all:"🔊 Hear all",kataT:"Tap each syllable, then read 👆",read:"🔊 Read",prev:"◀ Back",next:"Next ▶",
+    ayatT:"Read the sentence together 👆",readS:"🔊 Read sentence",legend:"<b>ini</b>, <b>itu</b> = common words, read them whole",
+    qD:"Listen. Which sound?",qW:w=>`First sound of "${w}"?`,qP:"Which word?",good:"Yes! 👍",wrong:"Try again 🙂",hint:"Find the glowing one ✨",
+    end:(n,m)=>`Done! ${n} / ${m} ⭐`,again:"🔁 Quiz again",
+    lockT:"Modules 2–8 are for Jom Baca members",lockP:"Module 1 is free. One code unlocks every Jom Baca module, including new ones when ready.",
+    lockL:["🔤 Syllable sounds ba bi bu …","📖 Words & 📝 short sentences","⭐ Quiz, stars & stickers"],lockB:"👪 For parents: unlock",
+    gT:"For parents only",gQ:(a,b)=>`Answer: what is ${a} + ${b}?`,gNo:"Cancel",gYes:"Continue",gErr:"Wrong answer. Try again.",
+    uT:"Unlock Jom Baca",uP:"Enter the code you received from Cikgu Tom.",uNo:"Cancel",uYes:"Unlock",uErr:"Invalid code. Check the letters and numbers.",uOk:"Done! All Jom Baca modules are unlocked 🎉",
+    uBuy:`No code yet? Buy for ${HARGA} on WhatsApp`,waMsg:`Assalamualaikum Cikgu Tom, I'd like to buy a Jom Baca code (${HARGA}).`,
+    opened:k=>`✅ Code ${k} is active on this device`,
+    note:"Stars, language choice and the code are saved on this device only.",aHome:"Home",aLang:"Language",aMods:"Choose module",aTabs:"Section"}
+};
+
+/* ===== Keadaan ===== */
+const $=id=>document.getElementById(id),SK=SiapSedia.keys.jombaca;
+let lang=SiapSedia.getLang(),mi=0,tab=0,ci=0,kon=0,qi=0,qmiss=0,qdone=false,qscore=0,ans=0,flash="";
+let store=SiapSedia.readJSON(SK);if(!store||typeof store!=="object")store={};
+const mod=()=>M[mi],t=()=>TX[lang],open=()=>!mod().kunci||SiapSedia.kunci.terbuka("jombaca");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RATE=.75,GAP=700;
+// Rakaman guru dikongsi dengan Suku Kata: audio/ms/sk-<suku kata> dan audio/ms/<perkataan>
+const cP=s=>SiapSedia.clip("ms","sk "+s),cW=w=>SiapSedia.clip("ms",w);
+const say=(items,opt={})=>SiapSedia.speakSeq(items,"ms",{rate:RATE,...opt});
+const sylOf=w=>(SYL[w]||w).split("-");
+const colourSyl=(w,btn)=>sylOf(w).map((s,i)=>btn?`<button class="s${i%2}" data-s="${s}">${s}</button>`:`<span class="s${i%2}">${s}</span>`).join("");
+const kv=s=>s.length===1?`<span class="v">${s}</span>`:`<span class="k">${s.slice(0,-1)}</span><span class="v">${s.slice(-1)}</span>`;
+
+/* ===== Paparan ===== */
+function renderMods(){
+  $("mods").innerHTML=M.map((m,i)=>`<button data-m="${i}" ${i===mi?'aria-current="true"':''} class="${m.soon?"soon":""}" aria-label="${t().mod} ${m.no}: ${m[lang]}">${m.no}${m.soon?"🔜":m.kunci&&!SiapSedia.kunci.terbuka("jombaca")?"🔒":""}<small>${m[lang]}</small></button>`).join("");
+  $("tabs").innerHTML=t().tabs.map((x,i)=>`<button data-t="${i}" aria-pressed="${i===tab}">${x}</button>`).join("");
+  $("tabs").hidden=!!mod().soon||!open();
+}
+function renderTotal(){let n=0,max=0;for(const m of M)if(m.kuiz){max+=m.kuiz.length;const g=store[m.id]||{};for(const v of Object.values(g))n+=+v||0}$("total").textContent=`⭐ ${n} / ${max}`}
+function render(){
+  SiapSedia.stopSpeech();renderMods();const m=mod(),T=t();let h="";
+  if(m.soon)h=`<div class="lock"><div class="ic">🔜</div><h2 class="q">${T.mod} ${m.no}: ${m[lang]}</h2><p>${T.soonP}</p></div>`;
+  else if(!open())h=`<div class="lock"><div class="ic">🔒</div><h2 class="q">${T.lockT}</h2><p>${T.lockP}</p><ul>${T.lockL.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn go" id="lockB">${T.lockB}</button></div>`;
+  else if(tab===0)h=bunyi();else if(tab===1)h=kata();else if(tab===2)h=ayat();else h=kuiz();
+  if(flash)h=`<p class="msg ok2">${flash}</p>`+h,flash="";
+  $("card").innerHTML=h;
+  if(open()&&!m.soon&&tab===3&&!qdone)setTimeout(()=>{if(m.kuiz[qi][0]==="d")playQ()},250);
+}
+function head(title){return `<div class="head"><h2>${t().mod} ${mod().no}: ${mod()[lang]}</h2></div><p class="msg">${title}</p>`}
+function bunyi(){
+  const m=mod(),T=t(),g=m.bunyi[kon]||m.bunyi[0];
+  SiapSedia.preload(g.items.map(x=>cP(Array.isArray(x)?x[0]:x)));
+  if(!g.k)return head(T.bunyiT)+`<div class="grid">${g.items.map(([v,w,e])=>`<button class="sk" data-say="${v}" data-w="${w}">${kv(v)}<small>${e} ${w}</small></button>`).join("")}</div><div class="btns"><button class="btn" id="all">${T.all}</button></div>`;
+  return head(T.bunyiT)+`<div class="chips" role="group">${m.bunyi.map((b,i)=>`<button data-k="${i}" aria-pressed="${i===kon}">${b.k}</button>`).join("")}</div>
+    <button class="big k" data-say="${g.k}" aria-label="${g.k}">${g.k}</button>
+    <div class="grid">${g.items.map(s=>`<button class="sk" data-say="${s}"><span>${kv(s)}</span></button>`).join("")}</div>
+    <div class="btns"><button class="btn" id="all">${T.all}</button><button class="btn go" id="nextK">${T.next}</button></div>`;
+}
+function kata(){
+  const m=mod(),T=t(),[w,e]=m.kata[ci],word=w.replace(/-/g,"");SiapSedia.preload([...w.split("-").map(cP),cW(word)]);
+  return head(T.kataT)+`<div class="pic" aria-hidden="true">${e}</div><div class="word">${w.split("-").map((s,i)=>`<button class="s${i%2}" data-s="${s}">${s}</button>`).join("")}</div>
+   <div class="btns"><button class="btn go" id="readW" style="grid-column:1/-1">${T.read}</button><button class="btn" id="prev">${T.prev}</button><button class="btn" id="next">${T.next}</button></div>
+   <div class="dots">${m.kata.map((_,i)=>`<i class="${i===ci?"cur on":""}"></i>`).join("")}</div>`;
+}
+const words=s=>s.replace(/[.,?!]/g,"").split(/\s+/).filter(Boolean);
+function ayat(){
+  const m=mod(),T=t(),[s,e]=m.ayat[ci%m.ayat.length];SiapSedia.preload(words(s).map(cW));
+  const html=s.split(/\s+/).map(tok=>{const w=tok.replace(/[.,?!]/g,""),p=tok.slice(w.length);
+    return `<button class="${TINGGI.includes(w)?"tinggi":""}" data-w="${w}">${TINGGI.includes(w)?w:colourSyl(w,false)}${p}</button>`}).join("");
+  return head(T.ayatT)+`<div class="pic" aria-hidden="true">${e}</div><div class="sent">${html}</div>
+   ${m.ayat.some(a=>words(a[0]).some(w=>TINGGI.includes(w)))?`<p class="legend">${T.legend}</p>`:""}
+   <div class="btns"><button class="btn go" id="readS" style="grid-column:1/-1">${T.readS}</button><button class="btn" id="prev">${T.prev}</button><button class="btn" id="next">${T.next}</button></div>
+   <div class="dots">${m.ayat.map((_,i)=>`<i class="${i===ci%m.ayat.length?"cur on":""}"></i>`).join("")}</div>`;
+}
+let qopts=[];
+function kuiz(){
+  const m=mod(),T=t(),g=store[m.id]||{};
+  if(qdone)return head("")+`<p class="q">${T.end(qscore,m.kuiz.length)}</p><p class="pic" aria-hidden="true">${"⭐".repeat(Math.max(1,Math.round(qscore/m.kuiz.length*3)))}</p><div class="btns"><button class="btn go" id="qAgain" style="grid-column:1/-1">${T.again}</button></div>`;
+  const q=m.kuiz[qi];let ask,pic="";qopts=shuffle(q[0]==="w"?q[4]:q[2]);
+  if(q[0]==="d"){ask=T.qD;SiapSedia.preload([cP(q[1])]);pic=`<button class="play" id="playQ" aria-label="${T.all}">🔊</button>`}
+  else if(q[0]==="w"){ask=T.qW(q[2]);pic=`<div class="pic" aria-hidden="true">${q[1]}</div>`}
+  else{ask=T.qP;pic=`<div class="pic" aria-hidden="true">${q[1]}</div>`}
+  return head("")+`<p class="q">${ask}</p>${pic}<div class="opts">${qopts.map(o=>`<button class="opt" data-o="${o}">${q[0]==="p"?colourSyl(o,false):kv(o)}</button>`).join("")}</div>
+    <p class="msg" id="qmsg"></p><div class="dots">${m.kuiz.map((_,i)=>`<i class="${(g["q"+i]?"on ":"")+(i===qi?"cur":"")}"></i>`).join("")}</div>`;
+}
+function playQ(){const q=mod().kuiz[qi];if(q&&q[0]==="d")say([[q[1],0,cP(q[1])]])}
+function answer(b){
+  if(qdone||b.classList.contains("ok"))return;const m=mod(),q=m.kuiz[qi],right=q[0]==="w"?q[3]:q[0]==="d"?q[1]:q[2],T=t();
+  document.querySelectorAll(".opt.hint").forEach(x=>x.classList.remove("hint"));
+  if(b.dataset.o===right){
+    b.classList.add("ok");$("qmsg").textContent=T.good;const star=qmiss===0?1:0;
+    if(star){qscore++;store[m.id]=store[m.id]||{};store[m.id]["q"+qi]=1;SiapSedia.writeJSON(SK,store);renderTotal()}
+    say(q[0]==="d"?[[right,0,cP(right)]]:[[q[0]==="w"?q[2]:right,0,cW(q[0]==="w"?q[2]:right)]]);
+    setTimeout(()=>{qi++;qmiss=0;if(qi>=m.kuiz.length)qdone=true;render()},1300);
+  }else{
+    qmiss++;b.classList.remove("no");void b.offsetWidth;b.classList.add("no");
+    if(qmiss>=2){const h=[...document.querySelectorAll(".opt")].find(x=>x.dataset.o===right);if(h)h.classList.add("hint");$("qmsg").textContent=T.hint}else $("qmsg").textContent=T.wrong;
+  }
+}
+function readWord(){const [w]=mod().kata[ci],parts=w.split("-"),word=parts.join("");const btns=[...document.querySelectorAll(".word button")];
+  say([...parts.map((p,i)=>[p,i<parts.length-1?GAP:GAP+300,cP(p)]),[word,0,cW(word)]],{onstep:i=>btns.forEach((b,j)=>b.classList.toggle("now",i<parts.length?j===i:true)),ondone:()=>btns.forEach(b=>b.classList.remove("now"))})}
+function readSent(){const btns=[...document.querySelectorAll(".sent button")];
+  say(btns.map(b=>[b.dataset.w,GAP-200,cW(b.dataset.w)]),{onstep:i=>btns.forEach((b,j)=>b.classList.toggle("now",j===i)),ondone:()=>btns.forEach(b=>b.classList.remove("now"))})}
+
+/* ===== Pagar ibu bapa & kod ===== */
+function gate(){const T=t(),a=11+Math.floor(Math.random()*9),b=5+Math.floor(Math.random()*5);ans=a+b;
+  $("gT").textContent=T.gT;$("gQ").textContent=T.gQ(a,b);$("gNo").textContent=T.gNo;$("gYes").textContent=T.gYes;$("gA").value="";$("gErr").textContent="";$("gate").showModal();$("gA").focus()}
+function gateGo(){if(+$("gA").value.trim()!==ans){$("gErr").textContent=t().gErr;$("gA").select();return}$("gate").close();unlockDlg()}
+function unlockDlg(){const T=t();$("uT").textContent=T.uT;$("uP").textContent=T.uP;$("uNo").textContent=T.uNo;$("uYes").textContent=T.uYes;$("uBuy").textContent=T.uBuy;$("uKod").value="";$("uErr").textContent="";$("unlock").showModal();$("uKod").focus()}
+function tryCode(){if(SiapSedia.kunci.buka("jombaca",$("uKod").value)){$("unlock").close();flash=t().uOk;applyLang();render()}else{$("uErr").textContent=t().uErr;$("uKod").select()}}
+
+/* ===== Peristiwa ===== */
+$("mods").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mi=+b.dataset.m;ci=0;kon=0;qi=0;qmiss=0;qdone=false;qscore=0;render()});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=+b.dataset.t;ci=0;qi=0;qmiss=0;qdone=false;qscore=0;render()});
+$("card").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=mod();
+  if(b.id==="lockB")gate();
+  else if(b.dataset.say){const items=[[b.dataset.say,b.dataset.w?GAP:0,cP(b.dataset.say)]];if(b.dataset.w)items.push([b.dataset.w,0,cW(b.dataset.w)]);say(items)}
+  else if(b.dataset.k){kon=+b.dataset.k;render()}
+  else if(b.id==="nextK"){kon=(kon+1)%m.bunyi.length;render()}
+  else if(b.id==="all"){const g=m.bunyi[kon]||m.bunyi[0],sk=[...document.querySelectorAll(".sk")],seq=g.items.map(x=>{const s=Array.isArray(x)?x[0]:x;return [s,GAP,cP(s)]});
+    if(g.k)seq.unshift([g.k,GAP,cP(g.k)]);say(seq,{onstep:i=>{const j=g.k?i-1:i;sk.forEach((x,n)=>x.classList.toggle("now",n===j))},ondone:()=>sk.forEach(x=>x.classList.remove("now"))})}
+  else if(b.dataset.s)say([[b.dataset.s,0,cP(b.dataset.s)]]);
+  else if(b.dataset.w!==undefined&&b.closest(".sent"))say([[b.dataset.w,0,cW(b.dataset.w)]]);
+  else if(b.id==="readW")readWord();
+  else if(b.id==="readS")readSent();
+  else if(b.id==="prev"||b.id==="next"){const n=(tab===1?m.kata:m.ayat).length;ci=(ci+(b.id==="next"?1:-1)+n)%n;render()}
+  else if(b.id==="playQ")playQ();
+  else if(b.dataset.o)answer(b);
+  else if(b.id==="qAgain"){qi=0;qmiss=0;qdone=false;qscore=0;render()}
+});
+$("gNo").onclick=()=>$("gate").close();$("gYes").onclick=gateGo;$("gA").addEventListener("keydown",e=>{if(e.key==="Enter")gateGo()});
+$("uNo").onclick=()=>$("unlock").close();$("uYes").onclick=tryCode;$("uKod").addEventListener("keydown",e=>{if(e.key==="Enter")tryCode()});
+$("uBuy").onclick=()=>{location.href=`https://wa.me/${WA}?text=${encodeURIComponent(t().waMsg)}`};
+function applyLang(){const T=t();document.documentElement.lang=lang;document.title=T.title;$("title").textContent=T.title;$("note").textContent=T.note+(SiapSedia.kunci.kod("jombaca")?" "+T.opened(SiapSedia.kunci.kod("jombaca")):"");
+  $("home").setAttribute("aria-label",T.aHome);$("langGrp").setAttribute("aria-label",T.aLang);$("mods").setAttribute("aria-label",T.aMods);$("tabs").setAttribute("aria-label",T.aTabs);
+  $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en")}
+function setLang(l){lang=l;SiapSedia.setLang(l);applyLang();render()}
+$("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
+try{speechSynthesis.getVoices()}catch(e){}
+applyLang();renderTotal();render();
+}
+</script>
+</body>
+</html>
