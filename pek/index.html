@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Pek Lembaran Kerja</title>
+<meta name="description" content="Pek Surih Huruf A–Z: 28 muka surat lembaran kerja PDF untuk kanak-kanak 5–7 tahun. Cetak sendiri di rumah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<script src="../shared/siapsedia.js"></script>
+<style>
+/* Halaman jualan pek lembaran kerja PDF (untuk ibu bapa/guru).
+   Tiada bayaran dalam laman: butang membuka WhatsApp penjual. Pagar ibu bapa sebelum membuka
+   WhatsApp supaya kanak-kanak tidak tersilap tekan. Tiada penjejakan atau analitik. */
+main{max-width:760px;margin:0 auto;padding:8px max(4vw,16px) 40px}
+.card{background:var(--paper);color:var(--paperInk);border-radius:26px;padding:20px;box-shadow:0 6px 0 var(--band);margin-bottom:18px}
+.hero h2{font:800 clamp(28px,6vw,40px)/1.05 "Baloo 2",sans-serif;margin:0}
+.hero .sub{margin:6px 0 14px;font-weight:700;color:#55667d}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shots img{width:100%;height:auto;aspect-ratio:794/1123;border-radius:10px;box-shadow:0 6px 18px rgba(20,38,59,.22);background:#fff}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:18px 0 4px}
+.price b{font:800 46px/1 "Baloo 2",sans-serif;color:var(--tomato)}
+.price s{font-weight:800;color:#7a8aa0;font-size:20px}
+.price .tag{background:var(--sun);border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}
+.pick{margin:12px 0 4px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts button{min-height:56px;border:3px solid #c9d6e5;background:#fff;color:var(--paperInk);border-radius:16px;font:800 16px/1.1 "Baloo 2",sans-serif;cursor:pointer;padding:6px 4px}
+.opts button small{display:block;font:700 13px Nunito,sans-serif;color:#55667d}
+.opts button[aria-pressed=true]{border-color:var(--leaf);background:#e6f8ee}
+.buy{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:16px;border:0;border-radius:18px;background:#25a85f;color:#fff;font:800 21px "Baloo 2",sans-serif;box-shadow:0 5px 0 #1b7d47;cursor:pointer}
+.buy:active{transform:translateY(3px);box-shadow:0 2px 0 #1b7d47}
+.small{font-size:14px;font-weight:700;color:#55667d;margin:10px 2px 0}
+h3{font:800 23px "Baloo 2",sans-serif;margin:0 0 8px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:700}
+.ticks li{display:flex;gap:10px}
+.steps{margin:0;padding-left:22px;font-weight:700}.steps li{margin:6px 0}
+.faq dt{font-weight:800;margin-top:12px}.faq dd{margin:2px 0 0;font-weight:600}
+.note{font-size:13px;opacity:.85;margin:6px 2px 0}
+dialog{border:0;border-radius:24px;padding:22px;max-width:min(92vw,380px);background:var(--paper);color:var(--paperInk)}
+dialog::backdrop{background:rgba(10,25,45,.55)}
+dialog h3{margin:0 0 6px}
+dialog p{margin:6px 0 12px;font-weight:700}
+dialog input{width:100%;min-height:56px;font:800 28px "Baloo 2",sans-serif;text-align:center;border:3px solid #c9d6e5;border-radius:14px}
+.dbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dbtns button{min-height:52px;border:0;border-radius:14px;font:800 17px "Baloo 2",sans-serif;cursor:pointer}
+#gNo{background:#e8eef5;color:var(--paperInk)}#gYes{background:#25a85f;color:#fff}
+.gerr{color:#b4361c;min-height:22px;margin:8px 0 0}
+.opts button:focus-visible,.buy:focus-visible,.dbtns button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (max-width:340px){.opts{grid-template-columns:1fr}.opts button{min-height:52px}}
+@media (prefers-reduced-motion:reduce){.buy:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a class="home" id="home" href="../index.html">🏠</a><h1 id="title">Pek Lembaran Kerja</h1></div>
+  <div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div>
+</header>
+<main>
+  <section class="card hero">
+    <h2 id="name"></h2>
+    <p class="sub" id="sub"></p>
+    <div class="shots"><img id="shot1" alt="" width="794" height="1123"><img id="shot2" alt="" width="794" height="1123"></div>
+    <div class="price"><b id="price"></b><s id="was"></s><span class="tag" id="tag"></span></div>
+    <p class="pick" id="pickT"></p>
+    <div class="opts" role="group" id="opts">
+      <button data-v="ms"></button><button data-v="en"></button><button data-v="both"></button>
+    </div>
+    <button class="buy" id="buy"></button>
+    <p class="small" id="buyNote"></p>
+  </section>
+
+  <section class="card"><h3 id="inT"></h3><ul class="ticks" id="inL"></ul></section>
+  <section class="card"><h3 id="howT"></h3><ol class="steps" id="howL"></ol></section>
+  <section class="card"><h3 id="faqT"></h3><dl class="faq" id="faqL"></dl></section>
+  <p class="note" id="note"></p>
+</main>
+
+<dialog id="gate" aria-labelledby="gT">
+  <h3 id="gT"></h3>
+  <p id="gQ"></p>
+  <input id="gA" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3">
+  <p class="gerr" id="gErr" role="alert"></p>
+  <div class="dbtns"><button id="gNo"></button><button id="gYes"></button></div>
+</dialog>
+
+<script>
+{
+/* Tetapan jualan — tukar di sini sahaja. */
+const WA="601111154546";                // nombor WhatsApp penjual (tanpa +)
+const PRICE={ms:"RM4.90",en:"RM4.90",both:"RM8.90"};
+const WAS={ms:"RM7.90",en:"RM7.90",both:"RM11.90"};
+
+const TX={
+  ms:{title:"Pek Lembaran Kerja",name:"Pek Surih Huruf A–Z",sub:"28 muka surat PDF · cetak sendiri · untuk kanak-kanak 5–7 tahun",
+    alt1:"Kulit pek: grid huruf A–Z bergambar",alt2:"Contoh muka surat huruf A dengan nombor dan anak panah",
+    tag:"Harga pelancaran",pickT:"Pilih versi:",opt:{ms:["BM","A untuk Ayam"],en:["English","A for Apple"],both:["Kedua-dua","BM + English"]},
+    buy:"💬 Beli melalui WhatsApp",buyNote:"Butang ini membuka WhatsApp Cikgu Tom dengan mesej sedia ditulis. Bayaran melalui DuitNow, dan PDF dihantar dalam WhatsApp.",
+    msg:v=>`Salam Cikgu Tom, saya NAK Pek Surih Huruf A–Z (${{ms:"BM",en:"English",both:"BM + English"}[v]}), harga ${PRICE[v]}.`,
+    inT:"📦 Apa di dalamnya",inL:["✅ 26 muka surat huruf: huruf besar & kecil","✅ Nombor dan anak panah tunjuk cara menulis setiap huruf","✅ Surih perkataan bergambar (A untuk Ayam…)","✅ Ruang tulis sendiri dan ruang Nama/Tarikh","✅ Kulit dengan tip untuk ibu bapa + Sijil Tahniah","🎁 Bonus: aplikasi belajar SiapSedia, PERCUMA"],
+    howT:"🛒 Cara beli",howL:["Pilih versi dan tekan butang hijau.","WhatsApp dibuka. Hantar mesej itu.","Bayar melalui DuitNow QR dan hantar resit.","Terima PDF dalam WhatsApp. Cetak di kertas A4!"],
+    faqT:"❓ Soalan lazim",faq:[["Perlu cetak berapa kali?","Seberapa banyak yang anda mahu untuk anak-anak dalam rumah anda. Cetak semula bila anak mahu berlatih lagi."],["Sesuai untuk umur berapa?","5–7 tahun (prasekolah dan Tahun 1). Untuk anak 4–5 tahun, mula dengan modul ✏️ Garisan Asas di laman ini."],["Boleh guna di kelas/tadika?","Boleh. Mesej Cikgu Tom untuk lesen kelas."],["Bentuk huruf sama dengan aplikasi?","Ya. Urutan garisan sama dengan modul Surih Huruf, jadi anak belajar cara yang sama di skrin dan di kertas."]],
+    note:"Laman ini tidak menyimpan atau menghantar sebarang maklumat. Pembelian berlaku terus dalam WhatsApp.",
+    gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Untuk membuka WhatsApp, jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Buka WhatsApp",gErr:"Jawapan salah. Cuba lagi.",aHome:"Menu utama",aLang:"Bahasa",aOpts:"Versi"},
+  en:{title:"Worksheet Packs",name:"Letter Tracing Pack A–Z",sub:"28-page PDF · print at home · for children aged 5–7",
+    alt1:"Pack cover: A–Z letter grid with pictures",alt2:"Sample page for letter A with numbers and arrows",
+    tag:"Launch price",pickT:"Choose a version:",opt:{ms:["BM","A untuk Ayam"],en:["English","A for Apple"],both:["Both","BM + English"]},
+    buy:"💬 Buy on WhatsApp",buyNote:"This button opens Cikgu Tom's WhatsApp with a ready-made message. Pay by DuitNow and the PDF is sent in WhatsApp.",
+    msg:v=>`Hi Cikgu Tom, I'd like the Letter Tracing Pack A–Z (${{ms:"BM",en:"English",both:"BM + English"}[v]}), ${PRICE[v]}.`,
+    inT:"📦 What's inside",inL:["✅ 26 letter pages: capital & small letters","✅ Numbers and arrows show how to write each letter","✅ Picture word tracing (A for Apple…)","✅ Free-writing rows and Name/Date lines","✅ Cover with parent tips + Certificate of Achievement","🎁 Bonus: the SiapSedia learning app, FREE"],
+    howT:"🛒 How to buy",howL:["Choose a version and tap the green button.","WhatsApp opens. Send the message.","Pay by DuitNow QR and send the receipt.","Get the PDF in WhatsApp. Print on A4 paper!"],
+    faqT:"❓ FAQ",faq:[["How many times can I print it?","As often as you like for the children in your home. Print again whenever your child wants more practice."],["What age is it for?","5–7 years (preschool and Year 1). For 4–5-year-olds, start with ✏️ Warm-up Lines on this site."],["Can I use it in a class/kindergarten?","Yes. Message Cikgu Tom for a classroom licence."],["Are the letter shapes the same as the app?","Yes. The stroke order matches the Trace Letters module, so children learn the same way on screen and on paper."]],
+    note:"This page does not store or send any information. Purchases happen directly in WhatsApp.",
+    gT:"For parents only",gQ:(a,b)=>`To open WhatsApp, answer: what is ${a} + ${b}?`,gNo:"Cancel",gYes:"Open WhatsApp",gErr:"Wrong answer. Try again.",aHome:"Home",aLang:"Language",aOpts:"Version"}
+};
+const $=id=>document.getElementById(id);
+let lang=SiapSedia.getLang(),ver=lang,ans=0;
+
+function render(){
+  const t=TX[lang];document.documentElement.lang=lang;document.title=t.title;
+  $("title").textContent=t.title;$("name").textContent=t.name;$("sub").textContent=t.sub;
+  const s=ver==="en"?"en":ver==="ms"?"ms":lang;
+  $("shot1").src=`img/surih-huruf-${s}-kulit.png`;$("shot1").alt=t.alt1;
+  $("shot2").src=`img/surih-huruf-${s}-a.png`;$("shot2").alt=t.alt2;
+  $("price").textContent=PRICE[ver];$("was").textContent=WAS[ver];$("tag").textContent=t.tag;$("pickT").textContent=t.pickT;
+  for(const b of $("opts").children){const o=t.opt[b.dataset.v];b.innerHTML=`${o[0]}<small>${o[1]}</small>`;b.setAttribute("aria-pressed",b.dataset.v===ver)}
+  $("opts").setAttribute("aria-label",t.aOpts);
+  $("buy").textContent=t.buy;$("buyNote").textContent=t.buyNote;
+  $("inT").textContent=t.inT;$("inL").innerHTML=t.inL.map(x=>`<li>${x}</li>`).join("");
+  $("howT").textContent=t.howT;$("howL").innerHTML=t.howL.map(x=>`<li>${x}</li>`).join("");
+  $("faqT").textContent=t.faqT;$("faqL").innerHTML=t.faq.map(([q,a])=>`<dt>${q}</dt><dd>${a}</dd>`).join("");
+  $("note").textContent=t.note;
+  $("home").setAttribute("aria-label",t.aHome);$("langGrp").setAttribute("aria-label",t.aLang);
+  $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
+}
+// Pagar ibu bapa sebelum keluar ke WhatsApp
+function ask(){
+  const t=TX[lang],a=5+Math.floor(Math.random()*5),b=5+Math.floor(Math.random()*5);ans=a+b;
+  $("gT").textContent=t.gT;$("gQ").textContent=t.gQ(a,b);$("gNo").textContent=t.gNo;$("gYes").textContent=t.gYes;
+  $("gA").value="";$("gErr").textContent="";$("gate").showModal();$("gA").focus();
+}
+function go(){
+  const t=TX[lang];
+  if(+$("gA").value.trim()!==ans){$("gErr").textContent=t.gErr;$("gA").select();return}
+  $("gate").close();
+  location.href=`https://wa.me/${WA}?text=${encodeURIComponent(t.msg(ver))}`;
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ver=b.dataset.v;render()}});
+$("buy").onclick=ask;
+$("gNo").onclick=()=>$("gate").close();
+$("gYes").onclick=go;
+$("gA").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+$("langMs").onclick=()=>{lang="ms";SiapSedia.setLang("ms");if(ver!=="both")ver="ms";render()};
+$("langEn").onclick=()=>{lang="en";SiapSedia.setLang("en");if(ver!=="both")ver="en";render()};
+addEventListener("pageshow",()=>{lang=SiapSedia.getLang();render()});
+render();
+}
+</script>
+</body>
+</html>
