@@ -114,7 +114,7 @@ window.SiapSedia=(()=>{
       {id:"tambah",cat:"mat",href:"tambah/index.html",ic:"➕",ms:"Tambah & Tolak",en:"Add & Take Away",parts:[["P","➕",30],["M","➖",30]],sticker:["🐨",20]},
       {id:"banding",cat:"mat",href:"banding/index.html",ic:"⚖️",ms:"Banding & Ukur",en:"Compare & Measure",parts:[["N","",45]],sticker:["🐳",15]},
       {id:"corak",cat:"mat",href:"corak/index.html",ic:"🧩",ms:"Corak & Susun",en:"Patterns & Order",parts:[["C","🔴🔵❓",30],["S","🐭→🐘",24],["A","🍎🍌🚗",30]],sticker:["🦚",28]},
-      {id:"wang",cat:"mat",href:"wang/index.html",ic:"💰",ms:"Wang",en:"Money",parts:[["K","👛 RM?",18],["B","🛒 RM",24]],sticker:["🐷",14]},
+      {id:"wang",cat:"mat",href:"wang/index.html",ic:"💰",ms:"Wang",en:"Money",parts:[["K","👛 RM?",18],["B","🛒 RM",24]],sticker:["🐘",14]},
       {id:"masa",cat:"mat",href:"masa/index.html",ic:"🕒",ms:"Masa",en:"Time",perLang:true,parts:[["ms-W","BM 🌅🌙",24],["ms-H","BM 📅",21],["ms-J","BM 🕒",24],["en-W","EN 🌅🌙",24],["en-H","EN 📅",21],["en-J","EN 🕒",24]],sticker:["🐓",23]},
       {id:"kedudukan",cat:"mat",href:"kedudukan/index.html",ic:"📦",ms:"Kedudukan & Bentuk 3D",en:"Position & 3D Shapes",parts:[["P","🐱📦",30],["B","⚽🎲🥫",30]],sticker:["🦓",20]},
       {id:"sains",cat:"diri",href:"sains/index.html",ic:"🔬",ms:"Sains Awal",en:"Early Science",parts:[["D","👁️👂👃",24],["H","🐟🌊",30],["C","🌱☀️🌧️",24]],sticker:["🐞",26]},
