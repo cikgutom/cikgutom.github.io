@@ -62,12 +62,13 @@ dialog input{width:100%;min-height:56px;font:800 28px "Baloo 2",sans-serif;text-
 .dbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .dbtns button{min-height:52px;border:0;border-radius:14px;font:800 17px "Baloo 2",sans-serif;cursor:pointer}
 #gNo{background:#e8eef5;color:var(--paperInk)}#gYes{background:#25a85f;color:#fff}
+body.locked main{visibility:hidden}
 .gerr{color:#b4361c;min-height:22px;margin:8px 0 0}
 button:focus-visible,.save:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media (max-width:340px){.vers{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body class="locked">
 <header class="top">
   <div class="brand"><a class="home" id="home" href="../index.html">🏠</a><h1 id="title">Pek Lembaran Kerja</h1></div>
   <div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div>
@@ -151,7 +152,7 @@ const TX={
     inT:"📦 Setiap pek ada",inL:["✅ Lembaran sedia cetak saiz A4 (PDF)","✅ Kulit dengan tip untuk ibu bapa","✅ Ruang Nama & Tarikh di setiap lembaran","✅ Sijil Tahniah bila siap","✅ Kandungan sama dengan aplikasi Kelas Cikgu Tom","🎁 Bonus: aplikasi belajar PERCUMA"],
     faqT:"❓ Soalan lazim",faq:[["Perlu cetak berapa kali?","Seberapa banyak yang anda mahu untuk anak-anak dalam rumah anda."],["Sesuai untuk umur berapa?","4–6 tahun (prasekolah), sebagai persediaan Tahun 1. Mula dengan Pakej Pra-Tulisan untuk anak 4 tahun."],["Boleh guna di kelas/tadika?","Boleh. Mesej Cikgu Tom untuk lesen kelas."],["Bila PDF sampai?","Selepas bayaran disemak, PDF dihantar dalam WhatsApp yang sama."]],
     note:"Laman ini tidak menyimpan atau menghantar sebarang maklumat. Bayaran berlaku dalam app bank anda, dan PDF dihantar dalam WhatsApp.",
-    gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Untuk membuka WhatsApp, jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Buka WhatsApp",gErr:"Jawapan salah. Cuba lagi.",aHome:"Menu utama",aLang:"Bahasa",aVer:"Bahasa pek"},
+    gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Untuk membuka WhatsApp, jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Buka WhatsApp",lockQ:(a,b)=>`Halaman ini untuk ibu bapa. Jawab: berapa ${a} + ${b}?`,lockNo:"Kembali",lockYes:"Buka",gErr:"Jawapan salah. Cuba lagi.",aHome:"Menu utama",aLang:"Bahasa",aVer:"Bahasa pek"},
   en:{title:"Worksheet Packs",badge:"🤝 Made by a local Malay entrepreneur",stT:"👋 About Cikgu Tom",st:"Assalamualaikum! I'm <b>Cikgu Tom</b>, a Malay teacher in Malaysia. I built Kelas Cikgu Tom myself to help our children get ready for Year 1, including Jawi and daily du'a. Every purchase supports a small local business and helps me keep adding free modules. Thank you for your support! 🙏",heroT:"Printable PDF worksheets 🖨️",heroS:"17 getting-ready-for-Year-1 packs for ages 4–6 · letters, numbers, reading, maths, science & values · Kelas Cikgu Tom",
     verT:"1. Choose a language",vers:{ms:["BM","Malay"],en:["English","English"],both:["Both","BM + English"]},
     bunT:"2. Bundles (best value) 🎁",bunS:"Choose one bundle, or single packs below.",save:s=>`Save ${rm(s)}`,packsN:n=>`${n} packs`,
@@ -168,7 +169,7 @@ const TX={
     inT:"📦 Every pack has",inL:["✅ Print-ready A4 worksheets (PDF)","✅ A cover with tips for parents","✅ Name & Date lines on every sheet","✅ A Certificate of Achievement","✅ The same content as the Kelas Cikgu Tom app","🎁 Bonus: the FREE learning app"],
     faqT:"❓ FAQ",faq:[["How many times can I print?","As often as you like for the children in your home."],["What age is it for?","4–6 years (preschool), to get ready for Year 1. Start with the Pre-Writing Bundle for 4-year-olds."],["Can I use it in a class/kindergarten?","Yes. Message Cikgu Tom for a classroom licence."],["When do I get the PDF?","Once the payment is checked, the PDF is sent in the same WhatsApp chat."]],
     note:"This page does not store or send any information. Payment happens in your banking app and the PDF is sent in WhatsApp.",
-    gT:"For parents only",gQ:(a,b)=>`To open WhatsApp, answer: what is ${a} + ${b}?`,gNo:"Cancel",gYes:"Open WhatsApp",gErr:"Wrong answer. Try again.",aHome:"Home",aLang:"Language",aVer:"Pack language"}
+    gT:"For parents only",gQ:(a,b)=>`To open WhatsApp, answer: what is ${a} + ${b}?`,gNo:"Cancel",gYes:"Open WhatsApp",lockQ:(a,b)=>`This page is for parents. Answer: what is ${a} + ${b}?`,lockNo:"Go back",lockYes:"Open",gErr:"Wrong answer. Try again.",aHome:"Home",aLang:"Language",aVer:"Pack language"}
 };
 const $=id=>document.getElementById(id);
 let lang=SiapSedia.getLang(),ver=lang,bundle=null,sel=new Set(),ans=0,mode="slip";
@@ -201,24 +202,29 @@ function render(){
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
 }
 // Pagar ibu bapa sebelum keluar ke WhatsApp
-function ask(m){mode=m;const t=TX[lang],a=5+Math.floor(Math.random()*5),b=5+Math.floor(Math.random()*5);ans=a+b;
-  $("gT").textContent=t.gT;$("gQ").textContent=t.gQ(a,b);$("gNo").textContent=t.gNo;$("gYes").textContent=t.gYes;
+function ask(m){mode=m;const t=TX[lang],lock=m==="masuk",a=(lock?11:5)+Math.floor(Math.random()*(lock?9:5)),b=5+Math.floor(Math.random()*5);ans=a+b;
+  $("gT").textContent=t.gT;$("gQ").textContent=lock?t.lockQ(a,b):t.gQ(a,b);$("gNo").textContent=lock?t.lockNo:t.gNo;$("gYes").textContent=lock?t.lockYes:t.gYes;
   $("gA").value="";$("gErr").textContent="";$("gate").showModal();$("gA").focus()}
 function go(){
   const t=TX[lang];if(+$("gA").value.trim()!==ans){$("gErr").textContent=t.gErr;$("gA").select();return}
-  $("gate").close();const [items,total]=order();
+  $("gate").close();if(mode==="masuk"){unlock();try{sessionStorage.setItem("pek-buka","1")}catch(e){}return}
+  const [items,total]=order();
   location.href=`https://wa.me/${WA}?text=${encodeURIComponent(mode==="slip"?t.msg(items,t.verN[ver],rm(total)):t.askMsg)}`;
 }
 $("vers").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ver=b.dataset.v;render()}});
 $("bundles").addEventListener("click",e=>{const b=e.target.closest(".bundle");if(!b)return;bundle=bundle===b.dataset.b?null:b.dataset.b;if(bundle)sel.clear();render()});
 $("packs").addEventListener("click",e=>{const b=e.target.closest(".sel");if(!b)return;const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);bundle=null;render()});
 $("buy").onclick=()=>ask("slip");$("ask").onclick=()=>ask("soalan");
-$("gNo").onclick=()=>$("gate").close();$("gYes").onclick=go;
+const unlock=()=>document.body.classList.remove("locked"),leave=()=>{location.href="../index.html"};
+$("gNo").onclick=()=>{if(mode==="masuk")leave();else $("gate").close()};$("gYes").onclick=go;
+$("gate").addEventListener("cancel",e=>{if(mode==="masuk"){e.preventDefault();leave()}});
 $("gA").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 $("langMs").onclick=()=>{lang="ms";SiapSedia.setLang("ms");if(ver!=="both")ver="ms";render()};
 $("langEn").onclick=()=>{lang="en";SiapSedia.setLang("en");if(ver!=="both")ver="en";render()};
 addEventListener("pageshow",()=>{lang=SiapSedia.getLang();render()});
 render();
+let opened=false;try{opened=sessionStorage.getItem("pek-buka")==="1"}catch(e){}
+if(opened)unlock();else ask("masuk");
 }
 </script>
 </body>

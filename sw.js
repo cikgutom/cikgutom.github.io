@@ -6,7 +6,7 @@
    Strategi: papar dari cache serta-merta (laju & berfungsi tanpa internet), dan kemas kini
    cache di latar belakang bila ada internet. Perubahan kelihatan pada lawatan seterusnya.
    Tiada data peribadi disimpan di sini — hanya fail laman & fon. */
-const VERSION="v25";
+const VERSION="v26";
 // Rakaman suara (folder audio/) disimpan dalam cache sendiri yang TIDAK dibuang bila VERSION naik,
 // supaya rakaman yang sudah dimuat turun kekal tanpa internet selepas laman dikemas kini.
 const CACHE="siapsedia-"+VERSION,FONTS="siapsedia-fonts",AUDIO="siapsedia-audio";
