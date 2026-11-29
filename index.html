@@ -62,6 +62,14 @@ dialog.yay::backdrop{background:rgba(10,25,45,.55)}
 .yay button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @keyframes pop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.yay .big{animation:none}}
+/* Panduan pasang untuk iPhone/iPad (Safari tidak membenarkan butang pasang automatik) */
+dialog.ios{text-align:left}
+.ios ol{margin:6px 0 16px;padding:0;list-style:none;display:grid;gap:12px;font-weight:700}
+.ios li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center}
+.ios .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#2f9bdc;color:#fff;font:800 18px "Baloo 2",sans-serif}
+.ios .shr{width:24px;height:24px;vertical-align:-6px;color:#2f9bdc;margin:0 2px}
+.ios .tip{font-size:14px;font-weight:700;color:#55667d;margin:-6px 0 14px}
+.ios .ok{display:block;margin:0 auto}
 </style>
 </head>
 <body>
@@ -82,6 +90,7 @@ dialog.yay::backdrop{background:rgba(10,25,45,.55)}
   <p class="credit" id="credit"></p>
   <p class="note" id="note"></p>
 </main>
+<dialog class="yay ios" id="iosHelp" aria-labelledby="iosT"><h3 id="iosT"></h3><ol id="iosL"></ol><p class="tip" id="iosTip"></p><button class="ok" id="iosOk"></button></dialog>
 <dialog class="yay" id="yay" aria-labelledby="yayT"><div class="big" id="yayE" aria-hidden="true"></div><h3 id="yayT"></h3><p id="yayP"></p><button id="yayOk"></button></dialog>
 
 <script>
@@ -90,10 +99,14 @@ dialog.yay::backdrop{background:rgba(10,25,45,.55)}
 const MODS=SiapSedia.modules;
 const AUTHOR="Cikgu Tom"; // nama/gelaran pembuat yang dipaparkan di menu
 const TX={
-  ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",beta:"🧪 Percubaan",parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Persediaan Tahun 1 · umur 4–6 tahun",
+  ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",iosT:"📲 Pasang di skrin utama",
+    iosL:[`Tekan butang <b>Kongsi</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> di bar Safari (bawah di iPhone, atas di iPad).`,`Skrol ke bawah, tekan <b>Tambah ke Skrin Utama</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><br><small>(Add to Home Screen)</small>`,"Tekan <b>Tambah</b> (Add) di penjuru atas kanan.","Ikon 🎒 Cikgu Tom muncul di skrin utama. Tekan untuk buka seperti app!"],
+    iosTip:"Jika tiada pilihan itu, buka laman ini dalam Safari.",iosOk:"Faham 👍",beta:"🧪 Percubaan",parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Persediaan Tahun 1 · umur 4–6 tahun",
     stk:n=>`🏅 Pelekat saya (${n})`,yayT:"🎉 Pelekat baharu!",yayP:m=>`Hebat! Kamu dapat pelekat untuk ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`Pelekat ${m}: sudah dapat`,stkLock:(m,s,n)=>`Pelekat ${m}: ${s} daripada ${n} bintang`},
-  en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",beta:"🧪 Trial",parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Getting ready for Year 1 · ages 4–6",
+  en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",iosT:"📲 Add to home screen",
+    iosL:[`Tap the <b>Share</b> button <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> in the Safari bar (bottom on iPhone, top on iPad).`,`Scroll down and tap <b>Add to Home Screen</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,"Tap <b>Add</b> in the top-right corner.","The 🎒 Cikgu Tom icon appears on your home screen. Tap it to open like an app!"],
+    iosTip:"If you can't see that option, open this page in Safari.",iosOk:"Got it 👍",beta:"🧪 Trial",parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Getting ready for Year 1 · ages 4–6",
     stk:n=>`🏅 My stickers (${n})`,yayT:"🎉 New sticker!",yayP:m=>`Awesome! You earned the sticker for ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`${m} sticker: earned`,stkLock:(m,s,n)=>`${m} sticker: ${s} of ${n} stars`}
 };
@@ -141,7 +154,14 @@ addEventListener("pageshow",()=>{lang=SiapSedia.getLang();render();celebrate()})
 let installEv=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;$("install").hidden=false});
 addEventListener("appinstalled",()=>{installEv=null;$("install").hidden=true});
-$("install").onclick=async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;$("install").hidden=true};
+// iPhone/iPad: tiada beforeinstallprompt — papar butang yang membuka panduan langkah demi langkah
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const installed=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+if(isIOS&&!installed())$("install").hidden=false;
+function iosHelp(){const t=TX[lang];$("iosT").textContent=t.iosT;$("iosL").innerHTML=t.iosL.map((x,i)=>`<li><span class="n">${i+1}</span><span>${x}</span></li>`).join("");
+  $("iosTip").textContent=t.iosTip;$("iosOk").textContent=t.iosOk;$("iosHelp").showModal()}
+$("iosOk").onclick=()=>$("iosHelp").close();
+$("install").onclick=async()=>{if(!installEv){if(isIOS)iosHelp();return}installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;$("install").hidden=true};
 render();
 }
 </script>
