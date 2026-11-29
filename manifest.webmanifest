@@ -1,7 +1,7 @@
 {
-  "name": "SiapSedia Tahun 1",
-  "short_name": "SiapSedia",
-  "description": "Latihan huruf, nombor dan suku kata untuk kanak-kanak prasekolah dan Tahun 1.",
+  "name": "Kelas Cikgu Tom",
+  "short_name": "Cikgu Tom",
+  "description": "Persediaan Tahun 1 untuk anak 4–6 tahun: surih huruf, nombor, suku kata dan Jawi.",
   "lang": "ms",
   "start_url": "./index.html",
   "scope": "./",

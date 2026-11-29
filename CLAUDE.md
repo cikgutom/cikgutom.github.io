@@ -1,6 +1,8 @@
-# SiapSedia Tahun 1
+# Kelas Cikgu Tom
 
-Platform web pembelajaran untuk kanak-kanak prasekolah dan Tahun 1 (kohort 6 dan 7 tahun, KP2027).
+Platform web pembelajaran persediaan Tahun 1 untuk anak **4–6 tahun** (prasekolah). Murid Tahun 1 boleh guna untuk ulang kaji awal tahun.
+- Nama jenama: **Kelas Cikgu Tom**, dengan tagline "Persediaan Tahun 1 · umur 4–6 tahun" / "Getting ready for Year 1 · ages 4–6". Nama lama "SiapSedia Tahun 1" tidak digunakan lagi dalam UI. Ruang nama kod `SiapSedia` dan kunci storan dikekalkan supaya kemajuan pengguna tidak hilang.
+- Alamat: **https://cikgutom.github.io** (repo `cikgutom/cikgutom.github.io`, organisasi GitHub `cikgutom`). QR: `bahan-kongsi/qr-kelas-cikgu-tom.png`.
 Laman statik HTML/CSS/JS biasa tanpa build step.
 
 ## Struktur

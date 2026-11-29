@@ -7,7 +7,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>SiapSedia Tahun 1</title>
+<title>Kelas Cikgu Tom</title>
+<meta name="description" content="Kelas Cikgu Tom: persediaan Tahun 1 untuk anak 4–6 tahun. Surih huruf, nombor, suku kata dan Jawi. Percuma, tanpa akaun.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/tema.css">
@@ -17,6 +18,7 @@
    IDEA: rak buku latihan — setiap modul satu kad besar yang boleh ditekan
    LAYOUT: salam ringkas di atas, grid kad modul, nota privasi di bawah */
 main{max-width:1100px;margin:0 auto;padding:8px max(4vw,16px) 28px}
+.tagline{margin:2px 0 0;font:800 15px/1.2 Nunito,sans-serif;opacity:.9}
 .hello{font:800 clamp(22px,4vw,30px)/1.2 "Baloo 2",sans-serif;margin:8px 0 18px}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px;list-style:none;margin:0;padding:0}
 .mod{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;min-height:132px;padding:18px 20px;border-radius:28px;background:var(--paper);color:var(--paperInk);text-decoration:none;box-shadow:0 8px 0 var(--band),0 18px 30px rgba(0,0,0,.15)}
@@ -62,7 +64,7 @@ dialog.yay::backdrop{background:rgba(10,25,45,.55)}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="home" aria-hidden="true">🎒</span><h1>SiapSedia Tahun 1</h1></div>
+  <div class="brand"><span class="home" aria-hidden="true">🎒</span><div><h1>Kelas Cikgu Tom</h1><p class="tagline" id="tagline">Persediaan Tahun 1 · umur 4–6 tahun</p></div></div>
   <div class="seg" role="group" id="langGrp" aria-label="Bahasa">
     <button id="langMs" lang="ms" aria-pressed="true">BM</button>
     <button id="langEn" lang="en" aria-pressed="false">EN</button>
@@ -86,10 +88,10 @@ dialog.yay::backdrop{background:rgba(10,25,45,.55)}
 const MODS=SiapSedia.modules;
 const AUTHOR="Cikgu Tom"; // nama/gelaran pembuat yang dipaparkan di menu
 const TX={
-  ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",beta:"🧪 Percubaan",parents:"👪 Untuk ibu bapa",
+  ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",beta:"🧪 Percubaan",parents:"👪 Untuk ibu bapa",tagline:"Persediaan Tahun 1 · umur 4–6 tahun",
     stk:n=>`🏅 Pelekat saya (${n})`,yayT:"🎉 Pelekat baharu!",yayP:m=>`Hebat! Kamu dapat pelekat untuk ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`Pelekat ${m}: sudah dapat`,stkLock:(m,s,n)=>`Pelekat ${m}: ${s} daripada ${n} bintang`},
-  en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",beta:"🧪 Trial",parents:"👪 For parents",
+  en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",beta:"🧪 Trial",parents:"👪 For parents",tagline:"Getting ready for Year 1 · ages 4–6",
     stk:n=>`🏅 My stickers (${n})`,yayT:"🎉 New sticker!",yayP:m=>`Awesome! You earned the sticker for ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`${m} sticker: earned`,stkLock:(m,s,n)=>`${m} sticker: ${s} of ${n} stars`}
 };
@@ -102,7 +104,7 @@ const stars=m=>partsOf(m).reduce((t,p)=>t+SiapSedia.partStars(m,p[0]),0);
 const maxOf=m=>partsOf(m).reduce((t,p)=>t+p[2],0);
 function render(){
   const t=TX[lang];document.documentElement.lang=lang;
-  $("hello").textContent=t.hello;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("parents").textContent=t.parents;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
+  $("hello").textContent=t.hello;$("tagline").textContent=t.tagline;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("parents").textContent=t.parents;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
   $("mods").innerHTML=MODS.map(m=>m.href
     ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${maxOf(m)}</small>${SiapSedia.stickerEarned(m)?`<span class="won" aria-hidden="true">${m.sticker[0]}</span>`:""}${m.beta?` <small class="beta">${t.beta}</small>`:""}</span></a></li>`
