@@ -6,7 +6,7 @@
    Strategi: papar dari cache serta-merta (laju & berfungsi tanpa internet), dan kemas kini
    cache di latar belakang bila ada internet. Perubahan kelihatan pada lawatan seterusnya.
    Tiada data peribadi disimpan di sini — hanya fail laman & fon. */
-const VERSION="v15";
+const VERSION="v16";
 // Rakaman suara (folder audio/) disimpan dalam cache sendiri yang TIDAK dibuang bila VERSION naik,
 // supaya rakaman yang sudah dimuat turun kekal tanpa internet selepas laman dikemas kini.
 const CACHE="siapsedia-"+VERSION,FONTS="siapsedia-fonts",AUDIO="siapsedia-audio";
@@ -15,7 +15,7 @@ const FILES=[
   "icons/icon-192.png","icons/icon-512.png",
   "shared/tema.css","shared/surih.css","shared/siapsedia.js","shared/surih.js","shared/huruf-arab.js",
   "huruf/index.html","nombor/index.html","suku-kata/index.html","kira/index.html","garisan/index.html","ibubapa/index.html","bunyi/index.html",
-  "padan/index.html","warna/index.html","jawi/index.html","pek/index.html"
+  "padan/index.html","warna/index.html","jawi/index.html","pek/index.html","tentang/index.html"
 ];
 const isFont=u=>u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com";
 const isAudio=u=>/\/audio\//.test(u.pathname);

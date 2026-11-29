@@ -13,6 +13,7 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - Modul dengan `href` kosong dipaparkan sebagai "Akan datang".
   - `sticker: [emoji, bintang diperlukan]` ialah **pelekat ganjaran**. Menu memaparkan koleksi pelekat; yang belum diperoleh dipaparkan pudar dengan kemajuannya.
   - Pelekat baharu diraikan sekali sahaja. Senarai pelekat yang sudah diraikan disimpan dalam `siapsedia-pelekat-dilihat`, dan `clearProgress()` membuang modul itu daripada senarai.
+- `tentang/index.html`: halaman Tentang & Privasi (BM/EN), dipaut dari menu utama dan Halaman Ibu Bapa. Kemas kini teksnya (dan tarikh `upd`) jika cara data, hosting, fon atau pembelian berubah.
 - `pek/index.html`: halaman jualan pek lembaran kerja PDF (untuk ibu bapa/guru), dipaut dari Halaman Ibu Bapa.
   - Tiada bayaran dalam laman: butang membuka WhatsApp penjual (`WA` di atas skrip) dengan mesej sedia ditulis, selepas pagar ibu bapa. Harga dalam `PRICE`/`WAS`.
   - PDF penuh **tidak** diletak dalam laman; hanya pratonton `pek/img/`. Pek dijana dengan `alat/jana-lembaran-huruf.js` ke `bahan-kongsi/jualan/`; penjana itu fail tempatan sahaja (digitignore), jangan diterbitkan.

@@ -76,7 +76,7 @@ dialog.yay::backdrop{background:rgba(10,25,45,.55)}
   <section class="stk" id="stk" aria-labelledby="stkT"><h2 id="stkT"></h2><ul id="stkList"></ul></section>
   <ul class="mods" id="mods"></ul>
   <button class="install" id="install" hidden></button>
-  <a class="parents" id="parents" href="ibubapa/index.html"></a>
+  <a class="parents" id="parents" href="ibubapa/index.html"></a><a class="parents" id="about" href="tentang/index.html"></a>
   <p class="credit" id="credit"></p>
   <p class="note" id="note"></p>
 </main>
@@ -88,10 +88,10 @@ dialog.yay::backdrop{background:rgba(10,25,45,.55)}
 const MODS=SiapSedia.modules;
 const AUTHOR="Cikgu Tom"; // nama/gelaran pembuat yang dipaparkan di menu
 const TX={
-  ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",beta:"🧪 Percubaan",parents:"👪 Untuk ibu bapa",tagline:"Persediaan Tahun 1 · umur 4–6 tahun",
+  ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",beta:"🧪 Percubaan",parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Persediaan Tahun 1 · umur 4–6 tahun",
     stk:n=>`🏅 Pelekat saya (${n})`,yayT:"🎉 Pelekat baharu!",yayP:m=>`Hebat! Kamu dapat pelekat untuk ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`Pelekat ${m}: sudah dapat`,stkLock:(m,s,n)=>`Pelekat ${m}: ${s} daripada ${n} bintang`},
-  en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",beta:"🧪 Trial",parents:"👪 For parents",tagline:"Getting ready for Year 1 · ages 4–6",
+  en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",beta:"🧪 Trial",parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Getting ready for Year 1 · ages 4–6",
     stk:n=>`🏅 My stickers (${n})`,yayT:"🎉 New sticker!",yayP:m=>`Awesome! You earned the sticker for ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`${m} sticker: earned`,stkLock:(m,s,n)=>`${m} sticker: ${s} of ${n} stars`}
 };
@@ -104,7 +104,7 @@ const stars=m=>partsOf(m).reduce((t,p)=>t+SiapSedia.partStars(m,p[0]),0);
 const maxOf=m=>partsOf(m).reduce((t,p)=>t+p[2],0);
 function render(){
   const t=TX[lang];document.documentElement.lang=lang;
-  $("hello").textContent=t.hello;$("tagline").textContent=t.tagline;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("parents").textContent=t.parents;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
+  $("hello").textContent=t.hello;$("tagline").textContent=t.tagline;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("parents").textContent=t.parents;$("about").textContent=t.about;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
   $("mods").innerHTML=MODS.map(m=>m.href
     ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${maxOf(m)}</small>${SiapSedia.stickerEarned(m)?`<span class="won" aria-hidden="true">${m.sticker[0]}</span>`:""}${m.beta?` <small class="beta">${t.beta}</small>`:""}</span></a></li>`
