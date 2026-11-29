@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Baca Perkataan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kata.js"></script>
+<script src="../shared/kuiz.js"></script>
+</head>
+<body>
+<script>
+{
+/* Modul Baca Perkataan — data dari ../shared/kata.js, enjin ../shared/kuiz.js.
+   Mod A: baca perkataan → pilih gambar.  Mod B: lihat gambar → pilih perkataan (pengacau ejaan hampir sama). */
+const TX={ms:{askA:"Baca perkataan ini. Gambar mana? 👇",askB:"Apa ini? Pilih perkataan 👇"},en:{askA:"Read the word. Which picture? 👇",askB:"What is this? Choose the word 👇"}};
+const place=(arr,ans,i)=>{const o=arr.slice();o.splice(i%3,0,ans);return o}; // kedudukan jawapan tetap ikut soalan
+// Pengacau paling hampir: huruf awal sama, panjang sama, huruf sama di kedudukan sama
+function near(list,i){
+  const w=list[i][0];
+  return list.map((x,j)=>{let s=0;if(j===i)return [-1,j];const v=x[0];if(v[0]===w[0])s+=3;if(v.length===w.length)s+=2;
+    for(let k=0;k<Math.min(v.length,w.length);k++)if(v[k]===w[k])s++;return [s,j]})
+    .sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,2).map(x=>x[1]);
+}
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.baca,perLang:true,
+  title:{ms:"Baca Perkataan",en:"Read Words"},
+  modes:[{id:"A",label:"abc → 🐱"},{id:"B",label:"🐱 → abc"}],
+  count:(m,l)=>SiapSedia.kata[l].length,
+  item(i,m,l){
+    const L=SiapSedia.kata[l],[w,pic]=L[i],t=TX[l],N=L.length;
+    if(m==="A"){
+      const d=[L[(i+7)%N],L[(i+13)%N]].map(x=>({v:x[0],html:x[1],label:x[0]}));
+      return {strip:pic,ask:t.askA,q:`<div class="qword">${w}</div>`,say:[[w,0]],type:"pick",tileClass:"pic",
+        options:place(d,{v:w,html:pic,label:w},i),answer:w,cols:3,done:{show:`${pic}`,say:[[w,0]]}};
+    }
+    const d=near(L,i).map(j=>({v:L[j][0],html:L[j][0]}));
+    return {strip:pic,ask:t.askB,q:`<div class="qpic" aria-hidden="true">${pic}</div>`,say:[[w,0]],type:"pick",tileClass:"word",
+      options:place(d,{v:w,html:w},i),answer:w,cols:1,done:{show:w,say:[[w,0]]}};
+  }
+});
+}
+</script>
+</body>
+</html>

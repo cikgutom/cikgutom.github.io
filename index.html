@@ -20,6 +20,8 @@
 main{max-width:1100px;margin:0 auto;padding:8px max(4vw,16px) 28px}
 .tagline{margin:2px 0 0;font:800 15px/1.2 Nunito,sans-serif;opacity:.9}
 .hello{font:800 clamp(22px,4vw,30px)/1.2 "Baloo 2",sans-serif;margin:8px 0 18px}
+.cat{margin:22px 0 10px;font:800 clamp(22px,4vw,28px)/1.2 "Baloo 2",sans-serif}
+.cat:first-child{margin-top:4px}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px;list-style:none;margin:0;padding:0}
 .mod{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;min-height:132px;padding:18px 20px;border-radius:28px;background:var(--paper);color:var(--paperInk);text-decoration:none;box-shadow:0 8px 0 var(--band),0 18px 30px rgba(0,0,0,.15)}
 a.mod:active{transform:translateY(4px);box-shadow:0 4px 0 var(--band)}
@@ -74,7 +76,7 @@ dialog.yay::backdrop{background:rgba(10,25,45,.55)}
 <main>
   <p class="hello" id="hello">Jom belajar! 👋</p>
   <section class="stk" id="stk" aria-labelledby="stkT"><h2 id="stkT"></h2><ul id="stkList"></ul></section>
-  <ul class="mods" id="mods"></ul>
+  <div id="mods"></div>
   <button class="install" id="install" hidden></button>
   <a class="parents" id="parents" href="ibubapa/index.html"></a><a class="parents" id="about" href="tentang/index.html"></a>
   <p class="credit" id="credit"></p>
@@ -99,16 +101,19 @@ const $=id=>document.getElementById(id);
 let lang=SiapSedia.getLang();
 
 // Jumlah bintang & max modul (perLang: bahasa semasa sahaja). Hanya kemajuan tanpa nama.
-const partsOf=m=>m.perLang?m.parts.filter(p=>p[0]===lang):m.parts;
+const partsOf=m=>SiapSedia.partsFor(m,lang);
 const stars=m=>partsOf(m).reduce((t,p)=>t+SiapSedia.partStars(m,p[0]),0);
 const maxOf=m=>partsOf(m).reduce((t,p)=>t+p[2],0);
 function render(){
   const t=TX[lang];document.documentElement.lang=lang;
   $("hello").textContent=t.hello;$("tagline").textContent=t.tagline;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("parents").textContent=t.parents;$("about").textContent=t.about;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
-  $("mods").innerHTML=MODS.map(m=>m.href
+  const card=m=>m.href
     ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${maxOf(m)}</small>${SiapSedia.stickerEarned(m)?`<span class="won" aria-hidden="true">${m.sticker[0]}</span>`:""}${m.beta?` <small class="beta">${t.beta}</small>`:""}</span></a></li>`
-    :`<li><div class="mod soon" aria-disabled="true"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>${t.soon}</small></span></div></li>`).join("");
+    :`<li><div class="mod soon" aria-disabled="true"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>${t.soon}</small></span></div></li>`;
+  // Menu ikut kategori (SiapSedia.cats): 📖 Bahasa / 🔢 Matematik / 🕌 Jawi
+  $("mods").innerHTML=SiapSedia.cats.map(([c,ms,en])=>{const list=MODS.filter(m=>m.cat===c);return list.length?
+    `<section aria-labelledby="cat-${c}"><h2 class="cat" id="cat-${c}">${lang==="ms"?ms:en}</h2><ul class="mods">${list.map(card).join("")}</ul></section>`:""}).join("");
   renderStickers();
 }
 // Koleksi pelekat (diperoleh bila jumlah bintang modul ≥ sasaran dalam SiapSedia.modules)

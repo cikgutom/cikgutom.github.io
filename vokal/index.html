@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Huruf Vokal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+.vk{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.vk span{min-width:48px;padding:4px 10px;border-radius:14px;background:#fff1c9;color:var(--paperInk);font:800 30px/1.2 "Baloo 2",sans-serif;text-align:center}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Huruf Vokal — data sahaja (enjin: ../shared/kuiz.js).
+   Mod A: cari huruf vokal antara huruf konsonan.  Mod B: isi vokal yang hilang dalam perkataan bergambar.
+   Rakaman nama huruf dikongsi dengan Surih Huruf (audio/<bahasa>/huruf-a …). */
+const V="aeiou",K="bcdfghjklmnprstwy";
+const W={ // [perkataan, emoji, kedudukan vokal yang hilang]
+  ms:[["bola","⚽",1],["buku","📖",1],["kaki","🦶",1],["ikan","🐟",0],["epal","🍎",0],["ular","🐍",0],["oren","🍊",0],["roti","🍞",3],["topi","🎩",1],["susu","🥛",1]],
+  en:[["cat","🐱",1],["dog","🐶",1],["sun","☀️",1],["pig","🐷",1],["hen","🐔",1],["bus","🚌",1],["fox","🦊",1],["bed","🛏️",1],["fish","🐟",1],["hat","🎩",1]]
+};
+const TX={ms:{askA:"Tekan huruf vokal 👆",askB:"Huruf vokal mana yang hilang?",vk:"Vokal"},en:{askA:"Tap the vowel 👆",askB:"Which vowel is missing?",vk:"Vowels"}};
+const letterSay=c=>[[c.toUpperCase(),0,"huruf "+c]]; // rakaman huruf-a … (suara mesin jika tiada)
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.vokal,perLang:true,
+  title:{ms:"Huruf Vokal",en:"Vowels"},
+  modes:[{id:"A",label:"a e i o u"},{id:"B",label:"b_la"}],
+  count:(m,l)=>m==="A"?10:W[l].length,
+  item(i,m,l){
+    const t=TX[l];
+    if(m==="A"){
+      const v=V[i%5],ks=[0,1,2].map(j=>K[(i*3+j*5)%K.length]);
+      const opts=[v,...ks].map(c=>({v:c,html:c,label:c}));
+      // susunan tetap ikut i supaya jalur & jawapan konsisten
+      const r=i%4;const o=opts.slice(1);o.splice(r,0,opts[0]);
+      return {strip:v,ask:t.askA,q:`<div class="vk" aria-label="${t.vk}">${V.split("").map(c=>`<span>${c}</span>`).join("")}</div><div class="qpic" aria-hidden="true">🔍</div>`,
+        say:[[t.askA.replace(/[^\p{L} ]/gu,"").trim(),0,false]],type:"pick",options:o,answer:v,cols:2,done:{say:letterSay(v)}};
+    }
+    const [w,pic,k]=W[l][i],v=w[k],others=V.replace(v,"").split("");
+    const d=[others[i%4],others[(i+2)%4]],opts=[v,...d];const r=i%3;const o=opts.slice(1);o.splice(r,0,opts[0]);
+    const shown=w.split("").map((c,j)=>j===k?`<span class="gap">${c}</span>`:c).join("");
+    return {strip:pic,ask:t.askB,q:`<div class="qpic" aria-hidden="true">${pic}</div><div class="qword">${shown}</div>`,
+      say:[[w,0]],type:"pick",options:o.map(c=>({v:c,html:c,label:c})),answer:v,cols:3,
+      done:{show:`${pic} ${w}`,say:[[w,0]]}};
+  }
+});
+}
+</script>
+</body>
+</html>

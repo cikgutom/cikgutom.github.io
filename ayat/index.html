@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Baca Ayat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+</head>
+<body>
+<script>
+{
+/* Modul Baca Ayat — data sahaja (enjin ../shared/kuiz.js).
+   Mod A: baca ayat pendek → pilih gambar.  Mod B: susun perkataan menjadi ayat (gambar sebagai petunjuk).
+   Ayat EN ditulis sendiri (bukan terjemahan BM). Nama watak rekaan sahaja. */
+const S={
+  ms:[["Ini bola.","⚽"],["Itu kucing.","🐱"],["Ali makan roti.","👦🍞"],["Adik minum susu.","🧒🥛"],["Kucing tidur.","🐱💤"],["Ikan berenang.","🐟🌊"],
+      ["Bunga itu merah.","🌹"],["Ayah baca buku.","👨📖"],["Ibu masak nasi.","👩🍚"],["Burung terbang tinggi.","🐦☁️"],["Saya suka epal.","😋🍎"],["Bas itu besar.","🚌"]],
+  en:[["This is a ball.","⚽"],["I see a cat.","🐱"],["The dog runs.","🐶💨"],["Sam eats a cake.","👦🍰"],["The sun is hot.","☀️🔥"],["A fish can swim.","🐟🌊"],
+      ["I like apples.","😋🍎"],["Mum reads a book.","👩📖"],["Dad has a hat.","👨🎩"],["The bird can fly.","🐦☁️"],["The bus is big.","🚌"],["The baby is asleep.","👶💤"]]
+};
+const TX={ms:{askA:"Baca ayat ini. Gambar mana? 👇",askB:"Susun perkataan menjadi ayat 👇"},en:{askA:"Read the sentence. Which picture? 👇",askB:"Put the words in order 👇"}};
+const place=(arr,ans,i)=>{const o=arr.slice();o.splice(i%3,0,ans);return o};
+const first=p=>{try{return [...new Intl.Segmenter().segment(p)][0].segment}catch(e){return [...p][0]}}; // emoji pertama (termasuk FE0F)
+const words=s=>s.replace(/[.!?]$/,"").split(" ");
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.ayat,perLang:true,
+  title:{ms:"Baca Ayat",en:"Read Sentences"},
+  modes:[{id:"A",label:"Abc. → 🖼️"},{id:"B",label:"🔀 → Abc."}],
+  count:(m,l)=>S[l].length,
+  item(i,m,l){
+    const L=S[l],[s,pic]=L[i],t=TX[l],N=L.length;
+    if(m==="A"){
+      const d=[L[(i+5)%N],L[(i+9)%N]].map(x=>({v:x[0],html:x[1],label:x[0]}));
+      return {strip:first(pic),ask:t.askA,q:`<div class="qsent">${s}</div>`,say:[[s,0]],type:"pick",tileClass:"pic",
+        options:place(d,{v:s,html:pic,label:s},i),answer:s,cols:3,done:{show:pic,say:[[s,0]]}};
+    }
+    const ws=words(s);
+    return {strip:first(pic),ask:t.askB,q:`<div class="qpic" aria-hidden="true">${pic}</div>`,say:[[s,0]],type:"order",tileClass:"word",
+      options:ws.map((w,k)=>({v:k+"|"+w,html:w})),seq:ws.map((w,k)=>k+"|"+w),slotHtml:v=>v.split("|")[1],
+      cols:ws.length>3?2:Math.min(ws.length,3),done:{show:s,say:[[s,0]]}};
+  }
+});
+}
+</script>
+</body>
+</html>

@@ -51,6 +51,18 @@ const warna=read("warna/index.html"),COL=getConst(warna,"COL"),SHP=getConst(warn
 const wTX=getConst(warna,"TX",{COL,SHP});
 for(const lang of ["ms","en"])R.forEach(r=>{const a=wTX[lang].ask(r);add(lang,a,`"${a}"`,"7. Arahan","Warna & Bentuk")});
 
+// Vokal, Baca Perkataan, Eja (perkataan bergambar) & Baca Ayat
+{
+  const kata=getConst(read("shared/kata.js").replace("SiapSedia.kata=","const KATA="),"KATA");
+  const vW=getConst(read("vokal/index.html"),"W");
+  for(const lang of ["ms","en"]){
+    kata[lang].forEach(([w])=>add(lang,w,`"${w}"`,"8. Perkataan bacaan","Baca Perkataan, Eja"));
+    vW[lang].forEach(([w])=>add(lang,w,`"${w}"`,"8. Perkataan bacaan","Huruf Vokal"));
+  }
+  const S=getConst(read("ayat/index.html"),"S");
+  for(const lang of ["ms","en"])S[lang].forEach(([s])=>add(lang,s,`ayat "${s}"`,"9. Ayat","Baca Ayat"));
+}
+
 // Semak fail sedia ada (+ betulkan .ogg yang sebenarnya M4A)
 const fixed=[];
 function have(lang,k){

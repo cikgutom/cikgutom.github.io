@@ -58,6 +58,11 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - Modul ini **berasingan daripada Surih Hijaiyah**, dan pengguna mahu kedua-duanya kekal. Hijaiyah ada salinan bentuk garisan sendiri, jadi pembetulan bentuk huruf yang dikongsi perlu dibuat di kedua-dua tempat.
   - Dalam carta, PA ditunjukkan sebagai kotak kosong dan GA sebagai ک tanpa titik. Kita guna ڤ dan ݢ; kedua-duanya perlu disahkan guru.
   - Rakaman: `jawi/audio/`. Senarai rakaman: `bahan-kongsi/senarai-rakaman-jawi.md` (jana dengan `alat/jana-senarai-rakaman.js`). Helaian semakan: `bahan-kongsi/jawi-tunggal-untuk-semakan-guru.png`.
+- `shared/kuiz.js` + `shared/kuiz.css`: **enjin kuiz** dikongsi untuk modul bukan surihan baharu. Modul memanggil `SiapSedia.kuiz({...})` dengan data sahaja (lihat komen di atas fail): `modes`, `count`, `item(i,mode,lang)` → soalan `pick` (pilih satu) atau `order` (tekan ikut urutan). Enjin membina halaman, jalur, bintang, suara (`say` + rakaman) dan storan.
+  - `perLang:true` → kumpulan kemajuan `"ms-A"`, `"en-B"` …; `parts` dalam `SiapSedia.modules` mesti sama. Menu guna `SiapSedia.partsFor(m,lang)`.
+- `shared/kata.js`: senarai perkataan bergambar (`SiapSedia.kata`) untuk Baca Perkataan & Eja.
+- Menu utama dikumpul ikut kategori: setiap modul ada `cat` (`"bahasa"`, `"mat"`, `"jawi"`), tajuk dalam `SiapSedia.cats`.
+- Modul kuiz (Fasa 1 silibus KSPK): `vokal/` (Huruf Vokal), `baca/` (Baca Perkataan), `eja/` (Eja Perkataan), `ayat/` (Baca Ayat). Data sahaja; perkataan & ayat EN dipilih sendiri, bukan terjemahan.
 - `shared/surih.js` + `shared/surih.css`: enjin surihan yang dikongsi.
   - Enjin ini mengendalikan kanvas, nombor urutan, anak panah, demo Tunjuk, semakan arah, bintang dan jalur pilihan.
   - Modul memanggil `SiapSedia.surih({...})` dan membina garisan dengan `SiapSedia.path` (`ln`, `ar`, `cat`, `dot`, `pl`).

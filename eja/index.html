@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Eja Perkataan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kata.js"></script>
+<script src="../shared/kuiz.js"></script>
+</head>
+<body>
+<script>
+{
+/* Modul Eja Perkataan — data dari ../shared/kata.js, enjin ../shared/kuiz.js.
+   Mod A: isi huruf yang hilang.  Mod B: susun huruf menjadi perkataan (ada 1 huruf pengacau). */
+const AB="abcdefghijklmnoprstuwy";
+const TX={ms:{askA:"Huruf apa yang hilang? 👇",askB:"Susun huruf menjadi perkataan 👇"},en:{askA:"Which letter is missing? 👇",askB:"Spell the word 👇"}};
+const place=(arr,ans,i)=>{const o=arr.slice();o.splice(i%3,0,ans);return o};
+// huruf pengacau yang tiada dalam perkataan, dipilih tetap ikut nombor soalan
+const extra=(w,i,n)=>{const out=[];for(let k=0;out.length<n&&k<AB.length;k++){const c=AB[(i*5+k*7)%AB.length];if(!w.includes(c)&&!out.includes(c))out.push(c)}return out};
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.eja,perLang:true,
+  title:{ms:"Eja Perkataan",en:"Spelling"},
+  modes:[{id:"A",label:"b_ku"},{id:"B",label:"🔀 abc"}],
+  count:(m,l)=>SiapSedia.kata[l].length,
+  item(i,m,l){
+    const [w,pic]=SiapSedia.kata[l][i],t=TX[l];
+    if(m==="A"){
+      const k=(i*2+1)%w.length,c=w[k];
+      const shown=w.split("").map((x,j)=>j===k?`<span class="gap">${x}</span>`:x).join("");
+      return {strip:pic,ask:t.askA,q:`<div class="qpic" aria-hidden="true">${pic}</div><div class="qword">${shown}</div>`,say:[[w,0]],type:"pick",
+        options:place(extra(w,i,2).map(x=>({v:x,html:x})),{v:c,html:c},i),answer:c,cols:3,done:{show:`${pic} ${w}`,say:[[w,0]]}};
+    }
+    const letters=w.split(""),pieces=letters.concat(extra(w,i,1));
+    return {strip:pic,ask:t.askB,q:`<div class="qpic" aria-hidden="true">${pic}</div>`,say:[[w,0]],type:"order",
+      options:pieces.map(x=>({v:x,html:x})),seq:letters,cols:Math.min(pieces.length,pieces.length>4?4:3),done:{show:w,say:[[w,0]]}};
+  }
+});
+}
+</script>
+</body>
+</html>

@@ -89,25 +89,35 @@ window.SiapSedia=(()=>{
     slug(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")},
     clip(lang,text){return new URL(`audio/${lang}/${this.slug(text)}`,ROOT).href},
     // Kunci kemajuan setiap modul (supaya menu utama boleh papar bintang)
-    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1"},
+    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1"},
     /* Senarai modul — SATU sumber untuk menu utama dan Halaman Ibu Bapa.
        Tambah modul baharu di sini (href kosong = "akan datang"). href relatif kepada akar laman.
        parts: kumpulan kemajuan dalam storan modul [kunci, label, max bintang].
        perLang: kandungan berbeza ikut bahasa → menu kira bintang bahasa semasa sahaja.
        beta: papar label "Percubaan" sehingga disemak guru.
-       sticker: pelekat ganjaran [emoji, bintang diperlukan] — lebih kurang ⅓ daripada satu bahasa/mod. */
+       sticker: pelekat ganjaran [emoji, bintang diperlukan] — lebih kurang ⅓ daripada satu bahasa/mod.
+       cat: kategori di menu utama — "bahasa" | "mat" | "jawi" (lihat SiapSedia.cats).
+       perLang + beberapa mod: kumpulan "ms-A", "en-A" … (enjin kuiz.js); menu kira kumpulan bahasa semasa. */
     modules:[
-      {id:"garisan",href:"garisan/index.html",ic:"✏️",ms:"Garisan Asas",en:"Warm-up Lines",parts:[["N","",39]],sticker:["🐢",12]},
-      {id:"huruf",href:"huruf/index.html",ic:"🔤",ms:"Surih Huruf",en:"Trace Letters",parts:[["U","A B C",78],["L","a b c",78]],sticker:["🦁",26]},
-      {id:"padan",href:"padan/index.html",ic:"🔠",ms:"Padan Huruf",en:"Match Letters",parts:[["U","A → a",78],["L","a → A",78]],sticker:["🦋",26]},
-      {id:"bunyi",href:"bunyi/index.html",ic:"👂",ms:"Bunyi Awal",en:"First Sounds",perLang:true,parts:[["ms","BM",78],["en","EN",78]],sticker:["🦜",26]},
-      {id:"sukukata",href:"suku-kata/index.html",ic:"🧩",ms:"Suku Kata",en:"Syllables",perLang:true,parts:[["ms","BM",90],["en","EN",90]],sticker:["🐼",30]},
-      {id:"nombor",href:"nombor/index.html",ic:"🔢",ms:"Surih Nombor",en:"Trace Numbers",parts:[["N","0–10",33]],sticker:["🚀",11]},
-      {id:"kira",href:"kira/index.html",ic:"🧮",ms:"Kira & Padan",en:"Count & Match",parts:[["A","🍎 → 3",30],["B","3 → 🍎",30]],sticker:["🐙",20]},
-      {id:"warna",href:"warna/index.html",ic:"🎨",ms:"Warna & Bentuk",en:"Colours & Shapes",parts:[["N","",36]],sticker:["🌈",12]},
-      {id:"jawi",href:"jawi/index.html",ic:"✍️",ms:"Surih Jawi Tunggal",en:"Trace Jawi Letters",beta:true,parts:[["N","",105]]}
-      // Surih Hijaiyah & Surih Jawi Tunggal: di cabang modul-jawi, menunggu semakan guru
+      {id:"garisan",cat:"bahasa",href:"garisan/index.html",ic:"✏️",ms:"Garisan Asas",en:"Warm-up Lines",parts:[["N","",39]],sticker:["🐢",12]},
+      {id:"huruf",cat:"bahasa",href:"huruf/index.html",ic:"🔤",ms:"Surih Huruf",en:"Trace Letters",parts:[["U","A B C",78],["L","a b c",78]],sticker:["🦁",26]},
+      {id:"padan",cat:"bahasa",href:"padan/index.html",ic:"🔠",ms:"Padan Huruf",en:"Match Letters",parts:[["U","A → a",78],["L","a → A",78]],sticker:["🦋",26]},
+      {id:"bunyi",cat:"bahasa",href:"bunyi/index.html",ic:"👂",ms:"Bunyi Awal",en:"First Sounds",perLang:true,parts:[["ms","BM",78],["en","EN",78]],sticker:["🦜",26]},
+      {id:"vokal",cat:"bahasa",href:"vokal/index.html",ic:"🅰️",ms:"Huruf Vokal",en:"Vowels",perLang:true,parts:[["ms-A","BM a e i o u",30],["ms-B","BM b_la",30],["en-A","EN a e i o u",30],["en-B","EN c_t",30]],sticker:["🐸",20]},
+      {id:"sukukata",cat:"bahasa",href:"suku-kata/index.html",ic:"🧩",ms:"Suku Kata",en:"Syllables",perLang:true,parts:[["ms","BM",90],["en","EN",90]],sticker:["🐼",30]},
+      {id:"baca",cat:"bahasa",href:"baca/index.html",ic:"📖",ms:"Baca Perkataan",en:"Read Words",perLang:true,parts:[["ms-A","BM abc → 🐱",60],["ms-B","BM 🐱 → abc",60],["en-A","EN abc → 🐱",60],["en-B","EN 🐱 → abc",60]],sticker:["🦉",40]},
+      {id:"eja",cat:"bahasa",href:"eja/index.html",ic:"✍️",ms:"Eja Perkataan",en:"Spelling",perLang:true,parts:[["ms-A","BM b_ku",60],["ms-B","BM 🔀",60],["en-A","EN c_t",60],["en-B","EN 🔀",60]],sticker:["🐬",40]},
+      {id:"ayat",cat:"bahasa",href:"ayat/index.html",ic:"📝",ms:"Baca Ayat",en:"Read Sentences",perLang:true,parts:[["ms-A","BM Abc. → 🖼️",36],["ms-B","BM 🔀",36],["en-A","EN Abc. → 🖼️",36],["en-B","EN 🔀",36]],sticker:["🦒",24]},
+      {id:"nombor",cat:"mat",href:"nombor/index.html",ic:"🔢",ms:"Surih Nombor",en:"Trace Numbers",parts:[["N","0–10",33]],sticker:["🚀",11]},
+      {id:"kira",cat:"mat",href:"kira/index.html",ic:"🧮",ms:"Kira & Padan",en:"Count & Match",parts:[["A","🍎 → 3",30],["B","3 → 🍎",30]],sticker:["🐙",20]},
+      {id:"warna",cat:"mat",href:"warna/index.html",ic:"🎨",ms:"Warna & Bentuk",en:"Colours & Shapes",parts:[["N","",36]],sticker:["🌈",12]},
+      {id:"jawi",cat:"jawi",href:"jawi/index.html",ic:"🕌",ms:"Surih Jawi Tunggal",en:"Trace Jawi Letters",beta:true,parts:[["N","",105]]}
+      // Surih Hijaiyah: di cabang modul-jawi, menunggu semakan guru
     ],
+    // Kategori menu utama (ikut susunan)
+    cats:[["bahasa","📖 Bahasa","📖 Language"],["mat","🔢 Matematik","🔢 Maths"],["jawi","🕌 Jawi","🕌 Jawi"]],
+    // Kumpulan kemajuan bahasa semasa untuk modul perLang ("ms" atau "ms-A" …)
+    partsFor(m,lang){return m.perLang?m.parts.filter(p=>p[0]===lang||p[0].startsWith(lang+"-")):m.parts},
     // Jumlah bintang modul (semua kumpulan & bahasa) — untuk pelekat
     totalStars(m){return m.parts.reduce((t,p)=>t+this.partStars(m,p[0]),0)},
     // Pelekat: diperoleh bila jumlah bintang ≥ sasaran. "Dilihat" disimpan supaya sambutan dipapar sekali sahaja.
