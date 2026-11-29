@@ -62,6 +62,7 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - `perLang:true` → kumpulan kemajuan `"ms-A"`, `"en-B"` …; `parts` dalam `SiapSedia.modules` mesti sama. Menu guna `SiapSedia.partsFor(m,lang)`.
 - `shared/kata.js`: senarai perkataan bergambar (`SiapSedia.kata`) untuk Baca Perkataan & Eja.
 - Menu utama dikumpul ikut kategori: setiap modul ada `cat` (`"bahasa"`, `"mat"`, `"jawi"`), tajuk dalam `SiapSedia.cats`.
+- Modul kuiz (Fasa 2 silibus KSPK, kategori Matematik): `tambah/` (Tambah & Tolak dalam 10, objek dipangkah untuk tolak), `nombor20/` (Nombor 11–20 dengan bingkai sepuluh), `banding/` (Banding & Ukur, 15 pusingan tetap dalam `R`). Surih Nombor ada mod `T` (10–20): glyph dua digit dibina daripada `GL` digit tunggal yang dikecilkan.
 - Modul kuiz (Fasa 1 silibus KSPK): `vokal/` (Huruf Vokal), `baca/` (Baca Perkataan), `eja/` (Eja Perkataan), `ayat/` (Baca Ayat). Data sahaja; perkataan & ayat EN dipilih sendiri, bukan terjemahan.
 - `shared/surih.js` + `shared/surih.css`: enjin surihan yang dikongsi.
   - Enjin ini mengendalikan kanvas, nombor urutan, anak panah, demo Tunjuk, semakan arah, bintang dan jalur pilihan.

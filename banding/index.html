@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Banding & Ukur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+.grp{display:inline-grid;grid-template-columns:repeat(4,auto);gap:2px 4px;font-size:clamp(22px,5vw,30px);line-height:1.1}
+.sz{display:grid;place-items:center;min-height:110px;line-height:1}
+.bar{height:22px;border-radius:11px;background:var(--tomato);margin:6px auto}
+.col{display:flex;align-items:flex-end;justify-content:center;height:120px}
+.col span{width:34px;border-radius:10px 10px 4px 4px;background:var(--leaf)}
+.tile.pic{min-height:130px;display:grid;place-items:center}
+.qpic.sm{font-size:clamp(48px,10vw,64px)}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Banding & Ukur — 15 pusingan tetap (enjin ../shared/kuiz.js).
+   Lebih banyak/sedikit, besar/kecil, panjang/pendek, tinggi/rendah, berat/ringan, paling …, sama banyak.
+   Jawapan diletak di kedudukan berbeza setiap pusingan supaya kanak-kanak membanding, bukan menghafal. */
+const grp=(n,e)=>`<span class="grp">${`<i style="font-style:normal">${e}</i>`.repeat(n)}</span>`;
+// saiz relatif kekal, tetapi mengecil di skrin sempit (320px) supaya muat 3 lajur
+const big=(e,px)=>`<span class="sz" style="font-size:clamp(18px,${(px/4).toFixed(1)}vw,${px}px)">${e}</span>`;
+const bar=(pct,c)=>`<span class="bar" style="width:${pct}%;display:block${c?";background:"+c:""}"></span>`;
+const col=pct=>`<span class="col"><span style="height:${pct}%"></span></span>`;
+// [teks BM, teks EN, pilihan [html, betul?] …, emoji jalur]
+const R=[
+  ["Mana lebih banyak?","Which has more?",[[grp(3,"🍎"),0],[grp(6,"🍎"),1]],"🍎"],
+  ["Mana lebih sedikit?","Which has fewer?",[[grp(5,"🐟"),0],[grp(2,"🐟"),1]],"🐟"],
+  ["Mana yang besar?","Which is big?",[[big("🐘",96),1],[big("🐘",44),0]],"🐘"],
+  ["Mana yang kecil?","Which is small?",[[big("🎈",90),0],[big("🎈",40),1]],"🎈"],
+  ["Mana lebih panjang?","Which is longer?",[[bar(45),0],[bar(95),1]],"📏"],
+  ["Mana lebih pendek?","Which is shorter?",[[bar(90,"#2f9bdc"),0],[bar(40,"#2f9bdc"),1]],"✏️"],
+  ["Mana lebih tinggi?","Which is taller?",[[col(95),1],[col(45),0]],"🏢"],
+  ["Mana lebih rendah?","Which is shorter?",[[col(90),0],[col(35),1]],"🌳"],
+  ["Mana lebih berat?","Which is heavier?",[[big("🐜",56),0],[big("🐘",56),1]],"🏋️"],
+  ["Mana lebih ringan?","Which is lighter?",[[big("🚗",56),0],[big("🎈",56),1]],"🪶"],
+  ["Mana paling banyak?","Which has the most?",[[grp(4,"⭐"),0],[grp(7,"⭐"),1],[grp(2,"⭐"),0]],"⭐"],
+  ["Mana paling besar?","Which is the biggest?",[[big("🐱",48),0],[big("🐱",70),0],[big("🐱",96),1]],"🐱"],
+  ["Mana paling panjang?","Which is the longest?",[[bar(60,"#8b5cf6"),0],[bar(35,"#8b5cf6"),0],[bar(95,"#8b5cf6"),1]],"🐍"],
+  ["Mana sama banyak dengan 🍓🍓🍓?","Which has the same as 🍓🍓🍓?",[[grp(2,"🍓"),0],[grp(3,"🍓"),1],[grp(4,"🍓"),0]],"🍓"],
+  ["Mana lebih berat?","Which is heavier?",[[big("🐋",56),1],[big("🐟",56),0]],"🐋"]
+];
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.banding,
+  title:{ms:"Banding & Ukur",en:"Compare & Measure"},
+  count:()=>R.length,
+  item(i,m,l){
+    const [ms,en,opts,e]=R[i],ask=l==="ms"?ms:en;
+    return {strip:e,ask,q:"",say:[[ask.replace(/[^\p{L} ?]/gu,"").trim(),0,ask.replace(/[🍓]/gu,"").trim()]],autoSay:true,type:"pick",tileClass:"pic",
+      options:opts.map(([h,ok],k)=>({v:k,html:h,label:String(k+1)})),answer:opts.findIndex(o=>o[1]),cols:opts.length};
+  }
+});
+}
+</script>
+</body>
+</html>

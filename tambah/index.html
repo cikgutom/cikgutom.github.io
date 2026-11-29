@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Tambah & Tolak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+.sum{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:4px 0}
+.grp{display:grid;grid-template-columns:repeat(5,auto);gap:2px 4px;font-size:clamp(26px,6vw,34px);line-height:1.15;background:#eef3f9;border-radius:16px;padding:6px 8px}
+.grp i{font-style:normal;position:relative}
+.grp i.x{opacity:.35}
+.grp i.x::after{content:"✖";position:absolute;inset:0;display:grid;place-items:center;color:var(--tomato);font-size:.9em;opacity:1}
+.op{font:800 clamp(36px,8vw,48px)/1 "Baloo 2",sans-serif;color:var(--paperInk)}
+.eq{font:800 clamp(40px,9vw,58px)/1.2 "Baloo 2",sans-serif;text-align:center;color:var(--paperInk);margin-top:6px}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Tambah & Tolak — dalam lingkungan 10 (enjin ../shared/kuiz.js).
+   Tambah: dua kumpulan objek digabung.  Tolak: objek yang diambil dipangkah ✖.
+   Rakaman nombor dikongsi dengan Surih Nombor & Kira (satu … sepuluh). */
+const NAMES={ms:["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh"],
+             en:["zero","one","two","three","four","five","six","seven","eight","nine","ten"]};
+const W={ms:{plus:"tambah",minus:"tolak",eq:"sama dengan",askP:"Berapa semuanya? 👇",askM:"Berapa yang tinggal? 👇"},
+         en:{plus:"plus",minus:"minus",eq:"equals",askP:"How many altogether? 👇",askM:"How many are left? 👇"}};
+const P=[[1,1],[2,1],[2,2],[3,2],[1,4],[3,3],[4,2],[5,3],[4,4],[6,3]];   // a + b ≤ 10
+const M=[[3,1],[4,2],[5,1],[5,3],[6,2],[7,3],[8,4],[9,5],[10,3],[6,4]];  // a − b ≥ 1
+const OBJ=["🍎","🐟","🐥","🍓","🎈","🐞","🌸","🚗","🍊","⚽"];
+const g=(n,e,cross=0)=>`<span class="grp">${Array.from({length:n},(_,k)=>`<i${k>=n-cross?' class="x"':""}>${e}</i>`).join("")}</span>`;
+// 3 pilihan: jawapan + 2 pengacau dekat (±1, ±2), kedudukan tetap ikut soalan
+function opts(c,i){const near=[c-1,c+1,c-2,c+2].filter(v=>v>=0&&v<=10&&v!==c).slice(0,2);const o=near.slice();o.splice(i%3,0,c);return o.map(v=>({v,html:String(v)}))}
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.tambah,
+  title:{ms:"Tambah & Tolak",en:"Add & Take Away"},
+  modes:[{id:"P",label:"➕"},{id:"M",label:"➖"}],
+  count:m=>m==="P"?P.length:M.length,
+  item(i,m,l){
+    const w=W[l],e=OBJ[i%OBJ.length],N=NAMES[l];
+    if(m==="P"){
+      const [a,b]=P[i],c=a+b;
+      return {strip:`${a}+${b}`,ask:w.askP,
+        q:`<div class="sum">${g(a,e)}<span class="op">+</span>${g(b,e)}</div><div class="eq">${a} + ${b} = <span class="gap">&nbsp;${c}&nbsp;</span></div>`,
+        say:[[N[a],200],[w.plus,200],[N[b],0]],type:"pick",options:opts(c,i),answer:c,cols:3,
+        done:{say:[[N[a],150],[w.plus,150],[N[b],150],[w.eq,150],[N[c],0]]}};
+    }
+    const [a,b]=M[i],c=a-b;
+    return {strip:`${a}−${b}`,ask:w.askM,
+      q:`<div class="sum">${g(a,e,b)}</div><div class="eq">${a} − ${b} = <span class="gap">&nbsp;${c}&nbsp;</span></div>`,
+      say:[[N[a],200],[w.minus,200],[N[b],0]],type:"pick",options:opts(c,i),answer:c,cols:3,
+      done:{say:[[N[a],150],[w.minus,150],[N[b],150],[w.eq,150],[N[c],0]]}};
+  }
+});
+}
+</script>
+</body>
+</html>

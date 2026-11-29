@@ -18,11 +18,16 @@
 <body>
 <script>
 {
-/* Modul Surih Nombor 0–10 — hanya data. Enjin: ../shared/surih.js
+/* Modul Surih Nombor — hanya data. Enjin: ../shared/surih.js
+   Mod "N": 0–10.  Mod "T": 10–20 (nombor dua digit dibina daripada garisan digit tunggal yang dikecilkan).
    Kad contoh: nombor + perkataan nombor + objek untuk dikira. */
 const NAMES={
   ms:["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh"],
   en:["zero","one","two","three","four","five","six","seven","eight","nine","ten"]
+};
+const NAMES20={ // 10–20 (dikongsi dengan modul Nombor 11–20)
+  ms:["sepuluh","sebelas","dua belas","tiga belas","empat belas","lima belas","enam belas","tujuh belas","lapan belas","sembilan belas","dua puluh"],
+  en:["ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"]
 };
 // Objek untuk dikira (sama untuk kedua-dua bahasa). 0 = bakul kosong.
 const OBJ=["🧺","🐘","🐱","🐟","🍎","🦆","🎈","🐞","🍓","🌸","🚗"];
@@ -43,16 +48,24 @@ const GL=[
   [cat(ln(.24,.27,.34,T),ln(.34,T,.34,B)),ar(.62,.45,.16,.3,-90,-450)]       // 10: 1 kemudian 0
 ];
 
+// Nombor dua digit: digit kiri & kanan dikecilkan ke separuh kotak (tinggi kekal)
+const sh=(g,cx,k)=>g.map(st=>st.map(([x,y])=>[cx+(x-.5)*k,y]));
+const two=n=>n===10?GL[10]:[...sh(GL[Math.floor(n/10)],.33,.62),...sh(GL[n%10],.67,.62)];
+let mode="N"; // mod semasa (enjin hanya memberi mod kepada label/glyph/card)
+const num=i=>mode==="T"?10+i:i,name=(i,l)=>mode==="T"?NAMES20[l][i]:NAMES[l][i];
 SiapSedia.surih({
   storeKey:SiapSedia.keys.nombor,
   count:11,
-  label:i=>String(i),
-  glyph:i=>GL[i],
-  card:(i,l)=>({pic:i<1?OBJ[0]:`<span class="many">${`<i>${OBJ[i]}</i>`.repeat(i)}</span>`,word:NAMES[l][i]}),
-  say:(i,l)=>NAMES[l][i],
-  // Rakaman dikongsi (jika ada): audio/<bahasa>/tiga … — sama dengan Kira & Padan
-  clips:(i,l)=>[SiapSedia.clip(l,NAMES[l][i])],
-  sayItems:(i,l)=>[[NAMES[l][i],0,SiapSedia.clip(l,NAMES[l][i])]],
+  modes:[{id:"N",label:"0–10"},{id:"T",label:"10–20"}],
+  label:(i,m)=>String(m==="T"?10+i:i),
+  glyph:(i,m)=>{mode=m||"N";return mode==="T"?two(10+i):GL[i]},
+  card:(i,l,m)=>{mode=m||mode;const n=num(i),o=OBJ[(n%10)||1];
+    return {pic:n<1?OBJ[0]:n<=10?`<span class="many">${`<i>${OBJ[n]}</i>`.repeat(n)}</span>`
+      :`<span class="many">${"<i>🔟</i>"}${`<i>${o}</i>`.repeat(n-10)}</span>`,word:name(i,l)}},
+  say:(i,l)=>name(i,l),
+  // Rakaman dikongsi (jika ada): audio/<bahasa>/tiga … — sama dengan Kira & Padan / Nombor 11–20
+  clips:(i,l)=>[SiapSedia.clip(l,name(i,l))],
+  sayItems:(i,l)=>[[name(i,l),0,SiapSedia.clip(l,name(i,l))]],
   tx:{
     ms:{title:"Surih Nombor",item:"nombor",Item:"Nombor"},
     en:{title:"Trace Numbers",item:"number",Item:"Number"}

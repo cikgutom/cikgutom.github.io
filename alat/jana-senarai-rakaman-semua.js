@@ -63,6 +63,16 @@ for(const lang of ["ms","en"])R.forEach(r=>{const a=wTX[lang].ask(r);add(lang,a,
   for(const lang of ["ms","en"])S[lang].forEach(([s])=>add(lang,s,`ayat "${s}"`,"9. Ayat","Baca Ayat"));
 }
 
+// Nombor 10–20 (Surih Nombor mod 10–20 & Nombor 11–20), Tambah & Tolak, Banding & Ukur
+{
+  const N20=getConst(read("nombor20/index.html"),"N20");
+  for(const lang of ["ms","en"])N20[lang].forEach(w=>add(lang,w,`"${w}"`,"4. Nombor","Surih Nombor, Nombor 11–20"));
+  const TW=getConst(read("tambah/index.html"),"W");
+  for(const lang of ["ms","en"])["plus","minus","eq"].forEach(k=>add(lang,TW[lang][k],`"${TW[lang][k]}"`,"10. Matematik","Tambah & Tolak"));
+  const R=getConst(read("banding/index.html"),"R",{grp:()=>"",big:()=>"",bar:()=>"",col:()=>""});
+  R.forEach(([ms,en])=>{for(const [lang,s] of [["ms",ms],["en",en]]){const c=s.replace(/[🍓]/gu,"").trim();add(lang,c,`"${c}"`,"7. Arahan","Banding & Ukur")}});
+}
+
 // Semak fail sedia ada (+ betulkan .ogg yang sebenarnya M4A)
 const fixed=[];
 function have(lang,k){

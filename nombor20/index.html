@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Nombor 11–20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+/* Bingkai sepuluh: 10 objek dalam kotak (satu puluh) + objek lebihan (sa) */
+.tf{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.ten{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border:3px solid var(--sunDk);border-radius:14px;background:#fff7dc}
+.ones{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px}
+.ten i,.ones i{font-style:normal;font-size:clamp(22px,5vw,30px);line-height:1.15}
+.tile .ten i,.tile .ones i{font-size:clamp(14px,3.6vw,20px)}
+.tile .tf{gap:4px}.tile .ten,.tile .ones{padding:3px}
+.target{text-align:center;color:var(--paperInk)}
+.target b{display:block;font:800 clamp(88px,18vw,130px)/1 "Baloo 2",sans-serif}
+.target span{display:block;font:800 26px "Baloo 2",sans-serif}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Nombor 11–20 (enjin ../shared/kuiz.js) — guna bingkai sepuluh: "satu puluh dan …".
+   Mod A: kira (10 dalam kotak + lebihan) → pilih nombor.  Mod B: nombor → pilih kumpulan yang sama banyak. */
+const N20={ms:["sepuluh","sebelas","dua belas","tiga belas","empat belas","lima belas","enam belas","tujuh belas","lapan belas","sembilan belas","dua puluh"],
+           en:["ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"]};
+const TX={ms:{askA:"Ada berapa? 10 dalam kotak 👆",askB:"Cari kumpulan yang sama 👇",find:"Cari"},
+          en:{askA:"How many? 10 in the box 👆",askB:"Find the matching group 👇",find:"Find"}};
+const OBJ=["🍎","🐟","🐥","🍓","🎈","🐞","🌸","🍊","⚽","🐱"];
+const name=(n,l)=>N20[l][n-10];
+const frame=(n,e)=>`<span class="tf"><span class="ten">${`<i>${e}</i>`.repeat(10)}</span>${n>10?`<span class="ones">${`<i>${e}</i>`.repeat(n-10)}</span>`:""}</span>`;
+function near(n,i){const d=[n-1,n+1,n-2,n+2].filter(v=>v>=10&&v<=20).slice(0,2);const o=d.slice();o.splice(i%3,0,n);return o}
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.nombor20,
+  title:{ms:"Nombor 11–20",en:"Numbers 11–20"},
+  modes:[{id:"A",label:"🍎 → 13"},{id:"B",label:"13 → 🍎"}],
+  count:()=>10,
+  item(i,m,l){
+    const n=11+i,e=OBJ[i],t=TX[l];
+    if(m==="A")return {strip:String(n),ask:t.askA,q:frame(n,e),say:[[t.askA.replace(/[^\p{L}\d ?]/gu,"").trim(),0,false]],type:"pick",
+      options:near(n,i).map(v=>({v,html:String(v)})),answer:n,cols:3,done:{say:[[name(n,l),0]]}};
+    return {strip:String(n),ask:t.askB,q:`<div class="target"><b>${n}</b><span>${name(n,l)}</span></div>`,
+      say:[[t.find,250],[name(n,l),0]],type:"pick",options:near(n,i).map(v=>({v,html:frame(v,e),label:String(v)})),answer:n,cols:1,
+      done:{say:[[name(n,l),0]]}};
+  }
+});
+}
+</script>
+</body>
+</html>
