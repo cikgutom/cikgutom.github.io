@@ -14,9 +14,10 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - `sticker: [emoji, bintang diperlukan]` ialah **pelekat ganjaran**. Menu memaparkan koleksi pelekat; yang belum diperoleh dipaparkan pudar dengan kemajuannya.
   - Pelekat baharu diraikan sekali sahaja. Senarai pelekat yang sudah diraikan disimpan dalam `siapsedia-pelekat-dilihat`, dan `clearProgress()` membuang modul itu daripada senarai.
 - `tentang/index.html`: halaman Tentang & Privasi (BM/EN), dipaut dari menu utama dan Halaman Ibu Bapa. Kemas kini teksnya (dan tarikh `upd`) jika cara data, hosting, fon atau pembelian berubah.
-- `pek/index.html`: halaman jualan pek lembaran kerja PDF (untuk ibu bapa/guru), dipaut dari Halaman Ibu Bapa.
-  - Tiada bayaran dalam laman: butang membuka WhatsApp penjual (`WA` di atas skrip) dengan mesej sedia ditulis, selepas pagar ibu bapa. Harga dalam `PRICE`/`WAS`.
-  - PDF penuh **tidak** diletak dalam laman; hanya pratonton `pek/img/`. Pek dijana dengan `alat/jana-lembaran-huruf.js` ke `bahan-kongsi/jualan/`; penjana itu fail tempatan sahaja (digitignore), jangan diterbitkan.
+- `pek/index.html`: halaman jualan 13 pek lembaran kerja PDF + 4 pakej (untuk ibu bapa/guru), dipaut dari Halaman Ibu Bapa.
+  - Senarai pek (`PACKS`), pakej (`BUNDLES`) dan harga dalam sen (`ONE`, harga pakej) di atas skrip; nombor WhatsApp dalam `WA`.
+  - Pembeli pilih bahasa (BM / English / kedua-dua) dan pakej ATAU pek satu-satu → jumlah dikira → bayar QR DuitNow (`pek/img/duitnow-qr.png`, nama pemilik dipotong) → pagar ibu bapa → WhatsApp dengan senarai pek, versi & jumlah.
+  - PDF penuh **tidak** diletak dalam laman; hanya satu lembaran contoh setiap pek (`pek/img/<id>-<bahasa>.jpg`). Pek dijana dengan `alat/jana-pek.js` + `alat/pek/` (dan `alat/jana-lembaran-huruf.js`) ke `bahan-kongsi/jualan/` — fail tempatan sahaja (digitignore), jangan diterbitkan.
 - `ibubapa/index.html`: Halaman Ibu Bapa. Ia memaparkan kemajuan semua modul dan membolehkan kemajuan dipadam, sama ada satu modul atau semua.
   - Pemadaman dilindungi oleh pagar ibu bapa, iaitu soalan tambah rawak, supaya kanak-kanak tidak tersilap padam.
   - Pilihan bahasa tidak dipadam. Semuanya dalam peranti sahaja.
