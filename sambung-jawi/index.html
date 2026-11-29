@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Sambung Huruf Jawi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kata-jawi.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+.tile.ar,.slot,.jw,.sep{font-family:"Noto Naskh Arabic",serif;font-weight:700}
+.tile.ar{font-size:clamp(36px,8vw,48px);line-height:1.6}
+.slot{font-size:34px;line-height:1.5;min-width:52px}
+#slots{direction:rtl}
+/* huruf berasingan: setiap huruf dalam kotak sendiri (inline-block memutuskan sambungan) */
+.sep{display:flex;flex-direction:row-reverse;justify-content:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sep span{display:inline-block;min-width:54px;padding:0 6px;border-radius:14px;background:#fff1c9;font-size:clamp(36px,8vw,48px);line-height:1.5;text-align:center;color:var(--paperInk)}
+.sep i{font-style:normal;align-self:center;font:800 28px "Baloo 2",sans-serif;color:var(--muted)}
+.jw{display:block;font-size:clamp(48px,11vw,72px);line-height:1.6;direction:rtl}
+.mean{display:block;font:700 18px Nunito,sans-serif;color:var(--paperInk);opacity:.8}
+.rumi{font:800 clamp(30px,7vw,42px)/1.2 "Baloo 2",sans-serif;text-align:center;color:var(--paperInk)}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Sambung Huruf Jawi (prasekolah) — enjin ../shared/kuiz.js, data ../shared/kata-jawi.js.
+   Mod A: lihat huruf berasingan (kanan → kiri) → pilih perkataan yang sudah disambung.
+   Mod B: bina perkataan dengan menekan huruf ikut urutan (kanan ke kiri); huruf bersambung sendiri.
+   Suara sentiasa BM (perkataan Melayu). 🧪 Percubaan — perlu disemak guru. */
+const J=SiapSedia.jawi,K=J.kata;
+const TX={ms:{askA:"Sambungkan huruf. Perkataan mana? 👇",askB:"Tekan huruf ikut urutan (kanan ke kiri) 👇"},
+          en:{askA:"Join the letters. Which word? 👇",askB:"Tap the letters in order (right to left) 👇"}};
+const place=(arr,ans,i)=>{const o=arr.slice();o.splice(i%3,0,ans);return o};
+const letters=w=>[...J.jawi(w)];
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.sambungjawi,sayLang:"ms",
+  title:{ms:"Sambung Huruf Jawi",en:"Join Jawi Letters"},
+  modes:[{id:"A",label:"🔤 → 🔗"},{id:"B",label:"🧩 🔤"}],
+  count:()=>K.length,
+  item(i,m,l){
+    const t=TX[l],[w,pic,en]=K[i],rumi=w.replace(/-/g,""),jw=J.jawi(w),ls=letters(w);
+    const done={show:`<span class="jw">${jw}</span><span class="mean">${pic} ${rumi}${l==="en"?" — "+en:""}</span>`,say:[[rumi,0]]};
+    if(m==="A"){
+      // pengacau: perkataan lain yang sama panjang dan berkongsi huruf
+      const d=K.map((k,j)=>[j,k]).filter(([j,k])=>j!==i&&letters(k[0]).length===ls.length)
+        .map(([j,k])=>[letters(k[0]).filter(c=>ls.includes(c)).length,j]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,2).map(x=>K[x[1]][0]);
+      return {strip:pic,ask:t.askA,q:`<div class="sep">${ls.map(c=>`<span>${c}</span>`).join("<i>+</i>")}</div>`,say:[[rumi,0]],type:"pick",tileClass:"ar",
+        options:place(d.map(x=>({v:x,html:`<span dir="rtl">${J.jawi(x)}</span>`,label:x.replace(/-/g,"")})),{v:w,html:`<span dir="rtl">${jw}</span>`,label:rumi},i),answer:w,cols:1,done};
+    }
+    const pool=[...new Set(K.flatMap(k=>letters(k[0])))].filter(c=>!ls.includes(c));
+    const extra=pool[(i*3)%pool.length];
+    return {strip:pic,ask:t.askB,q:`<div class="qpic" aria-hidden="true">${pic}</div><div class="rumi">${rumi}</div>`,say:[[rumi,0]],type:"order",tileClass:"ar",
+      options:ls.map(c=>({v:c,html:c})).concat([{v:"x|"+extra,html:extra}]),seq:ls,slotHtml:v=>v,cols:ls.length+1>4?3:ls.length+1,done};
+  }
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Suku Kata Jawi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<link rel="stylesheet" href="../shared/kuiz.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/kata-jawi.js"></script>
+<script src="../shared/kuiz.js"></script>
+<style>
+.tile.ar,.slot,.jw{font-family:"Noto Naskh Arabic",serif;font-weight:700}
+.tile.ar{font-size:clamp(40px,9vw,54px);line-height:1.5}
+.slot{font-size:34px;line-height:1.5;min-width:64px}
+#slots{direction:rtl} /* Jawi ditulis dari kanan ke kiri */
+.rumi{font:800 clamp(56px,13vw,88px)/1.1 "Baloo 2",sans-serif;text-align:center;color:var(--paperInk)}
+.jw{display:block;font-size:clamp(48px,11vw,72px);line-height:1.6;direction:rtl}
+.mean{display:block;font:700 18px Nunito,sans-serif;color:var(--paperInk);opacity:.8}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Suku Kata Jawi (prasekolah) — enjin ../shared/kuiz.js, data ../shared/kata-jawi.js.
+   Mod A: suku kata rumi → pilih suku kata Jawi (ba → با / بي / بو).
+   Mod B: bina perkataan dengan menekan suku kata Jawi ikut urutan (kanan ke kiri).
+   Pengecualian Jawi: butang & mesej ikut bahasa, tetapi suku kata/perkataan sentiasa Melayu & suara BM.
+   🧪 Percubaan — ejaan perlu disemak guru. */
+const J=SiapSedia.jawi;
+const KON=["b","t","j","d","k","l","m","n","s","p","r","g","b","k","s"]; // 15 soalan, vokal a → i → u bergilir
+const VOW=["a","i","u"];
+const TX={ms:{askA:r=>`Mana suku kata "${r}"? 👇`,askB:"Bina perkataan dengan suku kata Jawi 👇"},
+          en:{askA:r=>`Which is "${r}" in Jawi? 👇`,askB:"Build the word with Jawi syllables 👇"}};
+const place=(arr,ans,i)=>{const o=arr.slice();o.splice(i%3,0,ans);return o};
+SiapSedia.kuiz({
+  storeKey:SiapSedia.keys.sukujawi,sayLang:"ms",
+  title:{ms:"Suku Kata Jawi",en:"Jawi Syllables"},
+  modes:[{id:"A",label:"ba → با"},{id:"B",label:"🧩 بوکو"}],
+  count:m=>m==="A"?KON.length:J.kata.length,
+  item(i,m,l){
+    const t=TX[l];
+    if(m==="A"){const c=KON[i],v=VOW[i%3],r=c+v,others=VOW.filter(x=>x!==v);
+      return {strip:r,ask:t.askA(r),q:`<div class="rumi">${r}</div>`,say:[[r,0,"sk "+r]],type:"pick",tileClass:"ar",
+        options:place(others.map(x=>({v:c+x,html:J.suku(c+x),label:c+x})),{v:r,html:J.suku(r),label:r},i),answer:r,cols:3,
+        done:{show:`<span class="jw">${J.suku(r)}</span>`,say:[[r,0,"sk "+r]]}};}
+    const [w,pic,en]=J.kata[i],parts=w.split("-"),rumi=parts.join("");
+    // pengacau: suku kata daripada perkataan lain yang tiada dalam perkataan ini
+    const pool=[...new Set(J.kata.flatMap(k=>k[0].split("-")))].filter(s=>!parts.includes(s));
+    const extra=[pool[(i*5)%pool.length],pool[(i*5+7)%pool.length]].filter((x,k,a)=>a.indexOf(x)===k);
+    return {strip:pic,ask:t.askB,q:`<div class="qpic" aria-hidden="true">${pic}</div><div class="rumi" style="font-size:clamp(34px,8vw,48px)">${rumi}</div>`,
+      say:[[rumi,0]],type:"order",tileClass:"ar",
+      // suku kata berulang (su-su) boleh ditekan yang mana satu, jadi nilai = suku kata sahaja
+      options:parts.map(s=>({v:s,html:J.suku(s),label:s})).concat(extra.map(s=>({v:"x|"+s,html:J.suku(s),label:s}))),
+      seq:parts,slotHtml:v=>J.suku(v),cols:2,
+      done:{show:`<span class="jw">${J.jawi(w)}</span><span class="mean">${rumi}${l==="en"?" — "+en:""}</span>`,say:[[rumi,0]]}};
+  }
+});
+}
+</script>
+</body>
+</html>

@@ -22,6 +22,7 @@
        cols?     bilangan lajur jubin
        done?     {show?: HTML dipapar dalam #reveal, say?: [[…]]} bila betul
      }
+     sayLang?   bahasa suara & rakaman tetap (contoh "ms" untuk Jawi); lalai = bahasa UI
      tx         teks tambahan/ganti {ms:{…}, en:{…}} (lihat BASE)
    Privasi: hanya bintang tanpa nama disimpan (readJSON/writeJSON). */
 (function(){
@@ -74,9 +75,10 @@ SiapSedia.kuiz=function(cfg){
   const tx=()=>TX[lang],n=()=>cfg.count(mode,lang),keyOf=(i,x)=>String(x&&x.key!=null?x.key:i);
   const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
   const msg=t=>$("msg").textContent=t;
-  const clipOf=s=>s[2]===false?null:SiapSedia.clip(lang,s[2]||s[0]);
+  const vl=()=>cfg.sayLang||lang; // bahasa suara
+  const clipOf=s=>s[2]===false?null:SiapSedia.clip(vl(),s[2]||s[0]);
   const seq=list=>(list||[]).map(s=>[s[0],s[1]||0,clipOf(s)]);
-  const speak=list=>{if(list&&list.length)SiapSedia.speakSeq(seq(list),lang)};
+  const speak=list=>{if(list&&list.length)SiapSedia.speakSeq(seq(list),vl())};
   const preload=x=>SiapSedia.preload([...(x.say||[]),...((x.done&&x.done.say)||[])].map(clipOf).filter(Boolean));
 
   function load(i){

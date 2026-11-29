@@ -43,7 +43,7 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - Mod B (3 → 🍎): nombor dan perkataannya ditunjukkan; kanak-kanak pilih kumpulan objek yang sama banyak.
   - Ada 3 pilihan jawapan: jawapan betul + 2 pengacau yang dekat (±1, ±2). Objek dipilih secara rawak supaya kanak-kanak mengira, bukan menghafal gambar.
   - Kemajuan disimpan ikut mod (`{A:{}, B:{}}`, max 60).
-- ⚠️ **Surih Hijaiyah belum diterbitkan.** Ia hanya ada di cabang tempatan `modul-jawi`, sementara menunggu semakan guru dan rakaman suara. Jangan tambah modul ini ke `main` tanpa kebenaran pengguna.
+- **Surih Hijaiyah diterbitkan (v20) sebagai 🧪 Percubaan, dengan AUDIO DIMATIKAN** atas permintaan pengguna (butang Dengar disembunyikan; `SiapSedia.speak/speakSeq/preload` dijadikan kosong dalam halaman itu). Hidupkan semula hanya bila pengguna minta (buang blok "AUDIO DIMATIKAN" dan gaya `#say`).
   - **Surih Jawi Tunggal sudah diterbitkan (v12) sebagai 🧪 Percubaan, atas permintaan pengguna, sebelum semakan guru.** Ia diterbitkan bersama 70 rakaman guru dan `shared/huruf-arab.js`.
 - `hijaiyah/index.html`: modul Surih Hijaiyah. **🧪 Versi percubaan.**
   - 30 huruf hijaiyah, dengan susunan dan nama (tsa, kho, dzal, ro, shod, dhod, tho, zho, lam alif …) ikut poster "Mari belajar huruf hijaiyah" yang diberi pengguna. Tiada huruf khas Jawi.
@@ -63,7 +63,7 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
 - `shared/kata.js`: senarai perkataan bergambar (`SiapSedia.kata`) untuk Baca Perkataan & Eja.
 - Menu utama dikumpul ikut kategori: setiap modul ada `cat` (`"bahasa"`, `"mat"`, `"jawi"`), tajuk dalam `SiapSedia.cats`.
 - Modul kuiz (Fasa 3 silibus KSPK, kategori Matematik): `corak/` (Corak & Susun: sambung corak, susun ikut saiz, cari yang asing), `wang/` (kenal syiling & wang kertas, bayar harga tepat — gambar wang **dilukis sendiri** dalam SVG, jangan guna salinan reka bentuk Bank Negara), `masa/` (waktu dalam sehari, hari dalam seminggu, jam pukul tepat; `perLang`).
-- Jawi sambung huruf ditangguh sehingga guru menyemak Jawi tunggal.
+- Modul kuiz Jawi prasekolah (🧪 Percubaan, ejaan perlu disemak guru): `suku-jawi/` (Suku Kata Jawi: ba → با; bina perkataan) dan `sambung-jawi/` (Sambung Huruf Jawi: huruf berasingan → perkataan bersambung; bina perkataan huruf demi huruf). Data dalam `shared/kata-jawi.js` (`SiapSedia.jawi`): ejaan Jawi dibina daripada suku kata terbuka KV (a → ا, i/e → ي, u/o → و), jadi hanya perkataan yang ejaannya ikut pola ini boleh ditambah. Suara sentiasa BM (`sayLang:"ms"` dalam enjin kuiz). Slot jawapan kanan ke kiri (`#slots{direction:rtl}`).
 - Modul kuiz (Fasa 2 silibus KSPK, kategori Matematik): `tambah/` (Tambah & Tolak dalam 10, objek dipangkah untuk tolak), `nombor20/` (Nombor 11–20 dengan bingkai sepuluh), `banding/` (Banding & Ukur, 15 pusingan tetap dalam `R`). Surih Nombor ada mod `T` (10–20): glyph dua digit dibina daripada `GL` digit tunggal yang dikecilkan.
 - Modul kuiz (Fasa 1 silibus KSPK): `vokal/` (Huruf Vokal), `baca/` (Baca Perkataan), `eja/` (Eja Perkataan), `ayat/` (Baca Ayat). Data sahaja; perkataan & ayat EN dipilih sendiri, bukan terjemahan.
 - `shared/surih.js` + `shared/surih.css`: enjin surihan yang dikongsi.

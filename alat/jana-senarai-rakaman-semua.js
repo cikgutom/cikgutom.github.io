@@ -91,6 +91,15 @@ for(const lang of ["ms","en"])R.forEach(r=>{const a=wTX[lang].ask(r);add(lang,a,
   }
 }
 
+// Suku Kata Jawi & Sambung Huruf Jawi — suara BM (suku kata rumi & perkataan Melayu)
+{
+  const kj=Function("return "+read("shared/kata-jawi.js").match(/kata:(\[[\s\S]*?\]\])/)[1])();
+  kj.forEach(([w])=>{const r=w.replace(/-/g,"");add("ms",r,`"${r}"`,"8. Perkataan bacaan","Suku Kata Jawi, Sambung Huruf Jawi")});
+  // Mod A Suku Kata Jawi guna rakaman suku kata (sk-ba …)
+  const sj=read("suku-jawi/index.html"),KON=getConst(sj,"KON"),VOW=getConst(sj,"VOW");
+  KON.forEach((c,i)=>{const r=c+VOW[i%3];add("ms","sk "+r,`suku kata "${r}"`,"5. Suku kata","Suku Kata, Suku Kata Jawi")});
+}
+
 // Semak fail sedia ada (+ betulkan .ogg yang sebenarnya M4A)
 const fixed=[];
 function have(lang,k){
