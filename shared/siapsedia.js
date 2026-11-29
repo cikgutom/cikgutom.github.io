@@ -104,7 +104,8 @@ window.SiapSedia=(()=>{
       {id:"sukukata",href:"suku-kata/index.html",ic:"🧩",ms:"Suku Kata",en:"Syllables",perLang:true,parts:[["ms","BM",90],["en","EN",90]],sticker:["🐼",30]},
       {id:"nombor",href:"nombor/index.html",ic:"🔢",ms:"Surih Nombor",en:"Trace Numbers",parts:[["N","0–10",33]],sticker:["🚀",11]},
       {id:"kira",href:"kira/index.html",ic:"🧮",ms:"Kira & Padan",en:"Count & Match",parts:[["A","🍎 → 3",30],["B","3 → 🍎",30]],sticker:["🐙",20]},
-      {id:"warna",href:"warna/index.html",ic:"🎨",ms:"Warna & Bentuk",en:"Colours & Shapes",parts:[["N","",36]],sticker:["🌈",12]}
+      {id:"warna",href:"warna/index.html",ic:"🎨",ms:"Warna & Bentuk",en:"Colours & Shapes",parts:[["N","",36]],sticker:["🌈",12]},
+      {id:"jawi",href:"jawi/index.html",ic:"✍️",ms:"Surih Jawi Tunggal",en:"Trace Jawi Letters",beta:true,parts:[["N","",105]]}
       // Surih Hijaiyah & Surih Jawi Tunggal: di cabang modul-jawi, menunggu semakan guru
     ],
     // Jumlah bintang modul (semua kumpulan & bahasa) — untuk pelekat

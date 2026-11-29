@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Surih Jawi Tunggal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<link rel="stylesheet" href="../shared/surih.css">
+<script src="../shared/siapsedia.js"></script>
+<script src="../shared/surih.js"></script>
+<script src="../shared/huruf-arab.js"></script>
+<style>
+/* Teks Jawi: fon naskh, saiz lebih besar (huruf Arab lebih kecil daripada Latin pada saiz sama) */
+.word b,.strip button{font-family:"Noto Naskh Arabic","Baloo 2",serif}
+.word b{font-size:clamp(52px,9vw,80px);line-height:1.25}
+.strip button{font-size:30px;line-height:1.3}
+#wordTxt .nm{display:block;font:800 22px "Baloo 2",sans-serif}
+#wordTxt .jw{display:block;font:700 30px/1.5 "Noto Naskh Arabic",serif}
+#wordTxt .rm{display:block;font:700 16px Nunito,sans-serif;opacity:.85}
+</style>
+</head>
+<body>
+<script>
+{
+/* Modul Surih Jawi Tunggal — 35 huruf ikut carta "Huruf-huruf Jawi Tunggal" yang diberi pengguna
+   (susunan & nama: alif, ba, ta, tsa, jim, ha, kho, cha, dal, dzal … va, ha, hamzah, ya, nya).
+   Hanya data. Bentuk garisan: ../shared/huruf-arab.js. Enjin: ../shared/surih.js
+   ⚠️ VERSI PERCUBAAN: bentuk & urutan garisan dan ejaan Jawi perkataan contoh PERLU DISEMAK guru.
+   Nota carta: no. 23 PA dipapar kotak kosong (masalah fon) → ڤ. No. 26 GA dipapar ک tanpa titik
+   → guna ݢ (ga Jawi standard). Kedua-duanya perlu disahkan guru.
+   Perkataan contoh: perkataan Melayu dalam ejaan Jawi. Mod EN: perkataan sama + maksud BI
+   (Jawi ialah tulisan bahasa Melayu) — pengecualian peraturan dwibahasa, lihat CLAUDE.md. */
+
+// [huruf, nama, perkataan Jawi, rumi, emoji, maksud BI]
+const L=[
+  ["ا","alif","ايم","ayam","🐔","chicken"],
+  ["ب","ba","بوکو","buku","📘","book"],
+  ["ت","ta","تيکوس","tikus","🐭","mouse"],
+  ["ث","tsa","ثلاث","Selasa","📅","Tuesday"],
+  ["ج","jim","جم","jam","⏰","clock"],
+  ["ح","ha","حيوان","haiwan","🐾","animal"],
+  ["خ","kho","خميس","Khamis","🗓️","Thursday"],
+  ["چ","cha","چيچق","cicak","🦎","house lizard"],
+  ["د","dal","دادو","dadu","🎲","dice"],
+  ["ذ","dzal","ذکير","zikir","📿","dhikr"],
+  ["ر","ro","رومه","rumah","🏠","house"],
+  ["ز","zai","زيرافه","zirafah","🦒","giraffe"],
+  ["س","sin","سودو","sudu","🥄","spoon"],
+  ["ش","syin","شيليڠ","syiling","🪙","coin"],
+  ["ص","shod","صابون","sabun","🧼","soap"],
+  ["ض","dhod","ضحى","Duha","☀️","morning prayer"],
+  ["ط","tho","طوفان","taufan","🌀","typhoon"],
+  ["ظ","zho","ظهر","Zohor","🕛","noon prayer"],
+  ["ع","ain","علمو","ilmu","📚","knowledge"],
+  ["غ","ghain","غزل","ghazal","🎶","ghazal music"],
+  ["ڠ","nga","بوڠا","bunga","🌸","flower"],
+  ["ف","fa","فيلم","filem","🎬","film"],
+  ["ڤ","pa","ڤيسڠ","pisang","🍌","banana"],
+  ["ق","qaf","قرءان","Quran","📖","Quran"],
+  ["ك","kaf","کوچيڠ","kucing","🐱","cat"],
+  ["ݢ","ga","ݢاجه","gajah","🐘","elephant"],
+  ["ل","lam","لمبو","lembu","🐄","cow"],
+  ["م","mim","ماتا","mata","👁️","eye"],
+  ["ن","nun","نانس","nanas","🍍","pineapple"],
+  ["و","wau","واو","wau","🪁","kite"],
+  ["ۏ","va","ۏن","van","🚐","van"],
+  ["ه","ha","هريماو","harimau","🐯","tiger"],
+  ["ء","hamzah","دوءيت","duit","💰","money"],
+  ["ي","ya","يويو","yoyo","🪀","yo-yo"],
+  ["ڽ","nya","ڽاموق","nyamuk","🦟","mosquito"]
+];
+
+/* Rakaman suara guru dalam folder audio/ (lihat bahan-kongsi/senarai-rakaman-jawi.md).
+   Nama fail: NN-huruf-<nama>.m4a dan NN-kata-<rumi>.m4a (juga .mp3/.wav). Jika tiada → suara mesin. */
+const slug=s=>s.toLowerCase().replace(/['’]/g,"").replace(/\s+/g,"-");
+const nn=i=>String(i+1).padStart(2,"0");
+const clipHuruf=i=>`audio/${nn(i)}-huruf-${slug(L[i][1])}`;
+const clipKata=i=>`audio/${nn(i)}-kata-${slug(L[i][3])}`;
+
+SiapSedia.surih({
+  storeKey:SiapSedia.keys.jawi,
+  clips:i=>[clipHuruf(i),clipKata(i)],
+  sayItems:i=>[[L[i][1],1000,clipHuruf(i)],[L[i][3],0,clipKata(i)]], // cha … (1 saat) … cicak
+  count:L.length,
+  rtl:true,
+  label:i=>L[i][0],
+  glyph:i=>SiapSedia.arab[L[i][0]],
+  card:(i,l)=>{const [,nm,jw,rm,em,en]=L[i];
+    return{pic:em,html:`<span class="nm">${nm}</span><span class="jw" dir="rtl" lang="ms-Arab">${jw}</span><span class="rm">${rm}${l==="en"?" — "+en:""}</span>`}},
+  say:i=>`${L[i][1]}. ${L[i][3]}`,
+  sayLang:"ms", // nama huruf & perkataan ialah bahasa Melayu, jadi sentiasa suara BM
+  tx:{
+    ms:{title:"Surih Jawi Tunggal",item:"huruf",Item:"Huruf",prev:"Sebelum ▶",next:"◀ Seterusnya",
+      note:"🧪 Versi percubaan: bentuk huruf dan ejaan sedang disemak guru. Bintang disimpan dalam peranti ini sahaja."},
+    en:{title:"Trace Jawi Letters",item:"letter",Item:"Letter",prev:"Back ▶",next:"◀ Next",
+      note:"🧪 Trial version: letter shapes and spelling are being reviewed by teachers. Stars are saved on this device only."}
+  }
+});
+}
+</script>
+</body>
+</html>

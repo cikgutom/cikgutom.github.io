@@ -37,7 +37,8 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - Mod B (3 → 🍎): nombor dan perkataannya ditunjukkan; kanak-kanak pilih kumpulan objek yang sama banyak.
   - Ada 3 pilihan jawapan: jawapan betul + 2 pengacau yang dekat (±1, ±2). Objek dipilih secara rawak supaya kanak-kanak mengira, bukan menghafal gambar.
   - Kemajuan disimpan ikut mod (`{A:{}, B:{}}`, max 60).
-- ⚠️ **Dua modul di bawah (Hijaiyah dan Jawi Tunggal) belum diterbitkan.** Ia hanya ada di cabang tempatan `modul-jawi`, bersama `shared/huruf-arab.js` dan `alat/`, sementara menunggu semakan guru dan rakaman suara. Jangan tambah modul ini ke `main` tanpa kebenaran pengguna.
+- ⚠️ **Surih Hijaiyah belum diterbitkan.** Ia hanya ada di cabang tempatan `modul-jawi`, sementara menunggu semakan guru dan rakaman suara. Jangan tambah modul ini ke `main` tanpa kebenaran pengguna.
+  - **Surih Jawi Tunggal sudah diterbitkan (v12) sebagai 🧪 Percubaan, atas permintaan pengguna, sebelum semakan guru.** Ia diterbitkan bersama 70 rakaman guru dan `shared/huruf-arab.js`.
 - `hijaiyah/index.html`: modul Surih Hijaiyah. **🧪 Versi percubaan.**
   - 30 huruf hijaiyah, dengan susunan dan nama (tsa, kho, dzal, ro, shod, dhod, tho, zho, lam alif …) ikut poster "Mari belajar huruf hijaiyah" yang diberi pengguna. Tiada huruf khas Jawi.
   - Data ada dalam `L` (huruf, nama, perkataan Arab, sebutan rumi, emoji, maksud BM, maksud BI) dan garisan dalam `GL`.
@@ -45,7 +46,7 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - Bentuk garisan dan perkataan contoh **belum disemak guru Pendidikan Islam**. Kad menu ditanda `beta:true` sehingga disemak; buang `beta` selepas disemak. Helaian semakan ada di `bahan-kongsi/hijaiyah-untuk-semakan-guru.png`.
   - **Rakaman suara guru** diletakkan dalam `hijaiyah/audio/`, dengan nama `NN-huruf-<nama>` dan `NN-kata-<rumi>` (`.m4a`, `.mp3` atau `.wav`). Rakaman yang tiada akan diganti dengan suara mesin.
   - Senarai rakaman ada di `bahan-kongsi/senarai-rakaman-hijaiyah.md`. Jana semula senarai ini dengan `node alat/jana-senarai-rakaman.js hijaiyah/index.html bahan-kongsi/senarai-rakaman-hijaiyah.md hijaiyah/audio` setiap kali data `L` berubah. Nama fail ikut data, jadi jika nama huruf atau perkataan ditukar, rakaman lama perlu dinamakan semula.
-- `jawi/index.html`: modul Surih Jawi Tunggal. **🧪 Versi percubaan.**
+- `jawi/index.html`: modul Surih Jawi Tunggal. **🧪 Versi percubaan.** Sudah diterbitkan, tetapi masih `beta:true` sehingga disemak guru.
   - 35 huruf, dengan susunan dan nama ikut carta "Huruf-huruf Jawi Tunggal" yang diberi pengguna (alif … kho, cha, dal … ghain, nga, fa, pa, qaf, kaf, ga … wau, va, ha, hamzah, ya, nya).
   - Data ada dalam `L` (huruf, nama, perkataan Melayu dalam Jawi, rumi, emoji, maksud BI). Bentuk garisan ada dalam `shared/huruf-arab.js` (`SiapSedia.arab`).
   - Modul ini **berasingan daripada Surih Hijaiyah**, dan pengguna mahu kedua-duanya kekal. Hijaiyah ada salinan bentuk garisan sendiri, jadi pembetulan bentuk huruf yang dikongsi perlu dibuat di kedua-dua tempat.
