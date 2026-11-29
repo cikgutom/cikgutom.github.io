@@ -39,6 +39,9 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
 .install[hidden]{display:none}
 /* Pautan ibu bapa: di bawah kad modul, tidak menonjol untuk kanak-kanak */
 .parents{display:inline-flex;align-items:center;min-height:48px;margin:20px 12px 0 0;padding:6px 18px;border-radius:999px;background:rgba(255,255,255,.18);color:inherit;font:800 16px "Baloo 2",sans-serif;text-decoration:none}
+.shopbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;margin:4px 0 18px;padding:10px 16px;min-height:64px;border-radius:18px;background:#fff3c4;border:3px solid #ffc93c;color:#14263b;text-decoration:none}
+.shopbar .i{font-size:32px;grid-row:span 2}.shopbar b{font:800 18px/1.15 "Baloo 2",sans-serif}.shopbar small{font:700 13px/1.3 Nunito,sans-serif;color:#55667d;grid-column:2}.shopbar .go{grid-row:span 2;font:800 22px "Baloo 2",sans-serif;color:#e8553d}
+.shopbar:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .parents:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Kredit pembuat (nama/gelaran sahaja — tiada maklumat hubungan peribadi) */
 .credit{margin:28px 2px 0;font:700 16px Nunito,sans-serif}
@@ -83,6 +86,7 @@ dialog.ios{text-align:left}
 
 <main>
   <p class="hello" id="hello">Jom belajar! 👋</p>
+  <a class="shopbar" href="pek/index.html"><span class="i" aria-hidden="true">🖨️</span><b id="shopT"></b><span class="go" aria-hidden="true">›</span><small id="shopS"></small></a>
   <section class="stk" id="stk" aria-labelledby="stkT"><h2 id="stkT"></h2><ul id="stkList"></ul></section>
   <div id="mods"></div>
   <button class="install" id="install" hidden></button>
@@ -101,12 +105,12 @@ const AUTHOR="Cikgu Tom"; // nama/gelaran pembuat yang dipaparkan di menu
 const TX={
   ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",iosT:"📲 Pasang di skrin utama",
     iosL:[`Tekan butang <b>Kongsi</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> di bar Safari (bawah di iPhone, atas di iPad).`,`Skrol ke bawah, tekan <b>Tambah ke Skrin Utama</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><br><small>(Add to Home Screen)</small>`,"Tekan <b>Tambah</b> (Add) di penjuru atas kanan.","Ikon 🎒 Cikgu Tom muncul di skrin utama. Tekan untuk buka seperti app!"],
-    iosTip:"Jika tiada pilihan itu, buka laman ini dalam Safari.",iosOk:"Faham 👍",beta:"🧪 Percubaan",parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Persediaan Tahun 1 · umur 4–6 tahun",
+    iosTip:"Jika tiada pilihan itu, buka laman ini dalam Safari.",iosOk:"Faham 👍",beta:"🧪 Percubaan",shopT:"Ibu bapa: lembaran kerja PDF untuk dicetak",shopS:"17 pek · cetak di rumah · dari RM4.90",parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Persediaan Tahun 1 · umur 4–6 tahun",
     stk:n=>`🏅 Pelekat saya (${n})`,yayT:"🎉 Pelekat baharu!",yayP:m=>`Hebat! Kamu dapat pelekat untuk ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`Pelekat ${m}: sudah dapat`,stkLock:(m,s,n)=>`Pelekat ${m}: ${s} daripada ${n} bintang`},
   en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",iosT:"📲 Add to home screen",
     iosL:[`Tap the <b>Share</b> button <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> in the Safari bar (bottom on iPhone, top on iPad).`,`Scroll down and tap <b>Add to Home Screen</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,"Tap <b>Add</b> in the top-right corner.","The 🎒 Cikgu Tom icon appears on your home screen. Tap it to open like an app!"],
-    iosTip:"If you can't see that option, open this page in Safari.",iosOk:"Got it 👍",beta:"🧪 Trial",parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Getting ready for Year 1 · ages 4–6",
+    iosTip:"If you can't see that option, open this page in Safari.",iosOk:"Got it 👍",beta:"🧪 Trial",shopT:"Parents: printable PDF worksheets",shopS:"17 packs · print at home · from RM4.90",parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Getting ready for Year 1 · ages 4–6",
     stk:n=>`🏅 My stickers (${n})`,yayT:"🎉 New sticker!",yayP:m=>`Awesome! You earned the sticker for ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`${m} sticker: earned`,stkLock:(m,s,n)=>`${m} sticker: ${s} of ${n} stars`}
 };
@@ -119,7 +123,7 @@ const stars=m=>partsOf(m).reduce((t,p)=>t+SiapSedia.partStars(m,p[0]),0);
 const maxOf=m=>partsOf(m).reduce((t,p)=>t+p[2],0);
 function render(){
   const t=TX[lang];document.documentElement.lang=lang;
-  $("hello").textContent=t.hello;$("tagline").textContent=t.tagline;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("parents").textContent=t.parents;$("about").textContent=t.about;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
+  $("hello").textContent=t.hello;$("tagline").textContent=t.tagline;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("parents").textContent=t.parents;$("shopT").textContent=t.shopT;$("shopS").textContent=t.shopS;$("about").textContent=t.about;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
   const card=m=>m.href
     ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${maxOf(m)}</small>${SiapSedia.stickerEarned(m)?`<span class="won" aria-hidden="true">${m.sticker[0]}</span>`:""}${m.beta?` <small class="beta">${t.beta}</small>`:""}</span></a></li>`

@@ -8,7 +8,7 @@
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <title>Pek Lembaran Kerja</title>
-<meta name="description" content="13 pek lembaran kerja PDF persediaan Tahun 1 untuk anak 4–6 tahun, oleh Kelas Cikgu Tom: huruf, nombor, suku kata, membaca, matematik. Cetak sendiri di rumah.">
+<meta name="description" content="17 pek lembaran kerja PDF persediaan Tahun 1 untuk anak 4–6 tahun, oleh Kelas Cikgu Tom: huruf, nombor, suku kata, membaca, matematik, sains, emosi & komuniti. Cetak sendiri di rumah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/tema.css">
@@ -121,24 +121,26 @@ const PACKS=[ // [id, emoji, nama BM, nama EN, muka surat]
   ["garisan","✏️","Garisan Asas","Warm-up Lines",15],["huruf","🔤","Surih Huruf A–Z","Letter Tracing A–Z",28],["nombor","🔢","Surih Nombor 0–20","Number Tracing 0–20",23],
   ["vokal","🅰️","Huruf Vokal","Vowels",11],["sukukata","🧩","Suku Kata","Syllables",12],["baca","📖","Baca & Eja Perkataan","Read & Spell Words",11],["ayat","📝","Baca Ayat","Read Sentences",11],
   ["kira","🧮","Kira & Padan 1–20","Count & Match 1–20",11],["tambah","➕","Tambah & Tolak","Add & Take Away",8],["corak","⚖️","Banding, Corak & Susun","Compare, Patterns & Order",10],
-  ["wang","💰","Wang","Money",8],["masa","🕒","Masa","Time",9],["warna","🎨","Warna & Bentuk","Colours & Shapes",7]
+  ["wang","💰","Wang","Money",8],["masa","🕒","Masa","Time",9],["warna","🎨","Warna & Bentuk","Colours & Shapes",7],["kedudukan","📦","Kedudukan & Bentuk 3D","Position & 3D Shapes",7],
+  ["sains","🔬","Sains Awal","Early Science",10],["emosi","😊","Emosi & Keselamatan","Feelings & Safety",9],["komuniti","🏘️","Keluarga & Komuniti","Family & Community",10]
 ];
 const BUNDLES=[ // [id, emoji, nama BM, nama EN, pek, harga sen [satu bahasa, BM + English]]
   ["pra","✏️","Pakej Pra-Tulisan","Pre-Writing Bundle",["garisan","huruf","nombor"],[1290,2290]],
   ["bahasa","📖","Pakej Bahasa","Language Bundle",["vokal","sukukata","baca","ayat"],[1690,2990]],
-  ["mat","🔢","Pakej Matematik","Maths Bundle",["kira","tambah","corak","wang","masa","warna"],[2490,4290]],
-  ["lengkap","🎒","Pakej Lengkap Prasekolah","Complete Preschool Bundle",PACKS.map(p=>p[0]),[3990,6990]]
+  ["mat","🔢","Pakej Matematik","Maths Bundle",["kira","tambah","corak","wang","masa","warna","kedudukan"],[2790,4890]],
+  ["diri","🌱","Pakej Diri & Dunia","Me & My World Bundle",["sains","emosi","komuniti"],[1190,2090]],
+  ["lengkap","🎒","Pakej Lengkap Prasekolah","Complete Preschool Bundle",PACKS.map(p=>p[0]),[4990,8990]]
 ];
 // (pakej mesti lebih murah daripada jumlah pek satu-satu — disemak semasa ujian)
 const rm=s=>"RM"+(s/100).toFixed(2);
 
 const TX={
-  ms:{title:"Pek Lembaran Kerja",badge:"🤝 Produk usahawan Melayu tempatan",stT:"👋 Tentang Cikgu Tom",st:"Assalamualaikum. Saya <b>Cikgu Tom</b>, seorang guru Melayu di Malaysia. Saya membina Kelas Cikgu Tom sendiri untuk membantu anak-anak kita bersedia ke Tahun 1, termasuk Jawi dan doa harian. Setiap pembelian menyokong usahawan kecil tempatan dan membantu saya terus menambah modul percuma. Terima kasih kerana menyokong. 🙏",heroT:"Lembaran kerja PDF, cetak sendiri 🖨️",heroS:"13 pek persediaan Tahun 1 untuk anak 4–6 tahun · huruf, nombor, membaca & matematik · Kelas Cikgu Tom",
+  ms:{title:"Pek Lembaran Kerja",badge:"🤝 Produk usahawan Melayu tempatan",stT:"👋 Tentang Cikgu Tom",st:"Assalamualaikum. Saya <b>Cikgu Tom</b>, seorang guru Melayu di Malaysia. Saya membina Kelas Cikgu Tom sendiri untuk membantu anak-anak kita bersedia ke Tahun 1, termasuk Jawi dan doa harian. Setiap pembelian menyokong usahawan kecil tempatan dan membantu saya terus menambah modul percuma. Terima kasih kerana menyokong. 🙏",heroT:"Lembaran kerja PDF, cetak sendiri 🖨️",heroS:"17 pek persediaan Tahun 1 untuk anak 4–6 tahun · huruf, nombor, membaca, matematik, sains & sahsiah · Kelas Cikgu Tom",
     verT:"1. Pilih bahasa",vers:{ms:["BM","Bahasa Melayu"],en:["English","Bahasa Inggeris"],both:["Kedua-dua","BM + English"]},
     bunT:"2. Pakej (lebih jimat) 🎁",bunS:"Pilih satu pakej, atau pek satu-satu di bawah.",save:s=>`Jimat ${rm(s)}`,packsN:n=>`${n} pek`,
     pkT:"Pek satu-satu 📄",pkS:p=>`${rm(p)} setiap pek. Tekan untuk pilih beberapa pek.`,pages:n=>`${n} muka surat`,pick:"➕ Pilih",picked:"✔ Dipilih",
     alt:n=>`Contoh lembaran: ${n}`,cartT:"🛒 Pilihan anda",none:"Belum ada pek dipilih. Pilih pakej atau pek di atas.",total:"Jumlah",
-    hintAll:"💡 Pakej Lengkap (semua 13 pek) lebih murah daripada pilihan anda.",verL:"Versi",verN:{ms:"BM",en:"English",both:"BM + English"},
+    hintAll:"💡 Pakej Lengkap (semua 17 pek) lebih murah daripada pilihan anda.",verL:"Versi",verN:{ms:"BM",en:"English",both:"BM + English"},
     payT:"💳 Cara bayar",p1:"Imbas QR DuitNow ini dengan app bank atau e-dompet anda.",qrAlt:"Kod QR DuitNow untuk bayaran kepada Kelas Cikgu Tom",saveQ:"📥 Simpan QR",
     p1n:"Buka laman ini di telefon? Simpan QR, kemudian pilih \"imbas dari galeri\" dalam app bank anda.",
     p2:"Masukkan jumlah yang tepat:",p3:"Tekan butang hijau dan lampirkan slip bayaran dalam WhatsApp.",
@@ -150,12 +152,12 @@ const TX={
     faqT:"❓ Soalan lazim",faq:[["Perlu cetak berapa kali?","Seberapa banyak yang anda mahu untuk anak-anak dalam rumah anda."],["Sesuai untuk umur berapa?","4–6 tahun (prasekolah), sebagai persediaan Tahun 1. Mula dengan Pakej Pra-Tulisan untuk anak 4 tahun."],["Boleh guna di kelas/tadika?","Boleh. Mesej Cikgu Tom untuk lesen kelas."],["Bila PDF sampai?","Selepas bayaran disemak, PDF dihantar dalam WhatsApp yang sama."]],
     note:"Laman ini tidak menyimpan atau menghantar sebarang maklumat. Bayaran berlaku dalam app bank anda, dan PDF dihantar dalam WhatsApp.",
     gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Untuk membuka WhatsApp, jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Buka WhatsApp",gErr:"Jawapan salah. Cuba lagi.",aHome:"Menu utama",aLang:"Bahasa",aVer:"Bahasa pek"},
-  en:{title:"Worksheet Packs",badge:"🤝 Made by a local Malay entrepreneur",stT:"👋 About Cikgu Tom",st:"Assalamualaikum! I'm <b>Cikgu Tom</b>, a Malay teacher in Malaysia. I built Kelas Cikgu Tom myself to help our children get ready for Year 1, including Jawi and daily du'a. Every purchase supports a small local business and helps me keep adding free modules. Thank you for your support! 🙏",heroT:"Printable PDF worksheets 🖨️",heroS:"13 getting-ready-for-Year-1 packs for ages 4–6 · letters, numbers, reading & maths · Kelas Cikgu Tom",
+  en:{title:"Worksheet Packs",badge:"🤝 Made by a local Malay entrepreneur",stT:"👋 About Cikgu Tom",st:"Assalamualaikum! I'm <b>Cikgu Tom</b>, a Malay teacher in Malaysia. I built Kelas Cikgu Tom myself to help our children get ready for Year 1, including Jawi and daily du'a. Every purchase supports a small local business and helps me keep adding free modules. Thank you for your support! 🙏",heroT:"Printable PDF worksheets 🖨️",heroS:"17 getting-ready-for-Year-1 packs for ages 4–6 · letters, numbers, reading, maths, science & values · Kelas Cikgu Tom",
     verT:"1. Choose a language",vers:{ms:["BM","Malay"],en:["English","English"],both:["Both","BM + English"]},
     bunT:"2. Bundles (best value) 🎁",bunS:"Choose one bundle, or single packs below.",save:s=>`Save ${rm(s)}`,packsN:n=>`${n} packs`,
     pkT:"Single packs 📄",pkS:p=>`${rm(p)} per pack. Tap to choose several packs.`,pages:n=>`${n} pages`,pick:"➕ Choose",picked:"✔ Chosen",
     alt:n=>`Sample sheet: ${n}`,cartT:"🛒 Your choice",none:"No packs chosen yet. Choose a bundle or packs above.",total:"Total",
-    hintAll:"💡 The Complete Bundle (all 13 packs) costs less than your choice.",verL:"Version",verN:{ms:"BM",en:"English",both:"BM + English"},
+    hintAll:"💡 The Complete Bundle (all 17 packs) costs less than your choice.",verL:"Version",verN:{ms:"BM",en:"English",both:"BM + English"},
     payT:"💳 How to pay",p1:"Scan this DuitNow QR with your banking or e-wallet app.",qrAlt:"DuitNow QR code for payment to Kelas Cikgu Tom",saveQ:"📥 Save QR",
     p1n:"Viewing on your phone? Save the QR, then choose \"scan from gallery\" in your banking app.",
     p2:"Enter the exact amount:",p3:"Tap the green button and attach your payment slip in WhatsApp.",
@@ -185,12 +187,12 @@ function render(){
   $("vers").setAttribute("aria-label",t.aVer);
   for(const b of $("vers").children){const o=t.vers[b.dataset.v];b.innerHTML=`${o[0]}<small>${o[1]}</small>`;b.setAttribute("aria-pressed",b.dataset.v===ver)}
   $("bundles").innerHTML=BUNDLES.map(b=>{const sum=b[4].length*one(),p=b[5][vi()];
-    return `<button class="bundle" data-b="${b[0]}" aria-pressed="${bundle===b[0]}"><span class="ic" aria-hidden="true">${b[1]}</span><b>${lang==="ms"?b[2]:b[3]}</b><span class="pr">${rm(p)}${sum>p?`<em>${t.save(sum-p)}</em>`:""}</span><small>${t.packsN(b[4].length)}: ${b[4].map(id=>nm(PACKS.find(p=>p[0]===id))).join(", ")}</small></button>`}).join("");
+    return `<button class="bundle" data-b="${b[0]}" aria-pressed="${bundle===b[0]}"><span class="ic" aria-hidden="true">${b[1]}</span><b>${lang==="ms"?b[2]:b[3]}</b><span class="pr">${rm(p)}${sum>p?`<em>${t.save(sum-p)}</em>`:""}</span><small>${t.packsN(b[4].length)}: ${b[0]==="lengkap"?(lang==="ms"?"semua pek di bawah":"all packs below"):b[4].map(id=>nm(PACKS.find(p=>p[0]===id))).join(", ")}</small></button>`}).join("");
   const img=ver==="en"?"en":ver==="ms"?"ms":lang;
   $("packs").innerHTML=PACKS.map(p=>{const on=sel.has(p[0]);return `<div class="pk"><img src="img/${p[0]}-${img}.jpg" width="492" height="696" loading="lazy" alt="${t.alt(nm(p))}">
     <b>${p[1]} ${nm(p)}</b><small>${t.pages(p[4])} · ${rm(one())}</small><button class="sel" data-p="${p[0]}" aria-pressed="${on}">${on?t.picked:t.pick}</button></div>`}).join("");
   const [items,total]=order();
-  $("sum").innerHTML=items.length?`<ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul><div>${t.verL}: ${t.verN[ver]}</div><div class="tot"><span>${t.total}</span><b>${rm(total)}</b></div>${!bundle&&total>BUNDLES[3][5][vi()]?`<p class="hint">${t.hintAll}</p>`:""}`:`<p class="none">${t.none}</p>`;
+  $("sum").innerHTML=items.length?`<ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul><div>${t.verL}: ${t.verN[ver]}</div><div class="tot"><span>${t.total}</span><b>${rm(total)}</b></div>${!bundle&&total>BUNDLES.find(b=>b[0]==="lengkap")[5][vi()]?`<p class="hint">${t.hintAll}</p>`:""}`:`<p class="none">${t.none}</p>`;
   $("amt").textContent=items.length?rm(total):"—";
   $("buy").disabled=!items.length;$("buy").textContent=items.length?t.buy:t.buyOff;
   $("inL").innerHTML=t.inL.map(x=>`<li>${x}</li>`).join("");
