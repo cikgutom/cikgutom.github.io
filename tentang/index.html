@@ -28,6 +28,7 @@ main{max-width:760px;margin:0 auto;padding:8px max(4vw,16px) 40px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .links a{display:inline-flex;align-items:center;min-height:48px;padding:6px 16px;border-radius:14px;background:#e8eef5;color:var(--paperInk);text-decoration:none;font:800 16px "Baloo 2",sans-serif}
 .links a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.umkm{display:inline-flex;align-items:center;gap:6px;background:#fff3c4;border:2px solid #ffc93c;color:#14263b;border-radius:999px;padding:6px 14px;font:800 15px "Baloo 2",sans-serif;margin:0 0 10px}
 .upd{font-size:13px;opacity:.85;margin:6px 2px 0}
 </style>
 </head>
@@ -52,8 +53,8 @@ main{max-width:760px;margin:0 auto;padding:8px max(4vw,16px) 40px}
 const P=a=>a.map(x=>`<p>${x}</p>`).join(""),L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const TX={
   ms:{title:"Tentang & Privasi",lead:"Kelas Cikgu Tom ialah laman belajar persediaan Tahun 1 untuk anak 4–6 tahun.",
-    whoT:"👋 Siapa kami",
-    who:P(["Kelas Cikgu Tom dibina oleh <b>Cikgu Tom</b>, seorang guru, untuk membantu anak-anak Malaysia bersedia ke Tahun 1 dengan cara yang seronok.",
+    whoT:"👋 Tentang Cikgu Tom",
+    who:`<span class="umkm">🤝 Produk usahawan Melayu tempatan</span>`+P(["Assalamualaikum. Saya <b>Cikgu Tom</b>, seorang guru Melayu di Malaysia. Saya membina Kelas Cikgu Tom sendiri untuk membantu anak-anak kita bersedia ke Tahun 1, termasuk Jawi dan doa harian. Setiap pembelian menyokong usahawan kecil tempatan dan membantu saya terus menambah modul percuma. Terima kasih kerana menyokong. 🙏",
       "Suara dalam laman ini ialah rakaman suara guru. Jika rakaman belum ada, suara mesin peranti digunakan."]),
     whatT:"🎒 Apa yang ada",whatP:"Latihan pendek untuk dimainkan dengan jari di telefon atau tablet, dalam BM dan English:",
     privT:"🔒 Privasi anak anda",
@@ -70,8 +71,8 @@ const TX={
     moreT:"🔗 Lagi",lParents:"👪 Halaman Ibu Bapa",lPek:"🖨️ Pek lembaran kerja",
     upd:"Kemas kini terakhir: 29 November 2026.",aHome:"Menu utama",aLang:"Bahasa"},
   en:{title:"About & Privacy",lead:"Kelas Cikgu Tom is a getting-ready-for-Year-1 learning site for children aged 4–6.",
-    whoT:"👋 Who we are",
-    who:P(["Kelas Cikgu Tom is made by <b>Cikgu Tom</b>, a teacher, to help Malaysian children get ready for Year 1 in a fun way.",
+    whoT:"👋 About Cikgu Tom",
+    who:`<span class="umkm">🤝 Made by a local Malay entrepreneur</span>`+P(["Assalamualaikum! I'm <b>Cikgu Tom</b>, a Malay teacher in Malaysia. I built Kelas Cikgu Tom myself to help our children get ready for Year 1, including Jawi and daily du'a. Every purchase supports a small local business and helps me keep adding free modules. Thank you for your support! 🙏",
       "The voices on this site are a teacher's recordings. Where a recording is not available yet, the device's built-in voice is used."]),
     whatT:"🎒 What's inside",whatP:"Short activities to play with a finger on a phone or tablet, in BM and English:",
     privT:"🔒 Your child's privacy",

@@ -52,6 +52,8 @@ main{max-width:860px;margin:0 auto;padding:8px max(4vw,16px) 40px}
 .small{font-size:14px;font-weight:700;color:#55667d;margin:8px 2px 0}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:700}
 .faq dt{font-weight:800;margin-top:12px}.faq dd{margin:2px 0 0;font-weight:600}
+.umkm{display:inline-flex;align-items:center;gap:6px;background:#fff3c4;border:2px solid #ffc93c;color:#14263b;border-radius:999px;padding:6px 14px;font:800 15px "Baloo 2",sans-serif;margin:0 0 10px}
+.story p{margin:0;font-weight:600;line-height:1.55}
 .note{font-size:13px;opacity:.85;margin:6px 2px 0}
 dialog{border:0;border-radius:24px;padding:22px;max-width:min(92vw,380px);background:var(--paper);color:var(--paperInk)}
 dialog::backdrop{background:rgba(10,25,45,.55)}
@@ -71,7 +73,7 @@ button:focus-visible,.save:focus-visible{outline:3px solid var(--sun);outline-of
   <div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div>
 </header>
 <main>
-  <section class="card"><h2 id="heroT"></h2><p class="sub" id="heroS"></p>
+  <section class="card"><span class="umkm" id="badge"></span><h2 id="heroT"></h2><p class="sub" id="heroS"></p>
     <h3 id="verT"></h3><div class="vers" role="group" id="vers"><button data-v="ms"></button><button data-v="en"></button><button data-v="both"></button></div></section>
 
   <section class="card"><h3 id="bunT"></h3><p class="sub" id="bunS"></p><div class="bundles" id="bundles"></div></section>
@@ -97,6 +99,7 @@ button:focus-visible,.save:focus-visible{outline:3px solid var(--sun);outline-of
     </div>
   </section>
 
+  <section class="card story"><h3 id="stT"></h3><p id="st"></p></section>
   <section class="card"><h3 id="inT"></h3><ul class="ticks" id="inL"></ul></section>
   <section class="card"><h3 id="faqT"></h3><dl class="faq" id="faqL"></dl></section>
   <p class="note" id="note"></p>
@@ -130,7 +133,7 @@ const BUNDLES=[ // [id, emoji, nama BM, nama EN, pek, harga sen [satu bahasa, BM
 const rm=s=>"RM"+(s/100).toFixed(2);
 
 const TX={
-  ms:{title:"Pek Lembaran Kerja",heroT:"Lembaran kerja PDF, cetak sendiri 🖨️",heroS:"13 pek persediaan Tahun 1 untuk anak 4–6 tahun · huruf, nombor, membaca & matematik · Kelas Cikgu Tom",
+  ms:{title:"Pek Lembaran Kerja",badge:"🤝 Produk usahawan Melayu tempatan",stT:"👋 Tentang Cikgu Tom",st:"Assalamualaikum. Saya <b>Cikgu Tom</b>, seorang guru Melayu di Malaysia. Saya membina Kelas Cikgu Tom sendiri untuk membantu anak-anak kita bersedia ke Tahun 1, termasuk Jawi dan doa harian. Setiap pembelian menyokong usahawan kecil tempatan dan membantu saya terus menambah modul percuma. Terima kasih kerana menyokong. 🙏",heroT:"Lembaran kerja PDF, cetak sendiri 🖨️",heroS:"13 pek persediaan Tahun 1 untuk anak 4–6 tahun · huruf, nombor, membaca & matematik · Kelas Cikgu Tom",
     verT:"1. Pilih bahasa",vers:{ms:["BM","Bahasa Melayu"],en:["English","Bahasa Inggeris"],both:["Kedua-dua","BM + English"]},
     bunT:"2. Pakej (lebih jimat) 🎁",bunS:"Pilih satu pakej, atau pek satu-satu di bawah.",save:s=>`Jimat ${rm(s)}`,packsN:n=>`${n} pek`,
     pkT:"Pek satu-satu 📄",pkS:p=>`${rm(p)} setiap pek. Tekan untuk pilih beberapa pek.`,pages:n=>`${n} muka surat`,pick:"➕ Pilih",picked:"✔ Dipilih",
@@ -147,7 +150,7 @@ const TX={
     faqT:"❓ Soalan lazim",faq:[["Perlu cetak berapa kali?","Seberapa banyak yang anda mahu untuk anak-anak dalam rumah anda."],["Sesuai untuk umur berapa?","4–6 tahun (prasekolah), sebagai persediaan Tahun 1. Mula dengan Pakej Pra-Tulisan untuk anak 4 tahun."],["Boleh guna di kelas/tadika?","Boleh. Mesej Cikgu Tom untuk lesen kelas."],["Bila PDF sampai?","Selepas bayaran disemak, PDF dihantar dalam WhatsApp yang sama."]],
     note:"Laman ini tidak menyimpan atau menghantar sebarang maklumat. Bayaran berlaku dalam app bank anda, dan PDF dihantar dalam WhatsApp.",
     gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Untuk membuka WhatsApp, jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Buka WhatsApp",gErr:"Jawapan salah. Cuba lagi.",aHome:"Menu utama",aLang:"Bahasa",aVer:"Bahasa pek"},
-  en:{title:"Worksheet Packs",heroT:"Printable PDF worksheets 🖨️",heroS:"13 getting-ready-for-Year-1 packs for ages 4–6 · letters, numbers, reading & maths · Kelas Cikgu Tom",
+  en:{title:"Worksheet Packs",badge:"🤝 Made by a local Malay entrepreneur",stT:"👋 About Cikgu Tom",st:"Assalamualaikum! I'm <b>Cikgu Tom</b>, a Malay teacher in Malaysia. I built Kelas Cikgu Tom myself to help our children get ready for Year 1, including Jawi and daily du'a. Every purchase supports a small local business and helps me keep adding free modules. Thank you for your support! 🙏",heroT:"Printable PDF worksheets 🖨️",heroS:"13 getting-ready-for-Year-1 packs for ages 4–6 · letters, numbers, reading & maths · Kelas Cikgu Tom",
     verT:"1. Choose a language",vers:{ms:["BM","Malay"],en:["English","English"],both:["Both","BM + English"]},
     bunT:"2. Bundles (best value) 🎁",bunS:"Choose one bundle, or single packs below.",save:s=>`Save ${rm(s)}`,packsN:n=>`${n} packs`,
     pkT:"Single packs 📄",pkS:p=>`${rm(p)} per pack. Tap to choose several packs.`,pages:n=>`${n} pages`,pick:"➕ Choose",picked:"✔ Chosen",
@@ -176,7 +179,8 @@ function order(){ // [senarai nama, jumlah sen]
 }
 function render(){
   const t=TX[lang];document.documentElement.lang=lang;document.title=t.title;
-  for(const k of ["title","heroT","heroS","verT","bunT","bunS","pkT","cartT","payT","p1","p1n","p2","p3","inT","faqT","note"])$(k).textContent=t[k];
+  $("st").innerHTML=t.st;
+  for(const k of ["title","badge","stT","heroT","heroS","verT","bunT","bunS","pkT","cartT","payT","p1","p1n","p2","p3","inT","faqT","note"])$(k).textContent=t[k];
   $("pkS").textContent=t.pkS(one());$("save").textContent=t.saveQ;$("qr").alt=t.qrAlt;$("buyNote").textContent=t.buyNote;$("ask").textContent=t.askBtn;
   $("vers").setAttribute("aria-label",t.aVer);
   for(const b of $("vers").children){const o=t.vers[b.dataset.v];b.innerHTML=`${o[0]}<small>${o[1]}</small>`;b.setAttribute("aria-pressed",b.dataset.v===ver)}
