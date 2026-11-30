@@ -42,6 +42,10 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
 .shopbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;margin:4px 0 18px;padding:10px 16px;min-height:64px;border-radius:18px;background:#fff3c4;border:3px solid #ffc93c;color:#14263b;text-decoration:none}
 .shopbar .i{font-size:32px;grid-row:span 2}.shopbar b{font:800 18px/1.15 "Baloo 2",sans-serif}.shopbar small{font:700 13px/1.3 Nunito,sans-serif;color:#55667d;grid-column:2}.shopbar .go{grid-row:span 2;font:800 22px "Baloo 2",sans-serif;color:#e8553d}
 .shopbar:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.levels button{min-height:56px;border:0;border-radius:18px;background:rgba(255,255,255,.18);color:inherit;font:800 18px "Baloo 2",sans-serif;cursor:pointer}
+.levels button[aria-pressed=true]{background:#fff;color:var(--paperInk);box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.levels button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .parents:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Kredit pembuat (nama/gelaran sahaja — tiada maklumat hubungan peribadi) */
 .credit{margin:28px 2px 0;font:700 16px Nunito,sans-serif}
@@ -86,6 +90,7 @@ dialog.ios{text-align:left}
 
 <main>
   <p class="hello" id="hello">Jom belajar! 👋</p>
+  <div class="levels" id="levels" role="group"></div>
   <a class="shopbar" href="pek/index.html"><span class="i" aria-hidden="true">🖨️</span><b id="shopT"></b><span class="go" aria-hidden="true">›</span><small id="shopS"></small></a>
   <div id="mods"></div>
   <button class="install" id="install" hidden></button>
@@ -104,12 +109,12 @@ const AUTHOR="Cikgu Tom"; // nama/gelaran pembuat yang dipaparkan di menu
 const TX={
   ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",iosT:"📲 Pasang di skrin utama",
     iosL:[`Tekan butang <b>Kongsi</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> di bar Safari (bawah di iPhone, atas di iPad).`,`Skrol ke bawah, tekan <b>Tambah ke Skrin Utama</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><br><small>(Add to Home Screen)</small>`,"Tekan <b>Tambah</b> (Add) di penjuru atas kanan.","Ikon 🎒 Cikgu Tom muncul di skrin utama. Tekan untuk buka seperti app!"],
-    iosTip:"Jika tiada pilihan itu, buka laman ini dalam Safari.",iosOk:"Faham 👍",beta:"🧪 Percubaan",shopT:"Ibu bapa: lembaran kerja PDF untuk dicetak",shopS:"17 pek · cetak di rumah · dari RM4.90",parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Persediaan Tahun 1 · umur 4–6 tahun",
+    iosTip:"Jika tiada pilihan itu, buka laman ini dalam Safari.",iosOk:"Faham 👍",beta:"🧪 Percubaan",shopT:"Ibu bapa: lembaran kerja PDF untuk dicetak",shopS:"17 pek · cetak di rumah · dari RM4.90",aLevel:"Tahap",parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Prasekolah & Tahun 1 · umur 4–7 tahun",
     stk:(c,n)=>`Pelekat ${c}: ${n}`,yayT:"🎉 Pelekat baharu!",yayP:m=>`Hebat! Kamu dapat pelekat untuk ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`Pelekat ${m}: sudah dapat`,stkLock:(m,s,n)=>`Pelekat ${m}: ${s} daripada ${n} bintang`},
   en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",iosT:"📲 Add to home screen",
     iosL:[`Tap the <b>Share</b> button <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> in the Safari bar (bottom on iPhone, top on iPad).`,`Scroll down and tap <b>Add to Home Screen</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,"Tap <b>Add</b> in the top-right corner.","The 🎒 Cikgu Tom icon appears on your home screen. Tap it to open like an app!"],
-    iosTip:"If you can't see that option, open this page in Safari.",iosOk:"Got it 👍",beta:"🧪 Trial",shopT:"Parents: printable PDF worksheets",shopS:"17 packs · print at home · from RM4.90",parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Getting ready for Year 1 · ages 4–6",
+    iosTip:"If you can't see that option, open this page in Safari.",iosOk:"Got it 👍",beta:"🧪 Trial",shopT:"Parents: printable PDF worksheets",shopS:"17 packs · print at home · from RM4.90",aLevel:"Level",parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Preschool & Year 1 · ages 4–7",
     stk:(c,n)=>`${c} stickers: ${n}`,yayT:"🎉 New sticker!",yayP:m=>`Awesome! You earned the sticker for ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`${m} sticker: earned`,stkLock:(m,s,n)=>`${m} sticker: ${s} of ${n} stars`}
 };
@@ -128,7 +133,11 @@ function render(){
     ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${maxOf(m)}</small>${SiapSedia.stickerEarned(m)?`<span class="won" aria-hidden="true">${m.sticker[0]}</span>`:""}${m.beta?` <small class="beta">${t.beta}</small>`:""}</span></a></li>`
     :`<li><div class="mod soon" aria-disabled="true"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>${t.soon}</small></span></div></li>`;
   // Menu ikut kategori (SiapSedia.cats): 📖 Bahasa / 🔢 Matematik / 🕌 Jawi
-  $("mods").innerHTML=SiapSedia.cats.map(([c,ms,en])=>{const list=MODS.filter(m=>m.cat===c);return list.length?
+  // Tahap dipilih (Prasekolah / Tahun 1) — disimpan sebagai tetapan dalam peranti
+  const LV=SiapSedia.levels,lvl=LV.find(l=>l[0]===SiapSedia.readJSON("siapsedia-tahap"))||LV[0];
+  $("levels").setAttribute("aria-label",t.aLevel);
+  $("levels").innerHTML=LV.map(l=>`<button data-lv="${l[0]}" aria-pressed="${l===lvl}">${lang==="ms"?l[1]:l[2]}</button>`).join("");
+  $("mods").innerHTML=SiapSedia.cats.filter(([c])=>lvl[3].includes(c)).map(([c,ms,en])=>{const list=MODS.filter(m=>m.cat===c);return list.length?
     `<section aria-labelledby="cat-${c}"><div class="cathead"><h2 class="cat" id="cat-${c}">${lang==="ms"?ms:en}</h2>${stickers(list,lang==="ms"?ms:en)}</div><ul class="mods">${list.map(card).join("")}</ul></section>`:""}).join("");
 }
 // Koleksi pelekat (diperoleh bila jumlah bintang modul ≥ sasaran dalam SiapSedia.modules)
@@ -147,6 +156,7 @@ function celebrate(){
   SiapSedia.markStickerSeen(m.id);try{d.showModal()}catch(e){}
 }
 $("yayOk").onclick=()=>{$("yay").close();celebrate()}; // jika ada lebih daripada satu pelekat baharu
+document.getElementById("levels").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SiapSedia.writeJSON("siapsedia-tahap",b.dataset.lv);render()});
 function setLang(l){lang=l;SiapSedia.setLang(l);render()}
 $("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
 // Bila kembali dari modul (butang Back / cache), baca semula bahasa & bintang

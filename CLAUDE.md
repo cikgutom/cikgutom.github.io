@@ -72,6 +72,11 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
 - `jom-baca/index.html`: siri membaca fonik BM **Jom Baca** (8 modul; 1 = vokal, 2 = b m k d sudah siap, 3–8 "akan datang"). Setiap modul: Bunyi, Perkataan, Ayat, Kuiz. Kandungan dalam `M` (ditulis sendiri, bukan disalin daripada buku terbitan lain). Bacaan sentiasa BM (mod EN hanya tukar butang/arahan). Rakaman dikongsi dengan Suku Kata: `audio/ms/sk-<suku kata>` dan `audio/ms/<perkataan>`.
   - **Berbayar:** Modul 1 percuma; modul `kunci:true` perlu kod. `shared/kunci.js` (`SiapSedia.kunci`) menyemak kod dalam peranti (format `JB-XXXX-XXXX`, 4 aksara akhir = semakan). Penjana kod: `alat/jana-kod.js` (tempatan, dalam .gitignore, JANGAN terbitkan); kod disimpan ke `bahan-kongsi/kod-jombaca.csv`. Garam dalam kedua-dua fail mesti sama. Harga & nombor WhatsApp: `HARGA`, `WA` di atas skrip.
   - Kunci ini halangan ringan (kod boleh dikongsi), bukan DRM; tiada akaun/pelayan supaya dasar privasi kekal.
+- **Tahap di menu** (`SiapSedia.levels`): 🧸 Prasekolah (kategori bahasa/mat/diri/jawi) dan 🎒 Tahun 1 (kategori `t1`). Pilihan disimpan sebagai tetapan `siapsedia-tahap`.
+- `sekolah/index.html`: kuiz subjek sekolah rendah (pautan `#t1-bm`, `#t1-bi`, `#t1-mat`). Subjek → senarai topik → 10 soalan rawak, markah terbaik setiap topik.
+  - Bank soalan: `sekolah/t1-bm.js`, `t1-bi.js` (soalan tetap ditulis sendiri ikut kemahiran KSSR Tahun 1, format `[soalan,[BETUL,salah…],emoji]`) dan `t1-mat.js` (penjana rawak `gen(lang)`; soalan ikut BM/EN macam DLP).
+  - BM sentiasa BM, BI sentiasa English; hanya butang ikut bahasa. Kemajuan: satu kunci setiap subjek (`t1bm`, `t1bi`, `t1mat`) → `{topik:{b:markah}}`.
+  - Tahun 2–6 & subjek lain (Sains, PI, Bahasa Arab) belum dibina; PI/Arab perlu semakan ustaz.
 - `shared/surih.js` + `shared/surih.css`: enjin surihan yang dikongsi.
   - Enjin ini mengendalikan kanvas, nombor urutan, anak panah, demo Tunjuk, semakan arah, bintang dan jalur pilihan.
   - Modul memanggil `SiapSedia.surih({...})` dan membina garisan dengan `SiapSedia.path` (`ln`, `ar`, `cat`, `dot`, `pl`).

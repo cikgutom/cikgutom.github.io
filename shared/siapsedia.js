@@ -91,7 +91,7 @@ window.SiapSedia=(()=>{
     slug(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")},
     clip(lang,text){return new URL(`audio/${lang}/${this.slug(text)}`,ROOT).href},
     // Kunci kemajuan setiap modul (supaya menu utama boleh papar bintang)
-    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1",corak:"corak-susun-v1",wang:"wang-v1",masa:"masa-v1",sukujawi:"suku-kata-jawi-v1",sambungjawi:"sambung-jawi-v1",kedudukan:"kedudukan-3d-v1",sains:"sains-awal-v1",emosi:"emosi-keselamatan-v1",komuniti:"keluarga-komuniti-v1",doa:"doa-adab-v1",jombaca:"jom-baca-v1"},
+    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1",corak:"corak-susun-v1",wang:"wang-v1",masa:"masa-v1",sukujawi:"suku-kata-jawi-v1",sambungjawi:"sambung-jawi-v1",kedudukan:"kedudukan-3d-v1",sains:"sains-awal-v1",emosi:"emosi-keselamatan-v1",komuniti:"keluarga-komuniti-v1",doa:"doa-adab-v1",jombaca:"jom-baca-v1",t1bm:"t1-bm-v1",t1bi:"t1-bi-v1",t1mat:"t1-mat-v1"},
     /* Senarai modul — SATU sumber untuk menu utama dan Halaman Ibu Bapa.
        Tambah modul baharu di sini (href kosong = "akan datang"). href relatif kepada akar laman.
        parts: kumpulan kemajuan dalam storan modul [kunci, label, max bintang].
@@ -127,11 +127,16 @@ window.SiapSedia=(()=>{
       {id:"jawi",cat:"jawi",href:"jawi/index.html",ic:"🕌",ms:"Surih Jawi Tunggal",en:"Trace Jawi Letters",beta:true,parts:[["N","",105]]},
       {id:"sukujawi",cat:"jawi",href:"suku-jawi/index.html",ic:"🧩",ms:"Suku Kata Jawi",en:"Jawi Syllables",beta:true,parts:[["A","ba → با",45],["B","🧩 بوکو",54]]},
       {id:"sambungjawi",cat:"jawi",href:"sambung-jawi/index.html",ic:"🔗",ms:"Sambung Huruf Jawi",en:"Join Jawi Letters",beta:true,parts:[["A","🔤 → 🔗",54],["B","🧩 🔤",54]]},
+      {id:"t1bm",cat:"t1",href:"sekolah/index.html#t1-bm",ic:"📖",ms:"Bahasa Melayu",en:"Bahasa Melayu",parts:[["suku","Suku kata & ejaan",10],["kosa","Kosa kata",10],["nama","Kata nama",10],["ganti","Kata ganti & tanya",10],["bilangan","Penjodoh & kata sendi",10],["ayat","Ayat & tanda baca",10]],sticker:["🦀",20]},
+      {id:"t1bi",cat:"t1",href:"sekolah/index.html#t1-bi",ic:"🔠",ms:"English",en:"English",parts:[["sounds","Letters & sounds",10],["colnum","Colours & numbers",10],["animal","Animals & family",10],["body","Body & school",10],["aan","a/an & plurals",10],["sentences","Simple sentences",10]],sticker:["🐧",20]},
+      {id:"t1mat",cat:"t1",href:"sekolah/index.html#t1-mat",ic:"🔢",ms:"Matematik",en:"Mathematics",parts:[["nombor","Nombor hingga 100",10],["tambah","Tambah",10],["tolak","Tolak",10],["pecahan","Pecahan",10],["wang","Wang",10],["masa","Masa & waktu",10],["ukuran","Ukuran",10],["bentuk","Bentuk",10]],sticker:["🦈",25]},
       {id:"hijaiyah",cat:"jawi",href:"hijaiyah/index.html",ic:"📜",ms:"Surih Hijaiyah",en:"Trace Hijaiyah",beta:true,parts:[["N","",90]]},
       {id:"doa",cat:"jawi",href:"doa/index.html",ic:"🤲",ms:"Doa Harian & Adab",en:"Daily Prayers & Manners",beta:true,parts:[["D","🤲",24],["A","🙋✋",24],["R","🕌📖",24]]}
     ],
     // Kategori menu utama (ikut susunan)
-    cats:[["bahasa","📖 Bahasa","📖 Language"],["mat","🔢 Matematik","🔢 Maths"],["diri","🌱 Diri & Dunia","🌱 Me & My World"],["jawi","🕌 Jawi & Agama","🕌 Jawi & Islam"]],
+    // Tahap di menu utama: [id, BM, EN, kategori yang dipapar]
+    levels:[["pra","🧸 Prasekolah","🧸 Preschool",["bahasa","mat","diri","jawi"]],["t1","🎒 Tahun 1","🎒 Year 1",["t1"]]],
+    cats:[["t1","📚 Subjek Tahun 1","📚 Year 1 Subjects"],["bahasa","📖 Bahasa","📖 Language"],["mat","🔢 Matematik","🔢 Maths"],["diri","🌱 Diri & Dunia","🌱 Me & My World"],["jawi","🕌 Jawi & Agama","🕌 Jawi & Islam"]],
     // Kumpulan kemajuan bahasa semasa untuk modul perLang ("ms" atau "ms-A" …)
     partsFor(m,lang){return m.perLang?m.parts.filter(p=>p[0]===lang||p[0].startsWith(lang+"-")):m.parts},
     // Jumlah bintang modul (semua kumpulan & bahasa) — untuk pelekat
