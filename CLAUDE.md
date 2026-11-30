@@ -74,7 +74,8 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - Kunci ini halangan ringan (kod boleh dikongsi), bukan DRM; tiada akaun/pelayan supaya dasar privasi kekal.
 - **Tahap di menu** (`SiapSedia.levels`): 🧸 Prasekolah (kategori bahasa/mat/diri/jawi) dan 🎒 Tahun 1 (kategori `t1`). Pilihan disimpan sebagai tetapan `siapsedia-tahap`.
 - `sekolah/index.html`: kuiz subjek sekolah rendah (pautan `#t1-bm`, `#t1-bi`, `#t1-mat`). Subjek → senarai topik → 10 soalan rawak, markah terbaik setiap topik.
-  - Bank soalan: `sekolah/t1-bm.js`, `t1-bi.js` (soalan tetap ditulis sendiri ikut kemahiran KSSR Tahun 1, format `[soalan,[BETUL,salah…],emoji]`) dan `t1-mat.js` (penjana rawak `gen(lang)`; soalan ikut BM/EN macam DLP).
+  - **Ikut Kurikulum Persekolahan 2027 (KP2027)**, dokumen rasmi BPK dalam `bahan-kongsi/kp2027/` (PDF + teks, tidak diterbitkan). Setiap topik ada `sp` (standard pembelajaran yang disokong).
+  - Bank soalan: `sekolah/t1-bm.js`, `t1-bi.js`, `t1-am.js` (Alam dan Manusia: tema 1.0–5.0; tema 6.0 projek tidak dikuiz) — soalan tetap ditulis sendiri, format `[soalan,[BETUL,salah…],emoji]` — dan `t1-mat.js` (penjana rawak `gen(lang)`; skop KP2027: tambah hingga 30, tolak dalam 30, wang hingga RM10/RM1, bentuk 2D, masa, panjang cm, piktograf; TIADA pecahan/3D di Tahun 1).
   - BM sentiasa BM, BI sentiasa English; hanya butang ikut bahasa. Kemajuan: satu kunci setiap subjek (`t1bm`, `t1bi`, `t1mat`) → `{topik:{b:markah}}`.
   - Tahun 2–6 & subjek lain (Sains, PI, Bahasa Arab) belum dibina; PI/Arab perlu semakan ustaz.
 - `shared/surih.js` + `shared/surih.css`: enjin surihan yang dikongsi.

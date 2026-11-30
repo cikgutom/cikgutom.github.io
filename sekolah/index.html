@@ -15,13 +15,17 @@
 <script src="t1-bm.js"></script>
 <script src="t1-bi.js"></script>
 <script src="t1-mat.js"></script>
+<script src="t1-am.js"></script>
 <style>
 /* IDEA: buku latihan sekolah rendah — senarai topik macam isi kandungan, kuiz 10 soalan satu-satu
    LAYOUT: tab subjek → senarai topik (bar markah terbaik) → kad soalan + pilihan jawapan bertindan
    Subjek ditanda warna tepi: BM merah, BI biru, Matematik hijau. */
 :root{--subj:#e8553d}
 .wrap{max-width:820px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:grid;gap:14px}
-.subj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.subj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.subj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:#eef3f8;font:800 12px Nunito,sans-serif;color:#55667d;vertical-align:middle}
+.topic .sp{display:block;font:700 11.5px Nunito,sans-serif;color:#8a97a8;margin-top:2px}
 .subj button{min-height:64px;border:0;border-radius:18px;background:rgba(255,255,255,.2);color:#fff;font:800 17px/1.1 "Baloo 2",sans-serif;cursor:pointer;display:grid;place-items:center;gap:2px;padding:6px}
 .subj button span{font-size:26px;line-height:1}
 .subj button[aria-pressed=true]{background:#fff;color:var(--paperInk);box-shadow:inset 0 -5px 0 var(--c)}
@@ -42,6 +46,7 @@
 .prog{height:10px;border-radius:99px;background:#e8eef5;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--subj);transition:width .25s}
 .qtext{font:800 clamp(22px,4.6vw,30px)/1.3 "Baloo 2",sans-serif;margin:4px 0 6px;overflow-wrap:anywhere}
 .qpic{font-size:clamp(64px,14vw,96px);line-height:1.1;text-align:center;margin:4px 0}
+.qpic.many{font-size:clamp(30px,7vw,42px);overflow-wrap:anywhere}
 .opts{display:grid;gap:10px;margin-top:10px}
 .opts.short{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 .opt{min-height:60px;border:2px solid #dbe4ee;border-radius:16px;background:#fff;color:var(--paperInk);font:800 clamp(19px,4vw,24px)/1.2 "Baloo 2",sans-serif;cursor:pointer;padding:10px 14px;text-align:left;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 #dbe4ee}
@@ -80,13 +85,13 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Kuiz sekolah rendah. Bank soalan: sekolah/t1-*.js (SiapSedia.bank). Pautan: sekolah/index.html#t1-bm
    Kemajuan: satu kunci setiap subjek (SiapSedia.keys.t1bm …) → {suku:{b:8}, …} = markah terbaik (0–10) setiap topik.
    Bentuk {b:n} supaya SiapSedia.partStars (menu & Halaman Ibu Bapa) boleh menjumlahkannya. */
-const SUBJ=[["t1-bm","#e8553d","t1bm"],["t1-bi","#2b7bd6","t1bi"],["t1-mat","#1f9d6a","t1mat"]],N=10;
+const SUBJ=[["t1-bm","#e8553d","t1bm"],["t1-bi","#2b7bd6","t1bi"],["t1-mat","#1f9d6a","t1mat"],["t1-am","#8a5cd0","t1am"]],N=10;
 const TX={
-  ms:{title:"Tahun 1",sub:n=>`${n} topik · 10 soalan setiap kuiz`,best:"Terbaik",none:"Belum dicuba",q:(i,n)=>`Soalan ${i} / ${n}`,
+  ms:{kp:"Ikut KP2027",title:"Tahun 1",sub:n=>`${n} topik · 10 soalan setiap kuiz`,best:"Terbaik",none:"Belum dicuba",q:(i,n)=>`Soalan ${i} / ${n}`,
     good:"Betul! 👍",bad:a=>`Jawapan betul: ${a}`,next:"Seterusnya ▶",finish:"Lihat markah ▶",back:"◀ Topik",again:"🔁 Cuba lagi",
     end:["Cuba lagi, kamu boleh! 💪","Bagus! 👍","Hebat! 🌟","Cemerlang! 🏆"],say:"Dengar soalan",
     note:"Markah disimpan dalam peranti ini sahaja. Soalan Matematik ikut bahasa dipilih (BM/EN).",aHome:"Menu utama",aLang:"Bahasa",aSubj:"Subjek"},
-  en:{title:"Year 1",sub:n=>`${n} topics · 10 questions per quiz`,best:"Best",none:"Not tried yet",q:(i,n)=>`Question ${i} / ${n}`,
+  en:{kp:"Follows KP2027",title:"Year 1",sub:n=>`${n} topics · 10 questions per quiz`,best:"Best",none:"Not tried yet",q:(i,n)=>`Question ${i} / ${n}`,
     good:"Correct! 👍",bad:a=>`Correct answer: ${a}`,next:"Next ▶",finish:"See score ▶",back:"◀ Topics",again:"🔁 Try again",
     end:["Try again, you can do it! 💪","Good job! 👍","Great! 🌟","Excellent! 🏆"],say:"Hear the question",
     note:"Scores are saved on this device only. Maths questions follow the chosen language (BM/EN).",aHome:"Home",aLang:"Language",aSubj:"Subject"}
@@ -110,8 +115,8 @@ function renderSubj(){
 }
 function list(){
   const T=t(),st=load(),g=k=>st[k]&&typeof st[k]==="object"?st[k].b:null;topic=null;
-  $("paper").innerHTML=`<h2>${S().ic} ${S()[lang]}</h2><p class="sub">${T.sub(S().topics.length)}</p><ul class="topics">${S().topics.map(tp=>{const b=g(tp.id);
-    return `<li><button class="topic" data-t="${tp.id}"><span class="ic" aria-hidden="true">${tp.ic}</span><span><b>${tp[lang]}</b><small>${b==null?T.none:`${T.best} ${b}/${N}`}</small><span class="bar"><i style="width:${(b||0)*10}%"></i></span></span><span class="sc" aria-hidden="true">${b==null?"›":"⭐".repeat(stars(b))||"›"}</span></button></li>`}).join("")}</ul>`;
+  $("paper").innerHTML=`<h2>${S().ic} ${S()[lang]}</h2><p class="sub">${T.sub(S().topics.length)}${S().kp?`<span class="kp">${T.kp}</span>`:""}</p><ul class="topics">${S().topics.map(tp=>{const b=g(tp.id);
+    return `<li><button class="topic" data-t="${tp.id}"><span class="ic" aria-hidden="true">${tp.ic}</span><span><b>${tp[lang]}</b>${tp.sp?`<span class="sp">${tp.sp}</span>`:""}<small>${b==null?T.none:`${T.best} ${b}/${N}`}</small><span class="bar"><i style="width:${(b||0)*10}%"></i></span></span><span class="sc" aria-hidden="true">${b==null?"›":"⭐".repeat(stars(b))||"›"}</span></button></li>`}).join("")}</ul>`;
 }
 const stars=s=>s>=10?3:s>=8?2:s>=5?1:0;
 function start(id){topic=S().topics.find(x=>x.id===id);qs=build(topic);qi=0;score=0;show()}
@@ -119,7 +124,7 @@ function show(){
   const T=t(),q=qs[qi];answered=false;const opts=shuffle(q.a),short=opts.every(o=>String(o).length<=8);q.opts=opts;
   $("paper").innerHTML=`<div class="qtop"><span class="n">${topic.ic} ${topic[lang]} · ${T.q(qi+1,qs.length)}</span><button class="btn say" id="sayQ" aria-label="${T.say}">🔊</button></div>
     <div class="prog"><i style="width:${qi/qs.length*100}%"></i></div>
-    <p class="qtext">${esc(q.q)}</p>${q.pic?`<div class="qpic" aria-hidden="true">${q.pic}</div>`:""}
+    <p class="qtext">${esc(q.q)}</p>${q.pic?`<div class="qpic${[...q.pic.replace(/<br>/g,"")].length>4?" many":""}" aria-hidden="true">${q.pic}</div>`:""}
     <div class="opts${short?" short":""}">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
     <p class="fb" id="fb" role="status"></p><div id="after"></div>`;
 }
