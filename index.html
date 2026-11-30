@@ -57,6 +57,15 @@ section:first-child>.cathead{margin-top:4px}
 .cathead .cat{margin:0}
 .stk{display:flex;flex-wrap:wrap;align-items:center;gap:4px;list-style:none;margin:0;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
 .stk li{font-size:24px;line-height:1.25}
+/* Prasekolah: kategori sebagai folder (macam subjek Tahun 1). #f-<kategori> = folder dibuka */
+.mod.folder{position:relative}
+.mod.folder .ic{font-size:60px}
+.mod.folder .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mod.folder .meta small{margin-top:0}
+.mod.folder .meta small.n{background:#e3ebf4}
+.mod.folder .go{position:absolute;right:18px;top:50%;transform:translateY(-50%);font:800 30px "Baloo 2",sans-serif;color:#9fb0c4}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:6px 20px;margin:0 0 6px;border-radius:999px;background:#fff;color:var(--paperInk);font:800 18px "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.back:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .stk li.lock{filter:grayscale(1) brightness(.6);opacity:.4}
 .stk .n{font:800 14px Nunito,sans-serif;margin-left:4px;white-space:nowrap}
 .mod .won{margin-left:6px;font-size:22px;vertical-align:middle}
@@ -109,12 +118,12 @@ const AUTHOR="Cikgu Tom"; // nama/gelaran pembuat yang dipaparkan di menu
 const TX={
   ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",iosT:"📲 Pasang di skrin utama",
     iosL:[`Tekan butang <b>Kongsi</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> di bar Safari (bawah di iPhone, atas di iPad).`,`Skrol ke bawah, tekan <b>Tambah ke Skrin Utama</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><br><small>(Add to Home Screen)</small>`,"Tekan <b>Tambah</b> (Add) di penjuru atas kanan.","Ikon 🎒 Cikgu Tom muncul di skrin utama. Tekan untuk buka seperti app!"],
-    iosTip:"Jika tiada pilihan itu, buka laman ini dalam Safari.",iosOk:"Faham 👍",beta:"🧪 Percubaan",shopT:"Ibu bapa: lembaran kerja PDF untuk dicetak",shopS:"17 pek · cetak di rumah · dari RM4.90",aLevel:"Tahap",parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Prasekolah & Tahun 1 · umur 4–7 tahun",
+    iosTip:"Jika tiada pilihan itu, buka laman ini dalam Safari.",iosOk:"Faham 👍",beta:"🧪 Percubaan",shopT:"Ibu bapa: lembaran kerja PDF untuk dicetak",shopS:"17 pek · cetak di rumah · dari RM4.90",aLevel:"Tahap",back:"◀ Semua kategori",nMod:n=>`📂 ${n} modul`,parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Prasekolah & Tahun 1 · umur 4–7 tahun",
     stk:(c,n)=>`Pelekat ${c}: ${n}`,yayT:"🎉 Pelekat baharu!",yayP:m=>`Hebat! Kamu dapat pelekat untuk ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`Pelekat ${m}: sudah dapat`,stkLock:(m,s,n)=>`Pelekat ${m}: ${s} daripada ${n} bintang`},
   en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only.",aLang:"Language",install:"📲 Add to home screen",iosT:"📲 Add to home screen",
     iosL:[`Tap the <b>Share</b> button <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> in the Safari bar (bottom on iPhone, top on iPad).`,`Scroll down and tap <b>Add to Home Screen</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,"Tap <b>Add</b> in the top-right corner.","The 🎒 Cikgu Tom icon appears on your home screen. Tap it to open like an app!"],
-    iosTip:"If you can't see that option, open this page in Safari.",iosOk:"Got it 👍",beta:"🧪 Trial",shopT:"Parents: printable PDF worksheets",shopS:"17 packs · print at home · from RM4.90",aLevel:"Level",parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Preschool & Year 1 · ages 4–7",
+    iosTip:"If you can't see that option, open this page in Safari.",iosOk:"Got it 👍",beta:"🧪 Trial",shopT:"Parents: printable PDF worksheets",shopS:"17 packs · print at home · from RM4.90",aLevel:"Level",back:"◀ All categories",nMod:n=>`📂 ${n} modules`,parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Preschool & Year 1 · ages 4–7",
     stk:(c,n)=>`${c} stickers: ${n}`,yayT:"🎉 New sticker!",yayP:m=>`Awesome! You earned the sticker for ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`${m} sticker: earned`,stkLock:(m,s,n)=>`${m} sticker: ${s} of ${n} stars`}
 };
@@ -137,8 +146,17 @@ function render(){
   const LV=SiapSedia.levels,lvl=LV.find(l=>l[0]===SiapSedia.readJSON("siapsedia-tahap"))||LV[0];
   $("levels").setAttribute("aria-label",t.aLevel);
   $("levels").innerHTML=LV.map(l=>`<button data-lv="${l[0]}" aria-pressed="${l===lvl}">${lang==="ms"?l[1]:l[2]}</button>`).join("");
-  $("mods").innerHTML=SiapSedia.cats.filter(([c])=>lvl[3].includes(c)).map(([c,ms,en])=>{const list=MODS.filter(m=>m.cat===c);return list.length?
-    `<section aria-labelledby="cat-${c}"><div class="cathead"><h2 class="cat" id="cat-${c}">${lang==="ms"?ms:en}</h2>${stickers(list,lang==="ms"?ms:en)}</div><ul class="mods">${list.map(card).join("")}</ul></section>`:""}).join("");
+  const cats=SiapSedia.cats.filter(([c])=>lvl[3].includes(c)&&MODS.some(m=>m.cat===c));
+  const section=([c,ms,en])=>{const list=MODS.filter(m=>m.cat===c);
+    return `<section aria-labelledby="cat-${c}"><div class="cathead"><h2 class="cat" id="cat-${c}">${lang==="ms"?ms:en}</h2>${stickers(list,lang==="ms"?ms:en)}</div><ul class="mods">${list.map(card).join("")}</ul></section>`};
+  const open=(location.hash.match(/^#f-([a-z0-9]+)$/)||[])[1],oc=cats.find(c=>c[0]===open);
+  if(lvl[0]!=="pra")$("mods").innerHTML=cats.map(section).join("");
+  // Prasekolah: folder dibuka → butang kembali + modul dalam kategori itu
+  else if(oc)$("mods").innerHTML=`<a class="back" href="#">${t.back}</a>`+section(oc);
+  // Prasekolah: senarai folder kategori
+  else $("mods").innerHTML=`<ul class="mods">${cats.map(([c,ms,en])=>{const list=MODS.filter(m=>m.cat===c&&m.href),name=lang==="ms"?ms:en,ic=name.split(" ")[0],nm=name.replace(/^\S+\s/,"");
+      const st=list.reduce((a,m)=>a+stars(m),0),mx=list.reduce((a,m)=>a+maxOf(m),0),sk=list.filter(m=>m.sticker),got=sk.filter(m=>SiapSedia.stickerEarned(m)).length;
+      return `<li><a class="mod folder" href="#f-${c}"><span class="ic" aria-hidden="true">${ic}</span><span><b>${nm}</b><span class="meta"><small class="n">${t.nMod(list.length)}</small><small>⭐ ${st}</small>${sk.length?`<small class="n">🏅 ${got}/${sk.length}</small>`:""}</span></span><span class="go" aria-hidden="true">›</span></a></li>`}).join("")}</ul>`;
 }
 // Koleksi pelekat (diperoleh bila jumlah bintang modul ≥ sasaran dalam SiapSedia.modules)
 // Jalur pelekat kecil di sebelah tajuk setiap kategori
@@ -156,7 +174,9 @@ function celebrate(){
   SiapSedia.markStickerSeen(m.id);try{d.showModal()}catch(e){}
 }
 $("yayOk").onclick=()=>{$("yay").close();celebrate()}; // jika ada lebih daripada satu pelekat baharu
-document.getElementById("levels").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SiapSedia.writeJSON("siapsedia-tahap",b.dataset.lv);render()});
+document.getElementById("levels").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SiapSedia.writeJSON("siapsedia-tahap",b.dataset.lv);if(location.hash)history.replaceState(null,"",location.pathname+location.search);render()});
+// Buka/tutup folder kategori (butang Back telefon juga berfungsi)
+addEventListener("hashchange",()=>{render();scrollTo(0,document.getElementById("levels").offsetTop-8)});
 function setLang(l){lang=l;SiapSedia.setLang(l);render()}
 $("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
 // Bila kembali dari modul (butang Back / cache), baca semula bahasa & bintang
