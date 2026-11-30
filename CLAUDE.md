@@ -77,7 +77,8 @@ Laman statik HTML/CSS/JS biasa tanpa build step.
   - **Ikut Kurikulum Persekolahan 2027 (KP2027)**, dokumen rasmi BPK dalam `bahan-kongsi/kp2027/` (PDF + teks, tidak diterbitkan). Setiap topik ada `sp` (standard pembelajaran yang disokong).
   - Bank soalan: `sekolah/t1-bm.js`, `t1-bi.js`, `t1-am.js` (Alam dan Manusia: tema 1.0–5.0; tema 6.0 projek tidak dikuiz) — soalan tetap ditulis sendiri, format `[soalan,[BETUL,salah…],emoji]` — dan `t1-mat.js` (penjana rawak `gen(lang)`; skop KP2027: tambah hingga 30, tolak dalam 30, wang hingga RM10/RM1, bentuk 2D, masa, panjang cm, piktograf; TIADA pecahan/3D di Tahun 1).
   - BM sentiasa BM, BI sentiasa English; hanya butang ikut bahasa. Kemajuan: satu kunci setiap subjek (`t1bm`, `t1bi`, `t1mat`) → `{topik:{b:markah}}`.
-  - Tahun 2–6 & subjek lain (Sains, PI, Bahasa Arab) belum dibina; PI/Arab perlu semakan ustaz.
+  - Juga: `t1-moral.js` (Pendidikan Moral, tema 1.0–5.0), `t1-pj.js` (Pendidikan Jasmani — standard pengetahuan K sahaja), `t1-pi.js` & `t1-ar.js` (**🧪 Percubaan**, `beta:true`: perlu disemak ustaz/ustazah & guru Bahasa Arab; buang `beta` selepas disemak). Dokumen PI ditulis dalam Jawi — teks tidak boleh diekstrak; baca halaman sebagai gambar (pdf.js).
+  - Tahun 2–6 belum dibina.
 - `shared/surih.js` + `shared/surih.css`: enjin surihan yang dikongsi.
   - Enjin ini mengendalikan kanvas, nombor urutan, anak panah, demo Tunjuk, semakan arah, bintang dan jalur pilihan.
   - Modul memanggil `SiapSedia.surih({...})` dan membina garisan dengan `SiapSedia.path` (`ln`, `ar`, `cat`, `dot`, `pl`).

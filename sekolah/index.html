@@ -16,6 +16,10 @@
 <script src="t1-bi.js"></script>
 <script src="t1-mat.js"></script>
 <script src="t1-am.js"></script>
+<script src="t1-moral.js"></script>
+<script src="t1-pi.js"></script>
+<script src="t1-ar.js"></script>
+<script src="t1-pj.js"></script>
 <style>
 /* IDEA: buku latihan sekolah rendah — senarai topik macam isi kandungan, kuiz 10 soalan satu-satu
    LAYOUT: tab subjek → senarai topik (bar markah terbaik) → kad soalan + pilihan jawapan bertindan
@@ -25,6 +29,7 @@
 .subj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media(max-width:600px){.subj{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kp{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:#eef3f8;font:800 12px Nunito,sans-serif;color:#55667d;vertical-align:middle}
+.kp.beta{background:#f3e8ff;color:#6b3fa0}
 .topic .sp{display:block;font:700 11.5px Nunito,sans-serif;color:#8a97a8;margin-top:2px}
 .subj button{min-height:64px;border:0;border-radius:18px;background:rgba(255,255,255,.2);color:#fff;font:800 17px/1.1 "Baloo 2",sans-serif;cursor:pointer;display:grid;place-items:center;gap:2px;padding:6px}
 .subj button span{font-size:26px;line-height:1}
@@ -85,13 +90,13 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Kuiz sekolah rendah. Bank soalan: sekolah/t1-*.js (SiapSedia.bank). Pautan: sekolah/index.html#t1-bm
    Kemajuan: satu kunci setiap subjek (SiapSedia.keys.t1bm …) → {suku:{b:8}, …} = markah terbaik (0–10) setiap topik.
    Bentuk {b:n} supaya SiapSedia.partStars (menu & Halaman Ibu Bapa) boleh menjumlahkannya. */
-const SUBJ=[["t1-bm","#e8553d","t1bm"],["t1-bi","#2b7bd6","t1bi"],["t1-mat","#1f9d6a","t1mat"],["t1-am","#8a5cd0","t1am"]],N=10;
+const SUBJ=[["t1-bm","#e8553d","t1bm"],["t1-bi","#2b7bd6","t1bi"],["t1-mat","#1f9d6a","t1mat"],["t1-am","#8a5cd0","t1am"],["t1-moral","#d08a1f","t1moral"],["t1-pi","#0f8a6c","t1pi"],["t1-ar","#b5476b","t1ar"],["t1-pj","#e0632f","t1pj"]],N=10;
 const TX={
-  ms:{kp:"Ikut KP2027",title:"Tahun 1",sub:n=>`${n} topik · 10 soalan setiap kuiz`,best:"Terbaik",none:"Belum dicuba",q:(i,n)=>`Soalan ${i} / ${n}`,
+  ms:{beta:"🧪 Percubaan",betaP:"Soalan sedang disemak oleh guru subjek. Sila rujuk guru jika ada keraguan.",kp:"Ikut KP2027",title:"Tahun 1",sub:n=>`${n} topik · 10 soalan setiap kuiz`,best:"Terbaik",none:"Belum dicuba",q:(i,n)=>`Soalan ${i} / ${n}`,
     good:"Betul! 👍",bad:a=>`Jawapan betul: ${a}`,next:"Seterusnya ▶",finish:"Lihat markah ▶",back:"◀ Topik",again:"🔁 Cuba lagi",
     end:["Cuba lagi, kamu boleh! 💪","Bagus! 👍","Hebat! 🌟","Cemerlang! 🏆"],say:"Dengar soalan",
     note:"Markah disimpan dalam peranti ini sahaja. Soalan Matematik ikut bahasa dipilih (BM/EN).",aHome:"Menu utama",aLang:"Bahasa",aSubj:"Subjek"},
-  en:{kp:"Follows KP2027",title:"Year 1",sub:n=>`${n} topics · 10 questions per quiz`,best:"Best",none:"Not tried yet",q:(i,n)=>`Question ${i} / ${n}`,
+  en:{beta:"🧪 Trial",betaP:"Questions are being reviewed by a subject teacher. Please check with a teacher if unsure.",kp:"Follows KP2027",title:"Year 1",sub:n=>`${n} topics · 10 questions per quiz`,best:"Best",none:"Not tried yet",q:(i,n)=>`Question ${i} / ${n}`,
     good:"Correct! 👍",bad:a=>`Correct answer: ${a}`,next:"Next ▶",finish:"See score ▶",back:"◀ Topics",again:"🔁 Try again",
     end:["Try again, you can do it! 💪","Good job! 👍","Great! 🌟","Excellent! 🏆"],say:"Hear the question",
     note:"Scores are saved on this device only. Maths questions follow the chosen language (BM/EN).",aHome:"Home",aLang:"Language",aSubj:"Subject"}
@@ -115,7 +120,7 @@ function renderSubj(){
 }
 function list(){
   const T=t(),st=load(),g=k=>st[k]&&typeof st[k]==="object"?st[k].b:null;topic=null;
-  $("paper").innerHTML=`<h2>${S().ic} ${S()[lang]}</h2><p class="sub">${T.sub(S().topics.length)}${S().kp?`<span class="kp">${T.kp}</span>`:""}</p><ul class="topics">${S().topics.map(tp=>{const b=g(tp.id);
+  $("paper").innerHTML=`<h2>${S().ic} ${S()[lang]}</h2><p class="sub">${T.sub(S().topics.length)}${S().kp?`<span class="kp">${T.kp}</span>`:""}${S().beta?`<span class="kp beta">${T.beta}</span>`:""}</p>${S().beta?`<p class="sub">${T.betaP}</p>`:""}<ul class="topics">${S().topics.map(tp=>{const b=g(tp.id);
     return `<li><button class="topic" data-t="${tp.id}"><span class="ic" aria-hidden="true">${tp.ic}</span><span><b>${tp[lang]}</b>${tp.sp?`<span class="sp">${tp.sp}</span>`:""}<small>${b==null?T.none:`${T.best} ${b}/${N}`}</small><span class="bar"><i style="width:${(b||0)*10}%"></i></span></span><span class="sc" aria-hidden="true">${b==null?"›":"⭐".repeat(stars(b))||"›"}</span></button></li>`}).join("")}</ul>`;
 }
 const stars=s=>s>=10?3:s>=8?2:s>=5?1:0;
