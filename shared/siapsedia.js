@@ -25,7 +25,11 @@ window.SiapSedia=(()=>{
        - service worker boleh cache fail penuh (berfungsi tanpa internet selepas dimainkan sekali).
      Rakaman hanya fail statik dalam projek; tiada apa-apa dirakam atau dihantar dari peranti pengguna. */
   const player=new Audio(),clips={},ready={};
+  /* RAKAMAN=false: semua rakaman suara (audio/) TIDAK dimainkan — seluruh app guna suara mesin.
+     Fail rakaman kekal dalam repo; tukar kepada true untuk menghidupkannya semula. */
+  const RAKAMAN=false;
   function loadClip(base){
+    if(!RAKAMAN)return clips[base]=clips[base]||Promise.resolve(null);
     if(!clips[base])clips[base]=(async()=>{
       for(const ext of [".m4a",".mp3",".wav"]){
         try{const r=await fetch(base+ext);if(r.ok){const b=await r.blob();if(b.size>0)return ready[base]=URL.createObjectURL(b)}}catch(e){}
@@ -105,7 +109,7 @@ window.SiapSedia=(()=>{
       {id:"huruf",cat:"bahasa",href:"huruf/index.html",ic:"🔤",ms:"Surih Huruf",en:"Trace Letters",parts:[["U","A B C",78],["L","a b c",78]],sticker:["🦁",26]},
       {id:"padan",cat:"bahasa",href:"padan/index.html",ic:"🔠",ms:"Padan Huruf",en:"Match Letters",parts:[["U","A → a",78],["L","a → A",78]],sticker:["🦋",26]},
       {id:"bunyi",cat:"bahasa",href:"bunyi/index.html",ic:"👂",ms:"Bunyi Awal",en:"First Sounds",perLang:true,parts:[["ms","BM",78],["en","EN",78]],sticker:["🦜",26]},
-      {id:"jombaca",cat:"bahasa",href:"jom-baca/index.html",ic:"📗",ms:"Jom Baca",en:"Let's Read (BM)",parts:[["m1","Modul 1",10],["m2","Modul 2",10]],sticker:["🦊",8]},
+      {id:"jombaca",cat:"bahasa",href:"jom-baca/index.html",ic:"📗",ms:"Jom Baca",en:"Let's Read (BM)",parts:[["m1","Modul 1",10],["m2","Modul 2",10],["m3","Modul 3",10],["m4","Modul 4",10],["m5","Modul 5",10],["m6","Modul 6",10],["m7","Modul 7",10],["m8","Modul 8",10]],sticker:["🦊",8]},
       {id:"vokal",cat:"bahasa",href:"vokal/index.html",ic:"🅰️",ms:"Huruf Vokal",en:"Vowels",perLang:true,parts:[["ms-A","BM a e i o u",30],["ms-B","BM b_la",30],["en-A","EN a e i o u",30],["en-B","EN c_t",30]],sticker:["🐸",20]},
       {id:"sukukata",cat:"bahasa",href:"suku-kata/index.html",ic:"🧩",ms:"Suku Kata",en:"Syllables",perLang:true,parts:[["ms","BM",90],["en","EN",90]],sticker:["🐼",30]},
       {id:"baca",cat:"bahasa",href:"baca/index.html",ic:"📖",ms:"Baca Perkataan",en:"Read Words",perLang:true,parts:[["ms-A","BM abc → 🐱",60],["ms-B","BM 🐱 → abc",60],["en-A","EN abc → 🐱",60],["en-B","EN 🐱 → abc",60]],sticker:["🦉",40]},

@@ -58,6 +58,8 @@
 .play{display:block;margin:8px auto;width:110px;height:110px;border-radius:50%;border:0;background:var(--leaf);color:#fff;font-size:52px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .opt{min-height:96px;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18),inset 0 0 0 3px #e3eaf2;font:800 clamp(36px,8vw,52px)/1 "Baloo 2",sans-serif;cursor:pointer;color:var(--paperInk)}
+.opts.col1{grid-template-columns:1fr}
+.opt.txt{font-size:clamp(20px,5.2vw,28px);line-height:1.15;padding:8px 10px;min-height:72px}
 .opt.ok{background:#dff5e8;box-shadow:0 6px 0 #1b7d47,inset 0 0 0 3px #1b7d47}
 .opt.no{animation:shake .4s}
 .opt.hint{box-shadow:0 0 0 5px var(--sun),0 6px 0 rgba(0,0,0,.18);animation:pulse 1s infinite}
@@ -135,15 +137,60 @@ const M=[
   ayat:[["ini buku.","📘"],["itu kuda.","🐴"],["ini madu.","🍯"],["itu dadu.","🎲"],["kaki kuda.","🐴"],["muka ibu.","👩"],["ini buku ibu.","📘"],["itu kubu.","🏰"]],
   kuiz:[["d","ba",["ba","bi","bu"]],["p","🐴","kuda",["kuda","kaki","dadu"]],["d","mu",["mu","ma","mi"]],["p","📘","buku",["buku","bumi","kubu"]],["d","ki",["ki","ku","di"]],
         ["p","🍯","madu",["madu","muka","dadu"]],["d","do",["do","bo","du"]],["p","🦶","kaki",["kaki","kuda","kubu"]],["d","me",["me","mo","be"]],["p","🌍","bumi",["bumi","buku","ibu"]]]},
- {id:"m3",no:3,ms:"t s l p n",en:"t s l p n",soon:true},
- {id:"m4",no:4,ms:"c g h j r w y z",en:"c g h j r w y z",soon:true},
- {id:"m5",no:5,ms:"Suku kata tertutup",en:"Closed syllables",soon:true},
- {id:"m6",no:6,ms:"3 suku kata",en:"3 syllables",soon:true},
- {id:"m7",no:7,ms:"Diftong & digraf",en:"Diphthongs & digraphs",soon:true},
- {id:"m8",no:8,ms:"Cerita pendek",en:"Short stories",soon:true}
+ {id:"m3",no:3,ms:"t s l p n",en:"t s l p n",kunci:true,
+  bunyi:[{k:"t",items:["ta","ti","tu","te","to"]},{k:"s",items:["sa","si","su","se","so"]},{k:"l",items:["la","li","lu","le","lo"]},{k:"p",items:["pa","pi","pu","pe","po"]},{k:"n",items:["na","ni","nu","ne","no"]}],
+  kata:[["to-pi","🎩"],["su-su","🥛"],["na-si","🍚"],["la-da","🌶️"],["bo-la","⚽"],["sa-te","🍢"],["pa-di","🌾"],["pa-su","🏺"],["li-ma","🖐️"],["pe-ti","📦"]],
+  ayat:[["ini topi.","🎩"],["itu bola.","⚽"],["ibu ada nasi.","🍚"],["ini susu.","🥛"],["ini sate.","🍢"],["itu padi.","🌾"],["itu pasu nenek.","🏺"],["Siti ada lima bola.","⚽"]],
+  kuiz:[["d","ta",["ta","da","la"]],["p","🎩","topi",["topi","tali","tepi"]],["d","si",["si","sa","ti"]],["p","🍚","nasi",["nasi","lada","sate"]],["d","lu",["lu","nu","tu"]],
+        ["p","⚽","bola",["bola","bulu","pala"]],["d","pe",["pe","be","pa"]],["p","🥛","susu",["susu","sapu","sisi"]],["d","no",["no","mo","na"]],["p","🌾","padi",["padi","pasu","peti"]]]},
+ {id:"m4",no:4,ms:"c g h j r w y z",en:"c g h j r w y z",kunci:true,
+  bunyi:[{k:"c",items:["ca","ci","cu","ce","co"]},{k:"g",items:["ga","gi","gu","ge","go"]},{k:"h",items:["ha","hi","hu","he","ho"]},{k:"j",items:["ja","ji","ju","je","jo"]},{k:"r",items:["ra","ri","ru","re","ro"]},{k:"w",items:["wa","wi","wu","we","wo"]},{k:"y",items:["ya","yi","yu","ye","yo"]},{k:"z",items:["za","zi","zu","ze","zo"]}],
+  kata:[["ci-li","🌶️"],["ce-ri","🍒"],["gi-gi","🦷"],["gu-ru","👩‍🏫"],["ja-ri","✋"],["ro-ti","🍞"],["ra-ja","👑"],["ru-sa","🦌"],["ha-ti","❤️"],["ko-pi","☕"]],
+  ayat:[["ini roti ibu.","🍞"],["itu raja.","👑"],["ini jari saya.","✋"],["itu baju guru.","👕"],["saya suka ceri.","🍒"],["rusa itu lari.","🦌"],["ini kopi bapa.","☕"],["gigi adik putih.","🦷"]],
+  kuiz:[["d","ca",["ca","ja","sa"]],["p","🍞","roti",["roti","rusa","raja"]],["d","gi",["gi","ji","ki"]],["p","🦷","gigi",["gigi","jari","guru"]],["d","hu",["hu","ru","tu"]],
+        ["p","👑","raja",["raja","roti","jari"]],["d","je",["je","ce","ge"]],["p","🍒","ceri",["ceri","cili","hati"]],["d","ro",["ro","lo","wo"]],["p","☕","kopi",["kopi","kaki","topi"]]]},
+ {id:"m5",no:5,ms:"Suku kata tertutup",en:"Closed syllables",kunci:true,
+  bunyi:[{k:"-n",items:["an","in","un","en","on"]},{k:"-m",items:["am","im","um","em","om"]},{k:"-k",items:["ak","ik","uk","ek","ok"]},{k:"-t",items:["at","it","ut","et","ot"]},{k:"-s",items:["as","is","us","es","os"]}],
+  kata:[["bas","🚌"],["beg","🎒"],["a-yam","🐔"],["i-kan","🐟"],["ka-tak","🐸"],["ti-kus","🐭"],["ka-sut","👟"],["sa-bun","🧼"],["hu-jan","🌧️"],["bu-lan","🌙"]],
+  ayat:[["ikan itu besar.","🐟"],["Ali naik bas.","🚌"],["kasut adik baru.","👟"],["katak itu lompat.","🐸"],["tikus makan keju.","🐭"],["ibu beli sabun.","🧼"],["hari ini hujan.","🌧️"],["bulan itu bulat.","🌕"]],
+  kuiz:[["d","an",["an","am","ak"]],["p","🐸","katak",["katak","kasut","tikus"]],["d","ik",["ik","it","is"]],["p","🚌","bas",["bas","beg","bus"]],["d","um",["um","un","ut"]],
+        ["p","🐭","tikus",["tikus","katak","ikan"]],["d","et",["et","ek","es"]],["p","🧼","sabun",["sabun","bulan","hujan"]],["d","os",["os","as","on"]],["p","🌙","bulan",["bulan","sabun","bulat"]]]},
+ {id:"m6",no:6,ms:"3 suku kata",en:"3 syllables",kunci:true,
+  bunyi:[{k:"e",items:["ke","re","se","te","me"]}],
+  kata:[["ke-re-ta","🚗"],["ke-la-pa","🥥"],["se-ko-lah","🏫"],["te-le-fon","📱"],["ke-la-war","🦇"],["ke-ru-si","💺"],["mer-pa-ti","🕊️"],["to-ma-to","🍅"],["ka-me-ra","📷"],["ba-si-kal","🚲"]],
+  ayat:[["kereta ayah baru.","🚗"],["Ali ke sekolah.","🏫"],["kelapa itu besar.","🥥"],["ibu ada telefon.","📱"],["merpati itu putih.","🕊️"],["saya suka tomato.","🍅"],["adik naik basikal.","🚲"],["kelawar keluar pada malam hari.","🦇"]],
+  kuiz:[["p","🚗","kereta",["kereta","kerusi","kelapa"]],["p","🥥","kelapa",["kelapa","kelawar","kamera"]],["p","🏫","sekolah",["sekolah","selasa","sebelah"]],["p","📱","telefon",["telefon","televisyen","teko"]],["p","🍅","tomato",["tomato","topeng","kamera"]],
+        ["p","🚲","basikal",["basikal","bakul","bantal"]],["p","🕊️","merpati",["merpati","pelangi","matahari"]],["t","Berapa suku kata dalam \"kereta\"?","3",["3","2","4"]],["t","Berapa suku kata dalam \"meja\"?","2",["2","3","1"]],["t","\"ke + la + pa\" menjadi …","kelapa",["kelapa","kepala","kelawar"]]]},
+ {id:"m7",no:7,ms:"Diftong & digraf",en:"Diphthongs & digraphs",kunci:true,
+  bunyi:[{k:"ng",items:["nga","ngi","ngu","nge","ngo"]},{k:"ny",items:["nya","nyi","nyu","nye","nyo"]},{k:"sy",items:["sya","syi","syu","sye","syo"]},{k:"kh",items:["kha","khi","khu","khe","kho"]},{k:"ai",items:["pai","tai","sai","rai","lai"]},{k:"au",items:["pau","kau","bau","rau","lau"]}],
+  kata:[["pan-tai","🏖️"],["pu-lau","🏝️"],["ker-bau","🐃"],["pi-sau","🔪"],["su-ngai","🏞️"],["bu-nga","🌸"],["ku-cing","🐱"],["nya-muk","🦟"],["nya-nyi","🎤"],["khe-mah","⛺"]],
+  ayat:[["kami pergi ke pantai.","🏖️"],["kerbau makan rumput.","🐃"],["bunga itu cantik.","🌸"],["kucing tidur di sofa.","🐱"],["nyamuk itu kecil.","🦟"],["adik suka nyanyi.","🎤"],["ayah pasang khemah.","⛺"],["air sungai itu jernih.","🏞️"]],
+  kuiz:[["d","nga",["nga","na","ga"]],["p","🌸","bunga",["bunga","bunyi","bangau"]],["d","nyi",["nyi","ni","yi"]],["p","🦟","nyamuk",["nyamuk","nyanyi","namun"]],["d","sya",["sya","sa","ca"]],
+        ["p","🏖️","pantai",["pantai","pantas","pandai"]],["d","kha",["kha","ka","ha"]],["p","🐃","kerbau",["kerbau","kerusi","kelawar"]],["p","⛺","khemah",["khemah","kemas","kelab"]],["p","🐱","kucing",["kucing","kuning","kunci"]]]},
+ {id:"m8",no:8,ms:"Cerita pendek",en:"Short stories",kunci:true,
+  bunyi:[{k:"ulang kaji",items:["ba","nga","nya","kan","pai"]}],
+  kata:[["ku-cing","🐱"],["ma-kan","🍽️"],["ti-dur","😴"],["sa-yang","❤️"],["pan-tai","🏖️"],["pa-sir","🏝️"],["po-kok","🌴"],["pu-lang","🏠"],["pe-tang","🌇"],["mi-num","🥤"]],
+  ayat:[["Ali ada seekor kucing.","🐱"],["Nama kucing itu Comel.","🐱"],["Comel suka makan ikan.","🐟"],["Pada waktu petang, Comel tidur di kerusi.","💺"],["Ali sayang akan Comel.","❤️"],
+        ["Hari Ahad, kami pergi ke pantai.","🏖️"],["Adik bermain pasir.","🏝️"],["Ayah dan ibu duduk di bawah pokok.","🌴"],["Kami makan roti dan minum air.","🍞"],["Kami pulang pada waktu petang.","🌇"]],
+  kuiz:[["t","Apakah nama kucing Ali?","Comel",["Comel","Tompok","Putih"]],["t","Comel suka makan …","ikan",["ikan","roti","nasi"]],["t","Di manakah Comel tidur pada waktu petang?","di kerusi",["di kerusi","di meja","di luar"]],["t","Siapakah tuan Comel?","Ali",["Ali","Adik","Ibu"]],["t","Ali ___ akan Comel.","sayang",["sayang","marah","takut"]],
+        ["t","Bilakah mereka pergi ke pantai?","hari Ahad",["hari Ahad","hari Isnin","hari Sabtu"]],["t","Apakah yang adik main?","pasir",["pasir","bola","layang-layang"]],["t","Ayah dan ibu duduk di bawah …","pokok",["pokok","payung","meja"]],["t","Apakah yang mereka makan?","roti",["roti","nasi","ikan"]],["t","Bilakah mereka pulang?","waktu petang",["waktu petang","waktu pagi","waktu malam"]]]}
 ];
 const SYL={ini:"i-ni",itu:"i-tu",buku:"bu-ku",kaki:"ka-ki",kuda:"ku-da",madu:"ma-du",dadu:"da-du",muka:"mu-ka",bumi:"bu-mi",ibu:"i-bu",ubi:"u-bi",kubu:"ku-bu",
-  ayam:"a-yam",ikan:"i-kan",ular:"u-lar",epal:"e-pal",oren:"o-ren",api:"a-pi"};
+  ayam:"a-yam",ikan:"i-kan",ular:"u-lar",epal:"e-pal",oren:"o-ren",api:"a-pi",main:"ma-in",bermain:"ber-ma-in"};
+/* Pemecah suku kata automatik (BM): ng ny sy kh gh = satu konsonan; ai au oi = diftong hanya di hujung perkataan.
+   V.V, V.KV, VK.KV. Perkataan dalam SYL mengatasi peraturan ini. */
+const DIG=["ng","ny","sy","kh","gh"],isV=c=>"aeiou".includes(c);
+function autoSyl(w){const lw=w.toLowerCase(),u=[];let i=0;
+  while(i<w.length){const two=lw.slice(i,i+2);
+    if(isV(lw[i])){if(["ai","au","oi"].includes(two)&&i+2===w.length){u.push([1,w.slice(i,i+2)]);i+=2}else{u.push([1,w[i]]);i++}}
+    else if(DIG.includes(two)){u.push([0,w.slice(i,i+2)]);i+=2}else{u.push([0,w[i]]);i++}}
+  const out=[];let cur="",buf=[],seen=false;
+  for(const [v,s] of u){if(!v){buf.push(s);continue}
+    if(!seen){cur=buf.join("")+s;seen=true}
+    else if(!buf.length){out.push(cur);cur=s}
+    else{cur+=buf.slice(0,-1).join("");out.push(cur);cur=buf[buf.length-1]+s}
+    buf=[]}
+  if(!seen)return [w];out.push(cur+buf.join(""));return out}
 const TX={
   ms:{title:"Jom Baca",tabs:["🔤 Bunyi","📖 Kata","📝 Ayat","⭐ Kuiz"],mod:"Modul",soonT:"🔜 Akan datang",soonP:"Modul ini sedang disediakan oleh Cikgu Tom.",
     bunyiT:"Tekan dan sebut 👆",all:"🔊 Dengar semua",kataT:"Tekan suku kata, kemudian baca 👆",read:"🔊 Baca",prev:"◀ Sebelum",next:"Seterusnya ▶",
@@ -181,13 +228,14 @@ const RATE=.75,GAP=700;
 // Rakaman guru dikongsi dengan Suku Kata: audio/ms/sk-<suku kata> dan audio/ms/<perkataan>
 const cP=s=>SiapSedia.clip("ms","sk "+s),cW=w=>SiapSedia.clip("ms",w);
 const say=(items,opt={})=>SiapSedia.speakSeq(items,"ms",{rate:RATE,...opt});
-const sylOf=w=>(SYL[w]||w).split("-");
+const sylOf=w=>SYL[w]?SYL[w].split("-"):SYL[w.toLowerCase()]?autoSyl(w):w.includes("-")?w.split("-"):autoSyl(w);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const colourSyl=(w,btn)=>sylOf(w).map((s,i)=>btn?`<button class="s${i%2}" data-s="${s}">${s}</button>`:`<span class="s${i%2}">${s}</span>`).join("");
-const kv=s=>s.length===1?`<span class="v">${s}</span>`:`<span class="k">${s.slice(0,-1)}</span><span class="v">${s.slice(-1)}</span>`;
+const kv=s=>{const m=s.match(/^([^aeiou]*)([aeiou]+)(.*)$/i);if(!m)return `<span class="k">${s}</span>`;return (m[1]?`<span class="k">${m[1]}</span>`:"")+`<span class="v">${m[2]}</span>`+(m[3]?`<span class="k">${m[3]}</span>`:"")};
 
 /* ===== Paparan ===== */
 function renderMods(){
-  $("mods").innerHTML=M.map((m,i)=>`<button data-m="${i}" ${i===mi?'aria-current="true"':''} class="${m.soon?"soon":""}" aria-label="${t().mod} ${m.no}: ${m[lang]}">${m.no}${m.soon?"🔜":m.kunci&&!SiapSedia.kunci.terbuka("jombaca")?"🔒":""}<small>${m[lang]}</small></button>`).join("");
+  $("mods").innerHTML=M.map((m,i)=>`<button data-m="${i}" ${i===mi?'aria-current="true"':''} class="${m.soon?"soon":""}" aria-label="${t().mod} ${m.no}: ${m[lang]}">${m.no}${m.soon?"🔜":m.kunci&&!SiapSedia.akses.tahap("pra")&&!SiapSedia.kunci.terbuka("jombaca")?"🔒":""}<small>${m[lang]}</small></button>`).join("");
   $("tabs").innerHTML=t().tabs.map((x,i)=>`<button data-t="${i}" aria-pressed="${i===tab}">${x}</button>`).join("");
   $("tabs").hidden=!!mod().soon||!open();
 }
@@ -207,7 +255,7 @@ function bunyi(){
   SiapSedia.preload(g.items.map(x=>cP(Array.isArray(x)?x[0]:x)));
   if(!g.k)return head(T.bunyiT)+`<div class="grid">${g.items.map(([v,w,e])=>`<button class="sk" data-say="${v}" data-w="${w}">${kv(v)}<small>${e} ${w}</small></button>`).join("")}</div><div class="btns"><button class="btn" id="all">${T.all}</button></div>`;
   return head(T.bunyiT)+`<div class="chips" role="group">${m.bunyi.map((b,i)=>`<button data-k="${i}" aria-pressed="${i===kon}">${b.k}</button>`).join("")}</div>
-    <button class="big k" data-say="${g.k}" aria-label="${g.k}">${g.k}</button>
+    <button class="big k" data-say="${g.k.replace(/^-/,"")}" aria-label="${g.k}">${g.k}</button>
     <div class="grid">${g.items.map(s=>`<button class="sk" data-say="${s}"><span>${kv(s)}</span></button>`).join("")}</div>
     <div class="btns"><button class="btn" id="all">${T.all}</button><button class="btn go" id="nextK">${T.next}</button></div>`;
 }
@@ -231,16 +279,17 @@ let qopts=[];
 function kuiz(){
   const m=mod(),T=t(),g=store[m.id]||{};
   if(qdone)return head("")+`<p class="q">${T.end(qscore,m.kuiz.length)}</p><p class="pic" aria-hidden="true">${"⭐".repeat(Math.max(1,Math.round(qscore/m.kuiz.length*3)))}</p><div class="btns"><button class="btn go" id="qAgain" style="grid-column:1/-1">${T.again}</button></div>`;
-  const q=m.kuiz[qi];let ask,pic="";qopts=shuffle(q[0]==="w"?q[4]:q[2]);
+  const q=m.kuiz[qi];let ask,pic="";qopts=shuffle(q[0]==="d"?q[2]:q[0]==="w"?q[4]:q[3]);
   if(q[0]==="d"){ask=T.qD;SiapSedia.preload([cP(q[1])]);pic=`<button class="play" id="playQ" aria-label="${T.all}">🔊</button>`}
   else if(q[0]==="w"){ask=T.qW(q[2]);pic=`<div class="pic" aria-hidden="true">${q[1]}</div>`}
+  else if(q[0]==="t"){ask=esc(q[1])}
   else{ask=T.qP;pic=`<div class="pic" aria-hidden="true">${q[1]}</div>`}
-  return head("")+`<p class="q">${ask}</p>${pic}<div class="opts">${qopts.map(o=>`<button class="opt" data-o="${o}">${q[0]==="p"?colourSyl(o,false):kv(o)}</button>`).join("")}</div>
+  return head("")+`<p class="q">${ask}</p>${pic}<div class="opts${q[0]==="t"&&qopts.some(o=>o.length>6)?" col1":""}">${qopts.map(o=>`<button class="opt${q[0]==="t"?" txt":""}" data-o="${esc(o)}">${q[0]==="p"?colourSyl(o,false):q[0]==="t"?esc(o):kv(o)}</button>`).join("")}</div>
     <p class="msg" id="qmsg"></p><div class="dots">${m.kuiz.map((_,i)=>`<i class="${(g["q"+i]?"on ":"")+(i===qi?"cur":"")}"></i>`).join("")}</div>`;
 }
 function playQ(){const q=mod().kuiz[qi];if(q&&q[0]==="d")say([[q[1],0,cP(q[1])]])}
 function answer(b){
-  if(qdone||b.classList.contains("ok"))return;const m=mod(),q=m.kuiz[qi],right=q[0]==="w"?q[3]:q[0]==="d"?q[1]:q[2],T=t();
+  if(qdone||b.classList.contains("ok"))return;const m=mod(),q=m.kuiz[qi],right=q[0]==="w"?q[3]:q[0]==="d"?q[1]:q[2],T=t();/* "t": jawapan = q[2] */
   document.querySelectorAll(".opt.hint").forEach(x=>x.classList.remove("hint"));
   if(b.dataset.o===right){
     b.classList.add("ok");$("qmsg").textContent=T.good;const star=qmiss===0?1:0;
