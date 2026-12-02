@@ -79,10 +79,13 @@ const WA="601111154546";
 /* Harga PROMOSI (paparan sahaja — jumlah sebenar ikut bil ToyyibPay; tukar bil di ToyyibPay juga).
    Tamat promosi: tukar kepada  const PROMO=null;  (laman kembali tanpa harga). */
 const PROMO={harga:"RM14.99",asal:{P:"RM39",T:"RM39",C:"RM59"}};
+/* Pakej yang DIJUAL sekarang: true = dipapar, false = disembunyikan (tutup sementara).
+   Buka semula Pakej Prasekolah / Tahun 1: tukar false → true (dan pastikan bil ToyyibPay aktif). */
+const DIJUAL={P:false,T:false,C:true};
 const PK=[
   ["P","🧸",{ms:"Pakej Prasekolah",en:"Preschool Pack"},{ms:["Semua modul Prasekolah (bahasa, matematik, diri & dunia, Jawi)","Jom Baca: siri membaca fonik","17 pek Lembaran PDF (BM & English)"],en:["All Preschool modules (language, maths, me & my world, Jawi)","Jom Baca phonics reading series","17 printable PDF packs (BM & English)"]}],
   ["T","🎒",{ms:"Pakej Tahun 1",en:"Year 1 Pack"},{ms:["8 subjek Tahun 1 ikut KP2027","54 topik kuiz, Matematik tanpa had soalan","BM, English, Matematik, Alam dan Manusia, Moral, PI, Bahasa Arab, PJ"],en:["8 Year 1 subjects following KP2027","54 quiz topics, unlimited Maths questions","BM, English, Maths, Alam dan Manusia, Moral, PI, Arabic, PE"]}],
-  ["C","⭐",{ms:"Combo SiapSedia",en:"SiapSedia Combo"},{ms:["Semua dalam Pakej Prasekolah","Semua dalam Pakej Tahun 1","Paling berbaloi untuk anak 4–7 tahun"],en:["Everything in the Preschool Pack","Everything in the Year 1 Pack","Best value for ages 4–7"]}]];
+  ["C","⭐",{ms:"Combo SiapSedia",en:"SiapSedia Combo"},{ms:["Semua modul Prasekolah + Jom Baca (fonik)","17 pek Lembaran PDF (BM & English)","8 subjek Tahun 1 ikut KP2027","Untuk anak 4–7 tahun"],en:["All Preschool modules + Jom Baca (phonics)","17 printable PDF packs (BM & English)","8 Year 1 subjects following KP2027","For ages 4–7"]}]];
 const TX={
   ms:{title:"Beli Akses",badge:"🤝 Produk usahawan Melayu tempatan",heroT:"Buka app Kelas Cikgu Tom 🔑",heroS:"Pilih pakej, bayar dengan selamat melalui ToyyibPay (FPX), dan terima kod akses. Akses 1 tahun untuk peranti keluarga anda.",
     dur:"✅ Akses 1 tahun",buy:"Beli di ToyyibPay",best:"Paling berbaloi",promo:"Harga promosi",priceNote:"Jumlah sebenar dipaparkan di halaman pembayaran ToyyibPay.",
@@ -107,7 +110,7 @@ function render(){
   for(const k of ["title","badge","heroT","heroS","priceNote","howT","bonusT","bonusP","stT","faqT"])$(k).textContent=t[k];
   $("st").innerHTML=t.st;$("how").innerHTML=t.how.map(x=>`<li>${x}</li>`).join("");
   $("faq").innerHTML=t.faq.map(([q,a])=>`<dt>${q}</dt><dd>${a}</dd>`).join("");
-  $("packs").innerHTML=PK.map(([id,ic,nm,li])=>`<div class="pk${id==="C"?" best":""}">${id==="C"?`<span class="tag">${t.best}</span>`:""}<div class="ic" aria-hidden="true">${ic}</div><b>${nm[lang]}</b>${PROMO?`<div class="pr"><b>${PROMO.harga}</b><s>${PROMO.asal[id]}</s><small>${t.promo}</small></div>`:""}<ul>${li[lang].map(x=>`<li>${x}</li>`).join("")}</ul><span class="dur">${t.dur}</span><button data-p="${id}">${t.buy}</button></div>`).join("");
+  $("packs").innerHTML=PK.filter(([id])=>DIJUAL[id]).map(([id,ic,nm,li])=>`<div class="pk${id==="C"?" best":""}">${id==="C"?`<span class="tag">${t.best}</span>`:""}<div class="ic" aria-hidden="true">${ic}</div><b>${nm[lang]}</b>${PROMO?`<div class="pr"><b>${PROMO.harga}</b><s>${PROMO.asal[id]}</s><small>${t.promo}</small></div>`:""}<ul>${li[lang].map(x=>`<li>${x}</li>`).join("")}</ul><span class="dur">${t.dur}</span><button data-p="${id}">${t.buy}</button></div>`).join("");
   const im=lang==="ms"?"ms":"en";$("samples").innerHTML=["huruf","sukukata","kira","sains","wang","emosi"].map(x=>`<img src="img/${x}-${im}.jpg" alt="" loading="lazy" width="492" height="696">`).join("");
   $("home").setAttribute("aria-label",t.aHome);$("langGrp").setAttribute("aria-label",t.aLang);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
