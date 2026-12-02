@@ -14,7 +14,9 @@
 <script src="../shared/siapsedia.js"></script>
 <style>
 /* IDEA: rak fail lembaran kerja untuk ibu bapa — pilih pek, buka/cetak PDF
-   PDF disimpan BERSULIT (AES-GCM) kerana repo awam; dibuka dengan kata laluan PDF yang diberi selepas pembelian. */
+   PDF disimpan BERSULIT (AES-GCM) kerana repo awam. Pembeli app (kod akses Prasekolah/Combo) terus boleh membuka PDF:
+   kunci PDF tersimpan dalam halaman ini (dikaburkan) — perlindungan sama tahap dengan kunci app.
+   Jika kata laluan PDF ditukar (alat/sulit-pdf.js), kemas kini PK di bawah. */
 .wrap{max-width:900px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:grid;gap:14px}
 .paper{background:var(--paper);color:var(--paperInk);border-radius:26px;padding:clamp(14px,3vw,24px);box-shadow:0 10px 0 var(--band),0 24px 40px rgba(0,0,0,.18)}
 .paper h2{margin:0 0 6px;font:800 clamp(22px,4.5vw,28px)/1.15 "Baloo 2",sans-serif}
@@ -64,7 +66,8 @@ const TX={
     all:"All",bm:"BM",en:"English",pages:kb=>`PDF · ${(kb/1024).toFixed(1)} MB`,
     note:"PDF files are opened on this device only. For the buyer's family or class; please do not share or resell.",aHome:"Home",aLang:"Language"}
 };
-const $=id=>document.getElementById(id),KL="siapsedia-pdf-kl";
+const $=id=>document.getElementById(id),KL="siapsedia-pdf-kl",PK=[59,39,50,0,35,63,55,61,94,31,107,96,5];
+const pk=()=>String.fromCharCode(...PK.map((c,i)=>c^"kct-akses-2026".charCodeAt(i%14)));
 let lang=SiapSedia.getLang(),data=null,key=null,show=lang;
 const t=()=>TX[lang],b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const getKL=()=>{try{return localStorage.getItem(KL)||""}catch(e){return ""}},setKL=v=>{try{localStorage.setItem(KL,v)}catch(e){}};
@@ -99,7 +102,7 @@ function applyLang(){const T=t();document.documentElement.lang=lang;document.tit
 function setLang(l){lang=l;SiapSedia.setLang(l);show=show==="all"?"all":l;applyLang();key?listView():lockView()}
 $("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
 applyLang();
-fetch("senarai.json").then(r=>r.json()).then(async d=>{data=d;const s=getKL();key=s?await tryPass(s):null;key?listView():lockView()}).catch(()=>{$("paper").textContent=t().fail});
+fetch("senarai.json").then(r=>r.json()).then(async d=>{data=d;key=SiapSedia.akses.tahap("pra")?await tryPass(pk()):null;if(!key){const s=getKL();key=s?await tryPass(s):null}key?listView():lockView()}).catch(()=>{$("paper").textContent=t().fail});
 }
 </script>
 </body>
