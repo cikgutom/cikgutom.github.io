@@ -120,7 +120,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* ===== Kandungan (perkataan & ayat ditulis sendiri; ikut kaedah fonik: bunyi → suku kata → perkataan → ayat) =====
    Jom Baca ialah siri membaca BAHASA MELAYU: dalam mod EN, butang & arahan jadi BI tetapi bacaan kekal BM dan suara sentiasa BM.
    Modul 1 percuma. Modul 2 ke atas perlu kod (SiapSedia.kunci, produk "jombaca"). */
-const WA="601111154546", HARGA="RM14.90"; // nombor WhatsApp penjual & harga kod (semua modul Jom Baca)
+// Jom Baca termasuk dalam Pakej Prasekolah & Combo (SiapSedia.akses). Kod JB- lama masih diterima.
 const TINGGI=["ini","itu"]; // kata tinggi kerap: dibaca sebagai satu perkataan, ditanda ungu
 const M=[
  {id:"m1",no:1,ms:"Vokal",en:"Vowels",
@@ -154,7 +154,7 @@ const TX={
     lockL:["🔤 Bunyi suku kata ba bi bu …","📖 Perkataan & 📝 ayat pendek","⭐ Kuiz, bintang & pelekat"],lockB:"👪 Untuk ibu bapa: buka kunci",
     gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Teruskan",gErr:"Jawapan salah. Cuba lagi.",
     uT:"Buka kunci Jom Baca",uP:"Masukkan kod yang diterima daripada Cikgu Tom.",uNo:"Batal",uYes:"Buka",uErr:"Kod tidak sah. Semak semula huruf dan nombor.",uOk:"Berjaya! Semua modul Jom Baca dibuka 🎉",
-    uBuy:`Belum ada kod? Beli ${HARGA} melalui WhatsApp`,waMsg:`Assalamualaikum Cikgu Tom, saya nak beli kod Jom Baca (${HARGA}).`,
+    uBuy:"Belum ada kod? Beli akses",waMsg:"",
     opened:k=>`✅ Kod ${k} aktif dalam peranti ini`,
     note:"Bintang, pilihan bahasa dan kod disimpan dalam peranti ini sahaja.",aHome:"Menu utama",aLang:"Bahasa",aMods:"Pilih modul",aTabs:"Bahagian"},
   en:{title:"Let's Read (BM)",tabs:["🔤 Sounds","📖 Words","📝 Sentences","⭐ Quiz"],mod:"Module",soonT:"🔜 Coming soon",soonP:"Cikgu Tom is preparing this module.",
@@ -166,7 +166,7 @@ const TX={
     lockL:["🔤 Syllable sounds ba bi bu …","📖 Words & 📝 short sentences","⭐ Quiz, stars & stickers"],lockB:"👪 For parents: unlock",
     gT:"For parents only",gQ:(a,b)=>`Answer: what is ${a} + ${b}?`,gNo:"Cancel",gYes:"Continue",gErr:"Wrong answer. Try again.",
     uT:"Unlock Jom Baca",uP:"Enter the code you received from Cikgu Tom.",uNo:"Cancel",uYes:"Unlock",uErr:"Invalid code. Check the letters and numbers.",uOk:"Done! All Jom Baca modules are unlocked 🎉",
-    uBuy:`No code yet? Buy for ${HARGA} on WhatsApp`,waMsg:`Assalamualaikum Cikgu Tom, I'd like to buy a Jom Baca code (${HARGA}).`,
+    uBuy:"No code yet? Buy access",waMsg:"",
     opened:k=>`✅ Code ${k} is active on this device`,
     note:"Stars, language choice and the code are saved on this device only.",aHome:"Home",aLang:"Language",aMods:"Choose module",aTabs:"Section"}
 };
@@ -175,7 +175,7 @@ const TX={
 const $=id=>document.getElementById(id),SK=SiapSedia.keys.jombaca;
 let lang=SiapSedia.getLang(),mi=0,tab=0,ci=0,kon=0,qi=0,qmiss=0,qdone=false,qscore=0,ans=0,flash="";
 let store=SiapSedia.readJSON(SK);if(!store||typeof store!=="object")store={};
-const mod=()=>M[mi],t=()=>TX[lang],open=()=>!mod().kunci||SiapSedia.kunci.terbuka("jombaca");
+const mod=()=>M[mi],t=()=>TX[lang],open=()=>!mod().kunci||SiapSedia.akses.tahap("pra")||SiapSedia.kunci.terbuka("jombaca");
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const RATE=.75,GAP=700;
 // Rakaman guru dikongsi dengan Suku Kata: audio/ms/sk-<suku kata> dan audio/ms/<perkataan>
@@ -285,7 +285,7 @@ $("card").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 });
 $("gNo").onclick=()=>$("gate").close();$("gYes").onclick=gateGo;$("gA").addEventListener("keydown",e=>{if(e.key==="Enter")gateGo()});
 $("uNo").onclick=()=>$("unlock").close();$("uYes").onclick=tryCode;$("uKod").addEventListener("keydown",e=>{if(e.key==="Enter")tryCode()});
-$("uBuy").onclick=()=>{location.href=`https://wa.me/${WA}?text=${encodeURIComponent(t().waMsg)}`};
+$("uBuy").onclick=()=>{location.href="../pek/index.html"};
 function applyLang(){const T=t();document.documentElement.lang=lang;document.title=T.title;$("title").textContent=T.title;$("note").textContent=T.note+(SiapSedia.kunci.kod("jombaca")?" "+T.opened(SiapSedia.kunci.kod("jombaca")):"");
   $("home").setAttribute("aria-label",T.aHome);$("langGrp").setAttribute("aria-label",T.aLang);$("mods").setAttribute("aria-label",T.aMods);$("tabs").setAttribute("aria-label",T.aTabs);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en")}

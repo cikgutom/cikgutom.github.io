@@ -136,12 +136,13 @@ window.SiapSedia=(()=>{
       {id:"t1ar",cat:"t1",href:"sekolah/index.html#t1-ar",ic:"🗨️",ms:"Bahasa Arab",en:"Bahasa Arab",beta:true,parts:[["huruf","Huruf Hijaiyah",10],["ibarat","Ungkapan Harian",10],["keluarga","Keluarga",10],["kelas","Di Kelas",10],["alat","Alat Tulis",10],["sekolah","Warga Sekolah",10]],sticker:["🐫",15]},
       {id:"t1pj",cat:"t1",href:"sekolah/index.html#t1-pj",ic:"🤸",ms:"Pendidikan Jasmani",en:"Physical Education",parts:[["konsep","Konsep Pergerakan",10],["lokomotor","Lokomotor & Bukan Lokomotor",10],["gimnastik","Irama & Gimnastik Asas",10],["manipulasi","Kemahiran Manipulasi",10],["rekreasi","Rekreasi & Pendidikan Luar",10],["kecergasan","Kecergasan Fizikal",10]],sticker:["🐎",15]},
       {id:"hijaiyah",cat:"jawi",href:"hijaiyah/index.html",ic:"📜",ms:"Surih Hijaiyah",en:"Trace Hijaiyah",beta:true,parts:[["N","",90]]},
+      {id:"pdf",cat:"lembaran",href:"pdf/index.html",ic:"🖨️",ms:"Lembaran PDF",en:"PDF Worksheets",parts:[]},
       {id:"doa",cat:"jawi",href:"doa/index.html",ic:"🤲",ms:"Doa Harian & Adab",en:"Daily Prayers & Manners",beta:true,parts:[["D","🤲",24],["A","🙋✋",24],["R","🕌📖",24]]}
     ],
     // Kategori menu utama (ikut susunan)
     // Tahap di menu utama: [id, BM, EN, kategori yang dipapar]
-    levels:[["pra","🧸 Prasekolah","🧸 Preschool",["bahasa","mat","diri","jawi"]],["t1","🎒 Tahun 1","🎒 Year 1",["t1"]]],
-    cats:[["t1","📚 Subjek Tahun 1","📚 Year 1 Subjects"],["bahasa","📖 Bahasa","📖 Language"],["mat","🔢 Matematik","🔢 Maths"],["diri","🌱 Diri & Dunia","🌱 Me & My World"],["jawi","🕌 Jawi & Agama","🕌 Jawi & Islam"]],
+    levels:[["pra","🧸 Prasekolah","🧸 Preschool",["bahasa","mat","diri","jawi","lembaran"]],["t1","🎒 Tahun 1","🎒 Year 1",["t1"]]],
+    cats:[["t1","📚 Subjek Tahun 1","📚 Year 1 Subjects"],["bahasa","📖 Bahasa","📖 Language"],["mat","🔢 Matematik","🔢 Maths"],["diri","🌱 Diri & Dunia","🌱 Me & My World"],["jawi","🕌 Jawi & Agama","🕌 Jawi & Islam"],["lembaran","🖨️ Lembaran Kerja","🖨️ Worksheets"]],
     // Kumpulan kemajuan bahasa semasa untuk modul perLang ("ms" atau "ms-A" …)
     partsFor(m,lang){return m.perLang?m.parts.filter(p=>p[0]===lang||p[0].startsWith(lang+"-")):m.parts},
     // Jumlah bintang modul (semua kumpulan & bahasa) — untuk pelekat
@@ -161,4 +162,48 @@ window.SiapSedia=(()=>{
       this.writeJSON("siapsedia-pelekat-dilihat",this.stickersSeen().filter(x=>x!==id)); // pelekat boleh diraikan semula
     }
   };
+})();
+
+/* ===== Akses berbayar (KP: kod pakej) =====
+   Seluruh app dikunci. Pembeli (ToyyibPay) menerima kod akses mengikut pakej:
+     P = Pakej Prasekolah (Prasekolah + Jom Baca + Lembaran PDF) · T = Pakej Tahun 1 · C = Combo (semua)
+   Format kod: P2712-K7MQ-X4DF → huruf pakej + tarikh tamat YYMM (akhir bulan itu) + 4 aksara rawak + 4 aksara semakan.
+   Kod disemak dalam peranti sahaja (tiada akaun, tiada pelayan) dan disimpan dalam storan pelayar.
+   Penjana kod: alat/jana-kod.js (fail tempatan, JANGAN diterbitkan). GARAM mesti sama dalam kedua-dua fail. */
+(function(){
+  const S=window.SiapSedia,ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",GARAM="kct-akses-2026",SIMPAN="siapsedia-akses-v1";
+  const PAKEJ={P:{ms:"Pakej Prasekolah",en:"Preschool Pack",tahap:["pra"]},T:{ms:"Pakej Tahun 1",en:"Year 1 Pack",tahap:["t1"]},C:{ms:"Combo SiapSedia",en:"SiapSedia Combo",tahap:["pra","t1"]}};
+  const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0};
+  const cek=b=>{let h=fnv(GARAM+":"+b),o="";for(let i=0;i<4;i++){o+=ABC[h&31];h>>>=5}return o};
+  function sah(kod){
+    const k=String(kod||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+    if(k.length!==13)return null;
+    const L=k[0],yymm=k.slice(1,5),r=k.slice(5,9),c=k.slice(9);
+    if(!PAKEJ[L]||!/^[0-9]{4}$/.test(yymm)||[...r+c].some(x=>!ABC.includes(x))||cek(L+yymm+r)!==c)return null;
+    const y=2000+ +yymm.slice(0,2),m=+yymm.slice(2);if(m<1||m>12)return null;
+    const tamat=new Date(y,m,0,23,59,59);
+    return {kod:`${L}${yymm}-${r}-${c}`,pakej:L,tamat,aktif:Date.now()<=tamat.getTime()};
+  }
+  const baca=()=>{const a=S.readJSON(SIMPAN);return Array.isArray(a)?a:[]};
+  S.akses={
+    PAKEJ,sah,
+    // Semua kod tersimpan (yang sah), termasuk yang sudah tamat
+    senarai(){return baca().map(sah).filter(Boolean)},
+    // Ada akses aktif untuk tahap ini? ("pra" atau "t1")
+    tahap(lv){return this.senarai().some(x=>x.aktif&&PAKEJ[x.pakej].tahap.includes(lv))},
+    adaAkses(){return this.senarai().some(x=>x.aktif)},
+    buka(kod){const r=sah(kod);if(!r)return {ok:false,sebab:"salah"};if(!r.aktif)return {ok:false,sebab:"tamat",r};
+      const a=baca().filter(k=>{const x=sah(k);return x&&x.kod!==r.kod});a.push(r.kod);S.writeJSON(SIMPAN,a);return {ok:true,r}},
+    buang(kod){S.writeJSON(SIMPAN,baca().filter(k=>{const x=sah(k);return !x||x.kod!==kod}))},
+    // Tahap bagi satu modul (ikut kategori dalam SiapSedia.levels)
+    tahapModul(m){const l=S.levels.find(l=>l[3].includes(m.cat));return l?l[0]:"pra"}
+  };
+  // Pagar halaman: modul yang tiada akses → kembali ke menu (menu memaparkan skrin kunci & cara beli)
+  const ROOT=new URL("../",document.currentScript.src);
+  let rel=decodeURIComponent(location.pathname).slice(decodeURIComponent(ROOT.pathname).length);if(rel===""||rel.endsWith("/"))rel+="index.html";
+  const BEBAS=["index.html","ibubapa/index.html","tentang/index.html","pek/index.html"];
+  if(!BEBAS.includes(rel)){
+    const m=S.modules.find(m=>m.href&&m.href.split("#")[0]===rel);
+    if(m&&!S.akses.tahap(S.akses.tahapModul(m)))location.replace(new URL("index.html#kunci-"+S.akses.tahapModul(m),ROOT).href);
+  }
 })();

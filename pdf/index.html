@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Lembaran PDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tema.css">
+<script src="../shared/siapsedia.js"></script>
+<style>
+/* IDEA: rak fail lembaran kerja untuk ibu bapa — pilih pek, buka/cetak PDF
+   PDF disimpan BERSULIT (AES-GCM) kerana repo awam; dibuka dengan kata laluan PDF yang diberi selepas pembelian. */
+.wrap{max-width:900px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:grid;gap:14px}
+.paper{background:var(--paper);color:var(--paperInk);border-radius:26px;padding:clamp(14px,3vw,24px);box-shadow:0 10px 0 var(--band),0 24px 40px rgba(0,0,0,.18)}
+.paper h2{margin:0 0 6px;font:800 clamp(22px,4.5vw,28px)/1.15 "Baloo 2",sans-serif}
+.sub{margin:0 0 12px;color:#55667d;font:700 15px Nunito,sans-serif}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.pk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;border:2px solid #e3eaf2;border-radius:18px;background:#fff;padding:10px 12px}
+.pk .ic{font-size:30px;text-align:center}
+.pk b{display:block;font:800 17px/1.2 "Baloo 2",sans-serif}
+.pk small{color:#55667d;font:700 12.5px Nunito,sans-serif}
+.pk .act{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:0;border-radius:14px;min-height:48px;padding:4px 10px;font:800 16px/1.1 "Baloo 2",sans-serif;cursor:pointer;background:#eef3f8;color:var(--paperInk);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.go{background:var(--leaf);color:#fff}
+.btn[aria-busy=true]{opacity:.6}
+.lock{display:grid;gap:10px;max-width:460px}
+.lock input{min-height:56px;font:800 24px "Baloo 2",sans-serif;text-align:center;border:3px solid #c9d6e5;border-radius:14px;letter-spacing:2px;text-transform:uppercase}
+.err{color:#b4361c;font-weight:800;min-height:22px;margin:0}
+.ok{color:#1b7d47;font-weight:800;margin:0}
+.seg2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.seg2 button{min-height:44px;padding:0 16px;border:2px solid #dbe4ee;border-radius:999px;background:#fff;font:800 15px "Baloo 2",sans-serif;cursor:pointer;color:var(--paperInk)}
+.seg2 button[aria-pressed=true]{background:var(--paperInk);color:#fff;border-color:var(--paperInk)}
+.note{font-size:13px;opacity:.85;margin:0 2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a class="home" id="home" href="../index.html#f-lembaran">🏠</a><h1 id="title">Lembaran PDF</h1></div>
+  <div class="score"><div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div></div>
+</header>
+<div class="wrap">
+  <section class="paper" id="paper" aria-live="polite"></section>
+  <p class="note" id="note"></p>
+</div>
+<script>
+{
+const TX={
+  ms:{title:"Lembaran PDF",h:"🖨️ Lembaran kerja untuk dicetak",sub:n=>`${n} pek · saiz A4 · BM & English`,
+    lockH:"🔑 Masukkan kata laluan PDF",lockP:"Kata laluan PDF diberi bersama kod akses selepas pembelian. Masukkan sekali sahaja di peranti ini.",
+    open:"Buka",bad:"Kata laluan salah. Semak semula huruf dan nombor.",wait:"Menyemak…",
+    view:"👀 Buka",dl:"⬇️ Simpan",loading:"Membuka…",fail:"Tidak dapat membuka fail. Semak sambungan internet dan cuba lagi.",
+    all:"Semua",bm:"BM",en:"English",pages:kb=>`PDF · ${(kb/1024).toFixed(1)} MB`,
+    note:"Fail PDF dibuka dalam peranti ini sahaja. Untuk kegunaan keluarga atau kelas pembeli; jangan kongsi atau jual semula.",aHome:"Menu utama",aLang:"Bahasa"},
+  en:{title:"PDF Worksheets",h:"🖨️ Printable worksheets",sub:n=>`${n} packs · A4 · BM & English`,
+    lockH:"🔑 Enter the PDF password",lockP:"The PDF password comes with your access code after purchase. Enter it once on this device.",
+    open:"Open",bad:"Wrong password. Check the letters and numbers.",wait:"Checking…",
+    view:"👀 Open",dl:"⬇️ Save",loading:"Opening…",fail:"Could not open the file. Check your internet connection and try again.",
+    all:"All",bm:"BM",en:"English",pages:kb=>`PDF · ${(kb/1024).toFixed(1)} MB`,
+    note:"PDF files are opened on this device only. For the buyer's family or class; please do not share or resell.",aHome:"Home",aLang:"Language"}
+};
+const $=id=>document.getElementById(id),KL="siapsedia-pdf-kl";
+let lang=SiapSedia.getLang(),data=null,key=null,show=lang;
+const t=()=>TX[lang],b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const getKL=()=>{try{return localStorage.getItem(KL)||""}catch(e){return ""}},setKL=v=>{try{localStorage.setItem(KL,v)}catch(e){}};
+async function derive(pass){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass.trim().toUpperCase()),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(data.garam),iterations:data.lelaran,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+}
+const dec=(k,buf)=>crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},k,buf.slice(12));
+async function tryPass(pass){try{const k=await derive(pass);await dec(k,b64(data.semak));return k}catch(e){return null}}
+function lockView(msg=""){
+  const T=t();$("paper").innerHTML=`<h2>${T.lockH}</h2><p class="sub">${T.lockP}</p><div class="lock"><input id="kl" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PDF-XXXX-XXXX"><p class="err" id="err" role="alert">${msg}</p><button class="btn go" id="go">${T.open}</button></div>`;
+  $("go").onclick=submit;$("kl").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("kl").focus();
+}
+async function submit(){const v=$("kl").value;$("err").textContent=t().wait;key=await tryPass(v);if(key){setKL(v.trim().toUpperCase());listView()}else $("err").textContent=t().bad}
+function listView(){
+  const T=t(),items=data.fail.filter(f=>show==="all"||f.lang===show);
+  $("paper").innerHTML=`<h2>${T.h}</h2><p class="sub">${T.sub(data.fail.length/2)}</p>
+    <div class="seg2" role="group">${[["ms",T.bm],["en",T.en],["all",T.all]].map(([k,l])=>`<button data-s="${k}" aria-pressed="${show===k}">${l}</button>`).join("")}</div>
+    <ul class="list">${items.map(f=>`<li class="pk"><span class="ic" aria-hidden="true">${f.ic}</span><span><b>${lang==="ms"?f.ms:f.en} <small>(${f.lang==="ms"?"BM":"EN"})</small></b><small>${T.pages(f.kb)}</small></span>
+      <span class="act"><button class="btn go" data-f="${f.file}" data-n="${f.nama}" data-m="view">${T.view}</button><button class="btn" data-f="${f.file}" data-n="${f.nama}" data-m="dl">${T.dl}</button></span></li>`).join("")}</ul>`;
+}
+async function openFile(b){
+  const T=t(),old=b.textContent;b.setAttribute("aria-busy","true");b.textContent=T.loading;
+  try{const r=await fetch(b.dataset.f);if(!r.ok)throw 0;const pdf=await dec(key,new Uint8Array(await r.arrayBuffer()));
+    const url=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"})),a=document.createElement("a");a.href=url;
+    if(b.dataset.m==="dl")a.download=b.dataset.n;else a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }catch(e){alert(T.fail)}finally{b.removeAttribute("aria-busy");b.textContent=old}
+}
+$("paper").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!key)return;if(b.dataset.s){show=b.dataset.s;listView()}else if(b.dataset.f)openFile(b)});
+function applyLang(){const T=t();document.documentElement.lang=lang;document.title=T.title;$("title").textContent=T.title;$("note").textContent=T.note;
+  $("home").setAttribute("aria-label",T.aHome);$("langGrp").setAttribute("aria-label",T.aLang);$("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en")}
+function setLang(l){lang=l;SiapSedia.setLang(l);show=show==="all"?"all":l;applyLang();key?listView():lockView()}
+$("langMs").onclick=()=>setLang("ms");$("langEn").onclick=()=>setLang("en");
+applyLang();
+fetch("senarai.json").then(r=>r.json()).then(async d=>{data=d;const s=getKL();key=s?await tryPass(s):null;key?listView():lockView()}).catch(()=>{$("paper").textContent=t().fail});
+}
+</script>
+</body>
+</html>

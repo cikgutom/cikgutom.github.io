@@ -1,0 +1,348 @@
+{
+ "v": 1,
+ "garam": "cmwmmNC/9cwKtx+iZEojrQ==",
+ "lelaran": 200000,
+ "semak": "v2rD6YXFlULZcadkTsR4Af7a/M7s6mRl1KNzO6MVh8sqVBISOuDhB5d0Qw==",
+ "fail": [
+  {
+   "id": "garisan",
+   "ic": "✏️",
+   "ms": "Garisan Asas",
+   "en": "Warm-up Lines",
+   "lang": "ms",
+   "file": "f/garisan-ms.bin",
+   "nama": "Pek-Garisan-Asas-BM.pdf",
+   "kb": 1660
+  },
+  {
+   "id": "garisan",
+   "ic": "✏️",
+   "ms": "Garisan Asas",
+   "en": "Warm-up Lines",
+   "lang": "en",
+   "file": "f/garisan-en.bin",
+   "nama": "Warm-up-Lines-Pack-EN.pdf",
+   "kb": 1679
+  },
+  {
+   "id": "huruf",
+   "ic": "🔤",
+   "ms": "Surih Huruf A–Z",
+   "en": "Letter Tracing A–Z",
+   "lang": "ms",
+   "file": "f/huruf-ms.bin",
+   "nama": "Pek-Surih-Huruf-AZ-BM.pdf",
+   "kb": 6670
+  },
+  {
+   "id": "huruf",
+   "ic": "🔤",
+   "ms": "Surih Huruf A–Z",
+   "en": "Letter Tracing A–Z",
+   "lang": "en",
+   "file": "f/huruf-en.bin",
+   "nama": "Letter-Tracing-Pack-AZ-EN.pdf",
+   "kb": 6634
+  },
+  {
+   "id": "nombor",
+   "ic": "🔢",
+   "ms": "Surih Nombor 0–20",
+   "en": "Number Tracing 0–20",
+   "lang": "ms",
+   "file": "f/nombor-ms.bin",
+   "nama": "Pek-Surih-Nombor-0-20-BM.pdf",
+   "kb": 3730
+  },
+  {
+   "id": "nombor",
+   "ic": "🔢",
+   "ms": "Surih Nombor 0–20",
+   "en": "Number Tracing 0–20",
+   "lang": "en",
+   "file": "f/nombor-en.bin",
+   "nama": "Number-Tracing-Pack-0-20-EN.pdf",
+   "kb": 3670
+  },
+  {
+   "id": "vokal",
+   "ic": "🅰️",
+   "ms": "Huruf Vokal",
+   "en": "Vowels",
+   "lang": "ms",
+   "file": "f/vokal-ms.bin",
+   "nama": "Pek-Huruf-Vokal-BM.pdf",
+   "kb": 1238
+  },
+  {
+   "id": "vokal",
+   "ic": "🅰️",
+   "ms": "Huruf Vokal",
+   "en": "Vowels",
+   "lang": "en",
+   "file": "f/vokal-en.bin",
+   "nama": "Vowels-Pack-EN.pdf",
+   "kb": 1274
+  },
+  {
+   "id": "sukukata",
+   "ic": "🧩",
+   "ms": "Suku Kata",
+   "en": "Syllables",
+   "lang": "ms",
+   "file": "f/sukukata-ms.bin",
+   "nama": "Pek-Suku-Kata-BM.pdf",
+   "kb": 1016
+  },
+  {
+   "id": "sukukata",
+   "ic": "🧩",
+   "ms": "Suku Kata",
+   "en": "Syllables",
+   "lang": "en",
+   "file": "f/sukukata-en.bin",
+   "nama": "Syllables-Pack-EN.pdf",
+   "kb": 1061
+  },
+  {
+   "id": "baca",
+   "ic": "📖",
+   "ms": "Baca & Eja Perkataan",
+   "en": "Read & Spell Words",
+   "lang": "ms",
+   "file": "f/baca-ms.bin",
+   "nama": "Pek-Baca-Eja-Perkataan-BM.pdf",
+   "kb": 1050
+  },
+  {
+   "id": "baca",
+   "ic": "📖",
+   "ms": "Baca & Eja Perkataan",
+   "en": "Read & Spell Words",
+   "lang": "en",
+   "file": "f/baca-en.bin",
+   "nama": "Read-Spell-Words-Pack-EN.pdf",
+   "kb": 1076
+  },
+  {
+   "id": "ayat",
+   "ic": "📝",
+   "ms": "Baca Ayat",
+   "en": "Read Sentences",
+   "lang": "ms",
+   "file": "f/ayat-ms.bin",
+   "nama": "Pek-Baca-Ayat-BM.pdf",
+   "kb": 664
+  },
+  {
+   "id": "ayat",
+   "ic": "📝",
+   "ms": "Baca Ayat",
+   "en": "Read Sentences",
+   "lang": "en",
+   "file": "f/ayat-en.bin",
+   "nama": "Read-Sentences-Pack-EN.pdf",
+   "kb": 734
+  },
+  {
+   "id": "kira",
+   "ic": "🧮",
+   "ms": "Kira & Padan 1–20",
+   "en": "Count & Match 1–20",
+   "lang": "ms",
+   "file": "f/kira-ms.bin",
+   "nama": "Pek-Kira-Padan-1-20-BM.pdf",
+   "kb": 1097
+  },
+  {
+   "id": "kira",
+   "ic": "🧮",
+   "ms": "Kira & Padan 1–20",
+   "en": "Count & Match 1–20",
+   "lang": "en",
+   "file": "f/kira-en.bin",
+   "nama": "Count-Match-Pack-1-20-EN.pdf",
+   "kb": 1042
+  },
+  {
+   "id": "tambah",
+   "ic": "➕",
+   "ms": "Tambah & Tolak",
+   "en": "Add & Take Away",
+   "lang": "ms",
+   "file": "f/tambah-ms.bin",
+   "nama": "Pek-Tambah-Tolak-BM.pdf",
+   "kb": 471
+  },
+  {
+   "id": "tambah",
+   "ic": "➕",
+   "ms": "Tambah & Tolak",
+   "en": "Add & Take Away",
+   "lang": "en",
+   "file": "f/tambah-en.bin",
+   "nama": "Add-Take-Away-Pack-EN.pdf",
+   "kb": 474
+  },
+  {
+   "id": "corak",
+   "ic": "⚖️",
+   "ms": "Banding, Corak & Susun",
+   "en": "Compare, Patterns & Order",
+   "lang": "ms",
+   "file": "f/corak-ms.bin",
+   "nama": "Pek-Banding-Corak-Susun-BM.pdf",
+   "kb": 503
+  },
+  {
+   "id": "corak",
+   "ic": "⚖️",
+   "ms": "Banding, Corak & Susun",
+   "en": "Compare, Patterns & Order",
+   "lang": "en",
+   "file": "f/corak-en.bin",
+   "nama": "Compare-Patterns-Order-Pack-EN.pdf",
+   "kb": 506
+  },
+  {
+   "id": "wang",
+   "ic": "💰",
+   "ms": "Wang",
+   "en": "Money",
+   "lang": "ms",
+   "file": "f/wang-ms.bin",
+   "nama": "Pek-Wang-BM.pdf",
+   "kb": 512
+  },
+  {
+   "id": "wang",
+   "ic": "💰",
+   "ms": "Wang",
+   "en": "Money",
+   "lang": "en",
+   "file": "f/wang-en.bin",
+   "nama": "Money-Pack-EN.pdf",
+   "kb": 513
+  },
+  {
+   "id": "masa",
+   "ic": "🕒",
+   "ms": "Masa",
+   "en": "Time",
+   "lang": "ms",
+   "file": "f/masa-ms.bin",
+   "nama": "Pek-Masa-BM.pdf",
+   "kb": 911
+  },
+  {
+   "id": "masa",
+   "ic": "🕒",
+   "ms": "Masa",
+   "en": "Time",
+   "lang": "en",
+   "file": "f/masa-en.bin",
+   "nama": "Time-Pack-EN.pdf",
+   "kb": 915
+  },
+  {
+   "id": "warna",
+   "ic": "🎨",
+   "ms": "Warna & Bentuk",
+   "en": "Colours & Shapes",
+   "lang": "ms",
+   "file": "f/warna-ms.bin",
+   "nama": "Pek-Warna-Bentuk-BM.pdf",
+   "kb": 504
+  },
+  {
+   "id": "warna",
+   "ic": "🎨",
+   "ms": "Warna & Bentuk",
+   "en": "Colours & Shapes",
+   "lang": "en",
+   "file": "f/warna-en.bin",
+   "nama": "Colours-Shapes-Pack-EN.pdf",
+   "kb": 513
+  },
+  {
+   "id": "kedudukan",
+   "ic": "📦",
+   "ms": "Kedudukan & Bentuk 3D",
+   "en": "Position & 3D Shapes",
+   "lang": "ms",
+   "file": "f/kedudukan-ms.bin",
+   "nama": "Pek-Kedudukan-Bentuk-3D-BM.pdf",
+   "kb": 475
+  },
+  {
+   "id": "kedudukan",
+   "ic": "📦",
+   "ms": "Kedudukan & Bentuk 3D",
+   "en": "Position & 3D Shapes",
+   "lang": "en",
+   "file": "f/kedudukan-en.bin",
+   "nama": "Position-3D-Shapes-Pack-EN.pdf",
+   "kb": 488
+  },
+  {
+   "id": "sains",
+   "ic": "🔬",
+   "ms": "Sains Awal",
+   "en": "Early Science",
+   "lang": "ms",
+   "file": "f/sains-ms.bin",
+   "nama": "Pek-Sains-Awal-BM.pdf",
+   "kb": 839
+  },
+  {
+   "id": "sains",
+   "ic": "🔬",
+   "ms": "Sains Awal",
+   "en": "Early Science",
+   "lang": "en",
+   "file": "f/sains-en.bin",
+   "nama": "Early-Science-Pack-EN.pdf",
+   "kb": 840
+  },
+  {
+   "id": "emosi",
+   "ic": "😊",
+   "ms": "Emosi & Keselamatan",
+   "en": "Feelings & Safety",
+   "lang": "ms",
+   "file": "f/emosi-ms.bin",
+   "nama": "Pek-Emosi-Keselamatan-BM.pdf",
+   "kb": 848
+  },
+  {
+   "id": "emosi",
+   "ic": "😊",
+   "ms": "Emosi & Keselamatan",
+   "en": "Feelings & Safety",
+   "lang": "en",
+   "file": "f/emosi-en.bin",
+   "nama": "Feelings-Safety-Pack-EN.pdf",
+   "kb": 850
+  },
+  {
+   "id": "komuniti",
+   "ic": "🏘️",
+   "ms": "Keluarga & Komuniti",
+   "en": "Family & Community",
+   "lang": "ms",
+   "file": "f/komuniti-ms.bin",
+   "nama": "Pek-Keluarga-Komuniti-BM.pdf",
+   "kb": 859
+  },
+  {
+   "id": "komuniti",
+   "ic": "🏘️",
+   "ms": "Keluarga & Komuniti",
+   "en": "Family & Community",
+   "lang": "en",
+   "file": "f/komuniti-en.bin",
+   "nama": "Family-Community-Pack-EN.pdf",
+   "kb": 864
+  }
+ ]
+}

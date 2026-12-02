@@ -4,57 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2f9bdc">
+<meta name="description" content="Beli akses app Kelas Cikgu Tom: Pakej Prasekolah, Pakej Tahun 1 atau Combo SiapSedia. Akses 1 tahun, bayar melalui ToyyibPay.">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
-<title>Pek Lembaran Kerja</title>
-<meta name="description" content="17 pek lembaran kerja PDF persediaan Tahun 1 untuk anak 4–6 tahun, oleh Kelas Cikgu Tom: huruf, nombor, suku kata, membaca, matematik, sains, emosi & komuniti. Cetak sendiri di rumah.">
+<title>Beli Akses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/tema.css">
 <script src="../shared/siapsedia.js"></script>
 <style>
-/* Halaman jualan pek lembaran kerja PDF (untuk ibu bapa/guru), dipaut dari Halaman Ibu Bapa.
-   Pilih pakej ATAU pek satu-satu → jumlah dikira → bayar DuitNow QR → hantar slip di WhatsApp (selepas pagar ibu bapa).
-   Tiada bayaran/penjejakan dalam laman. Harga & senarai pek: tetapan di atas skrip. */
-main{max-width:860px;margin:0 auto;padding:8px max(4vw,16px) 40px}
-.card{background:var(--paper);color:var(--paperInk);border-radius:26px;padding:18px;box-shadow:0 6px 0 var(--band);margin-bottom:18px}
-.card h2{font:800 clamp(24px,5vw,32px)/1.1 "Baloo 2",sans-serif;margin:0 0 6px}
-.card h3{font:800 23px "Baloo 2",sans-serif;margin:0 0 4px}
-.sub{margin:0 0 12px;font-weight:700;color:#55667d}
-.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.vers button,.bundle,.pk .sel{border:3px solid #c9d6e5;background:#fff;color:var(--paperInk);border-radius:16px;cursor:pointer;font:800 16px/1.15 "Baloo 2",sans-serif}
-.vers button{min-height:56px;padding:6px 4px}.vers small{display:block;font:700 13px Nunito,sans-serif;color:#55667d}
-.vers button[aria-pressed=true],.bundle[aria-pressed=true],.pk .sel[aria-pressed=true]{border-color:var(--leaf);background:#e6f8ee}
-.bundles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
-.bundle{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;padding:12px 14px;min-height:64px}
-.bundle .ic{font-size:30px;grid-row:span 2}.bundle b{font-size:19px}.bundle small{font:700 13px Nunito,sans-serif;color:#55667d;grid-column:2}
-.bundle .pr{grid-row:span 2;text-align:right;font-size:20px;color:var(--tomato)}.bundle .pr em{display:block;font:800 12px Nunito,sans-serif;color:#1b7d47;font-style:normal}
-.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:12px}
-.pk{border:2px solid #e3eaf2;border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:6px;background:#fff}
-.pk img{width:100%;height:auto;aspect-ratio:794/1123;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #e3eaf2;background:#fff}
-.pk b{font:800 16px/1.15 "Baloo 2",sans-serif}.pk small{font:700 12px Nunito,sans-serif;color:#55667d}
-.pk .sel{min-height:48px;margin-top:auto;font-size:15px}
-.sum{background:#fff7dc;border-radius:18px;padding:12px 14px;font-weight:700}
-.sum ul{margin:6px 0;padding-left:20px}.sum .tot{display:flex;justify-content:space-between;align-items:baseline;font:800 22px "Baloo 2",sans-serif;margin-top:6px}
-.sum .tot b{color:var(--tomato);font-size:30px}.sum .none{margin:0;color:#55667d}
-.hint{margin:8px 0 0;font-size:14px;font-weight:800;color:#1b7d47}
-.pay{margin-top:16px;border-top:3px dashed #d6e0ea;padding-top:14px}
-.pay ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
-.pay li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;font-weight:700}
-.pay .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#2f9bdc;color:#fff;font:800 18px "Baloo 2",sans-serif}
-.qr{display:block;width:min(100%,230px);height:auto;margin:8px 0 6px;border-radius:14px;box-shadow:0 4px 14px rgba(20,38,59,.18)}
-.save{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 16px;border-radius:14px;background:#e8eef5;color:var(--paperInk);font:800 16px "Baloo 2",sans-serif;text-decoration:none}
-.amt{display:inline-block;margin-top:4px;background:var(--sun);border-radius:10px;padding:2px 10px;font:800 22px "Baloo 2",sans-serif}
-.buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:16px;border:0;border-radius:18px;background:#25a85f;color:#fff;font:800 21px "Baloo 2",sans-serif;box-shadow:0 5px 0 #1b7d47;cursor:pointer}
-.buy:disabled{background:#b9c6d3;box-shadow:none;cursor:default}
-.ask{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padding:4px 2px;border:0;background:none;color:#1f6fa8;font:800 16px Nunito,sans-serif;text-decoration:underline;cursor:pointer}
-.small{font-size:14px;font-weight:700;color:#55667d;margin:8px 2px 0}
-.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:700}
-.faq dt{font-weight:800;margin-top:12px}.faq dd{margin:2px 0 0;font-weight:600}
+/* Halaman beli akses app (untuk ibu bapa). TIADA harga di sini: harga hanya di ToyyibPay, supaya boleh ditukar bila-bila masa.
+   LAYOUT: lencana & cerita → 3 kad pakej → cara dapat kod → bonus PDF → soalan lazim */
+.wrap{max-width:960px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:grid;gap:16px}
+.card{background:var(--paper);color:var(--paperInk);border-radius:26px;padding:clamp(16px,3vw,24px);box-shadow:0 10px 0 var(--band),0 24px 40px rgba(0,0,0,.18)}
+.card h2,.card h3{margin:0 0 8px;font:800 clamp(21px,4vw,26px)/1.2 "Baloo 2",sans-serif}
+.card p{margin:0 0 8px;font:600 15.5px/1.55 Nunito,sans-serif}
 .umkm{display:inline-flex;align-items:center;gap:6px;background:#fff3c4;border:2px solid #ffc93c;color:#14263b;border-radius:999px;padding:6px 14px;font:800 15px "Baloo 2",sans-serif;margin:0 0 10px}
-.story p{margin:0;font-weight:600;line-height:1.55}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.pk{display:grid;gap:8px;align-content:start;border:3px solid #e3eaf2;border-radius:22px;background:#fff;color:var(--paperInk);padding:16px;position:relative}
+.pk.best{border-color:#ffc93c;box-shadow:0 0 0 4px #fff3c4}
+.pk .tag{position:absolute;top:-14px;right:14px;background:#e8553d;color:#fff;border-radius:999px;padding:3px 12px;font:800 13px "Baloo 2",sans-serif}
+.pk .ic{font-size:44px;line-height:1}
+.pk b{font:800 21px/1.15 "Baloo 2",sans-serif}
+.pk ul{margin:0;padding-left:20px;font:700 14.5px/1.5 Nunito,sans-serif;color:#33465c}
+.pk .dur{font:800 14px Nunito,sans-serif;color:#1b7d47}
+.pk button{min-height:56px;border:0;border-radius:16px;background:#25a85f;color:#fff;font:800 18px "Baloo 2",sans-serif;cursor:pointer;margin-top:4px}
 .note{font-size:13px;opacity:.85;margin:6px 2px 0}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start;font:700 15.5px/1.45 Nunito,sans-serif}
+.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:#fff3c4;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif}
+.samples{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:8px}
+.samples img{width:100%;height:auto;border-radius:10px;border:1px solid #e3eaf2;background:#fff}
+dl.faq{margin:0;display:grid;gap:10px}dl.faq dt{font:800 16px "Baloo 2",sans-serif}dl.faq dd{margin:0;font:600 15px/1.5 Nunito,sans-serif;color:#33465c}
 dialog{border:0;border-radius:24px;padding:22px;max-width:min(92vw,380px);background:var(--paper);color:var(--paperInk)}
 dialog::backdrop{background:rgba(10,25,45,.55)}
 dialog h3{margin:0 0 6px;font:800 22px "Baloo 2",sans-serif}dialog p{margin:6px 0 12px;font-weight:700}
@@ -62,169 +44,80 @@ dialog input{width:100%;min-height:56px;font:800 28px "Baloo 2",sans-serif;text-
 .dbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .dbtns button{min-height:52px;border:0;border-radius:14px;font:800 17px "Baloo 2",sans-serif;cursor:pointer}
 #gNo{background:#e8eef5;color:var(--paperInk)}#gYes{background:#25a85f;color:#fff}
-body.locked main{visibility:hidden}
-.gerr{color:#b4361c;min-height:22px;margin:8px 0 0}
-button:focus-visible,.save:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-@media (max-width:340px){.vers{grid-template-columns:1fr}}
+.gerr{color:#b4361c;min-height:22px;margin:8px 0 0;font-weight:800}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 </style>
 </head>
-<body class="locked">
+<body>
 <header class="top">
-  <div class="brand"><a class="home" id="home" href="../index.html">🏠</a><h1 id="title">Pek Lembaran Kerja</h1></div>
+  <div class="brand"><a class="home" id="home" href="../index.html">🏠</a><h1 id="title">Beli Akses</h1></div>
   <div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div>
 </header>
-<main>
-  <section class="card"><span class="umkm" id="badge"></span><h2 id="heroT"></h2><p class="sub" id="heroS"></p>
-    <h3 id="verT"></h3><div class="vers" role="group" id="vers"><button data-v="ms"></button><button data-v="en"></button><button data-v="both"></button></div></section>
-
-  <section class="card"><h3 id="bunT"></h3><p class="sub" id="bunS"></p><div class="bundles" id="bundles"></div></section>
-
-  <section class="card"><h3 id="pkT"></h3><p class="sub" id="pkS"></p><div class="packs" id="packs"></div></section>
-
-  <section class="card" id="checkout">
-    <h3 id="cartT"></h3>
-    <div class="sum" id="sum" aria-live="polite"></div>
-    <div class="pay">
-      <h3 id="payT"></h3>
-      <ol>
-        <li><span class="n">1</span><div><span id="p1"></span>
-          <img class="qr" id="qr" src="img/duitnow-qr.png" width="448" height="500" alt="">
-          <a class="save" id="save" href="img/duitnow-qr.png" download="QR-Kelas-Cikgu-Tom.png"></a>
-          <p class="small" id="p1n"></p></div></li>
-        <li><span class="n">2</span><div><span id="p2"></span><br><span class="amt" id="amt"></span></div></li>
-        <li><span class="n">3</span><div><span id="p3"></span></div></li>
-      </ol>
-      <button class="buy" id="buy"></button>
-      <p class="small" id="buyNote"></p>
-      <button class="ask" id="ask"></button>
-    </div>
-  </section>
-
-  <section class="card story"><h3 id="stT"></h3><p id="st"></p></section>
-  <section class="card"><h3 id="inT"></h3><ul class="ticks" id="inL"></ul></section>
-  <section class="card"><h3 id="faqT"></h3><dl class="faq" id="faqL"></dl></section>
-  <p class="note" id="note"></p>
-</main>
-
+<div class="wrap">
+  <section class="card"><span class="umkm" id="badge"></span><h2 id="heroT"></h2><p id="heroS"></p></section>
+  <section class="packs" id="packs"></section>
+  <p class="note" id="priceNote"></p>
+  <section class="card"><h3 id="howT"></h3><ol class="steps" id="how"></ol></section>
+  <section class="card"><h3 id="bonusT"></h3><p id="bonusP"></p><div class="samples" id="samples"></div></section>
+  <section class="card"><h3 id="stT"></h3><p id="st"></p></section>
+  <section class="card"><h3 id="faqT"></h3><dl class="faq" id="faq"></dl></section>
+</div>
 <dialog id="gate" aria-labelledby="gT">
   <h3 id="gT"></h3><p id="gQ"></p>
   <input id="gA" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3">
   <p class="gerr" id="gErr" role="alert"></p>
   <div class="dbtns"><button id="gNo"></button><button id="gYes"></button></div>
 </dialog>
-
 <script>
 {
-/* ===== Tetapan jualan — tukar di sini sahaja ===== */
-const WA="601111154546";                       // nombor WhatsApp penjual (tanpa +)
-const ONE=[490,890];                            // harga satu pek dalam sen: [satu bahasa, BM + English]
-const PACKS=[ // [id, emoji, nama BM, nama EN, muka surat]
-  ["garisan","✏️","Garisan Asas","Warm-up Lines",15],["huruf","🔤","Surih Huruf A–Z","Letter Tracing A–Z",28],["nombor","🔢","Surih Nombor 0–20","Number Tracing 0–20",23],
-  ["vokal","🅰️","Huruf Vokal","Vowels",11],["sukukata","🧩","Suku Kata","Syllables",12],["baca","📖","Baca & Eja Perkataan","Read & Spell Words",11],["ayat","📝","Baca Ayat","Read Sentences",11],
-  ["kira","🧮","Kira & Padan 1–20","Count & Match 1–20",11],["tambah","➕","Tambah & Tolak","Add & Take Away",8],["corak","⚖️","Banding, Corak & Susun","Compare, Patterns & Order",10],
-  ["wang","💰","Wang","Money",8],["masa","🕒","Masa","Time",9],["warna","🎨","Warna & Bentuk","Colours & Shapes",7],["kedudukan","📦","Kedudukan & Bentuk 3D","Position & 3D Shapes",7],
-  ["sains","🔬","Sains Awal","Early Science",10],["emosi","😊","Emosi & Keselamatan","Feelings & Safety",9],["komuniti","🏘️","Keluarga & Komuniti","Family & Community",10]
-];
-const BUNDLES=[ // [id, emoji, nama BM, nama EN, pek, harga sen [satu bahasa, BM + English]]
-  ["pra","✏️","Pakej Pra-Tulisan","Pre-Writing Bundle",["garisan","huruf","nombor"],[1290,2290]],
-  ["bahasa","📖","Pakej Bahasa","Language Bundle",["vokal","sukukata","baca","ayat"],[1690,2990]],
-  ["mat","🔢","Pakej Matematik","Maths Bundle",["kira","tambah","corak","wang","masa","warna","kedudukan"],[2790,4890]],
-  ["diri","🌱","Pakej Diri & Dunia","Me & My World Bundle",["sains","emosi","komuniti"],[1190,2090]],
-  ["lengkap","🎒","Pakej Lengkap Prasekolah","Complete Preschool Bundle",PACKS.map(p=>p[0]),[4990,8990]]
-];
-// (pakej mesti lebih murah daripada jumlah pek satu-satu — disemak semasa ujian)
-const rm=s=>"RM"+(s/100).toFixed(2);
-
+/* ===== TETAPAN JUALAN =====
+   Pautan bil ToyyibPay setiap pakej (dari akaun ToyyibPay Cikgu). Harga ditetapkan di ToyyibPay sahaja.
+   Jika pautan kosong, butang membuka WhatsApp dengan mesej pesanan. */
+const TOYYIB={P:"",T:"",C:""};
+const WA="601111154546";
+const PK=[
+  ["P","🧸",{ms:"Pakej Prasekolah",en:"Preschool Pack"},{ms:["Semua modul Prasekolah (bahasa, matematik, diri & dunia, Jawi)","Jom Baca: siri membaca fonik","17 pek Lembaran PDF (BM & English)"],en:["All Preschool modules (language, maths, me & my world, Jawi)","Jom Baca phonics reading series","17 printable PDF packs (BM & English)"]}],
+  ["T","🎒",{ms:"Pakej Tahun 1",en:"Year 1 Pack"},{ms:["8 subjek Tahun 1 ikut KP2027","54 topik kuiz, Matematik tanpa had soalan","BM, English, Matematik, Alam dan Manusia, Moral, PI, Bahasa Arab, PJ"],en:["8 Year 1 subjects following KP2027","54 quiz topics, unlimited Maths questions","BM, English, Maths, Alam dan Manusia, Moral, PI, Arabic, PE"]}],
+  ["C","⭐",{ms:"Combo SiapSedia",en:"SiapSedia Combo"},{ms:["Semua dalam Pakej Prasekolah","Semua dalam Pakej Tahun 1","Paling berbaloi untuk anak 4–7 tahun"],en:["Everything in the Preschool Pack","Everything in the Year 1 Pack","Best value for ages 4–7"]}]];
 const TX={
-  ms:{title:"Pek Lembaran Kerja",badge:"🤝 Produk usahawan Melayu tempatan",stT:"👋 Tentang Cikgu Tom",st:"Assalamualaikum. Saya <b>Cikgu Tom</b>, seorang guru Melayu di Malaysia. Saya membina Kelas Cikgu Tom sendiri untuk membantu anak-anak kita bersedia ke Tahun 1, termasuk Jawi dan doa harian. Setiap pembelian menyokong usahawan kecil tempatan dan membantu saya terus menambah modul percuma. Terima kasih kerana menyokong. 🙏",heroT:"Lembaran kerja PDF, cetak sendiri 🖨️",heroS:"17 pek persediaan Tahun 1 untuk anak 4–6 tahun · huruf, nombor, membaca, matematik, sains & sahsiah · Kelas Cikgu Tom",
-    verT:"1. Pilih bahasa",vers:{ms:["BM","Bahasa Melayu"],en:["English","Bahasa Inggeris"],both:["Kedua-dua","BM + English"]},
-    bunT:"2. Pakej (lebih jimat) 🎁",bunS:"Pilih satu pakej, atau pek satu-satu di bawah.",save:s=>`Jimat ${rm(s)}`,packsN:n=>`${n} pek`,
-    pkT:"Pek satu-satu 📄",pkS:p=>`${rm(p)} setiap pek. Tekan untuk pilih beberapa pek.`,pages:n=>`${n} muka surat`,pick:"➕ Pilih",picked:"✔ Dipilih",
-    alt:n=>`Contoh lembaran: ${n}`,cartT:"🛒 Pilihan anda",none:"Belum ada pek dipilih. Pilih pakej atau pek di atas.",total:"Jumlah",
-    hintAll:"💡 Pakej Lengkap (semua 17 pek) lebih murah daripada pilihan anda.",verL:"Versi",verN:{ms:"BM",en:"English",both:"BM + English"},
-    payT:"💳 Cara bayar",p1:"Imbas QR DuitNow ini dengan app bank atau e-dompet anda.",qrAlt:"Kod QR DuitNow untuk bayaran kepada Kelas Cikgu Tom",saveQ:"📥 Simpan QR",
-    p1n:"Buka laman ini di telefon? Simpan QR, kemudian pilih \"imbas dari galeri\" dalam app bank anda.",
-    p2:"Masukkan jumlah yang tepat:",p3:"Tekan butang hijau dan lampirkan slip bayaran dalam WhatsApp.",
-    buy:"📤 Hantar slip di WhatsApp",buyOff:"Pilih pek dahulu",buyNote:"PDF dihantar dalam WhatsApp sebaik sahaja bayaran disemak. Nama penerima dipaparkan dalam app bank anda semasa membayar.",
-    askBtn:"💬 Ada soalan? Tanya Cikgu Tom dahulu",
-    msg:(items,v,t)=>`Salam Cikgu Tom, saya dah bayar ${t} untuk:\n${items.map(x=>"• "+x).join("\n")}\nVersi: ${v}\nSlip bayaran saya lampirkan.`,
-    askMsg:"Salam Cikgu Tom, saya ada soalan tentang pek lembaran kerja.",
-    inT:"📦 Setiap pek ada",inL:["✅ Lembaran sedia cetak saiz A4 (PDF)","✅ Kulit dengan tip untuk ibu bapa","✅ Ruang Nama & Tarikh di setiap lembaran","✅ Sijil Tahniah bila siap","✅ Kandungan sama dengan aplikasi Kelas Cikgu Tom","🎁 Bonus: aplikasi belajar PERCUMA"],
-    faqT:"❓ Soalan lazim",faq:[["Perlu cetak berapa kali?","Seberapa banyak yang anda mahu untuk anak-anak dalam rumah anda."],["Sesuai untuk umur berapa?","4–6 tahun (prasekolah), sebagai persediaan Tahun 1. Mula dengan Pakej Pra-Tulisan untuk anak 4 tahun."],["Boleh guna di kelas/tadika?","Boleh. Mesej Cikgu Tom untuk lesen kelas."],["Bila PDF sampai?","Selepas bayaran disemak, PDF dihantar dalam WhatsApp yang sama."]],
-    note:"Laman ini tidak menyimpan atau menghantar sebarang maklumat. Bayaran berlaku dalam app bank anda, dan PDF dihantar dalam WhatsApp.",
-    gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Untuk membuka WhatsApp, jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Buka WhatsApp",lockQ:(a,b)=>`Halaman ini untuk ibu bapa. Jawab: berapa ${a} + ${b}?`,lockNo:"Kembali",lockYes:"Buka",gErr:"Jawapan salah. Cuba lagi.",aHome:"Menu utama",aLang:"Bahasa",aVer:"Bahasa pek"},
-  en:{title:"Worksheet Packs",badge:"🤝 Made by a local Malay entrepreneur",stT:"👋 About Cikgu Tom",st:"Assalamualaikum! I'm <b>Cikgu Tom</b>, a Malay teacher in Malaysia. I built Kelas Cikgu Tom myself to help our children get ready for Year 1, including Jawi and daily du'a. Every purchase supports a small local business and helps me keep adding free modules. Thank you for your support! 🙏",heroT:"Printable PDF worksheets 🖨️",heroS:"17 getting-ready-for-Year-1 packs for ages 4–6 · letters, numbers, reading, maths, science & values · Kelas Cikgu Tom",
-    verT:"1. Choose a language",vers:{ms:["BM","Malay"],en:["English","English"],both:["Both","BM + English"]},
-    bunT:"2. Bundles (best value) 🎁",bunS:"Choose one bundle, or single packs below.",save:s=>`Save ${rm(s)}`,packsN:n=>`${n} packs`,
-    pkT:"Single packs 📄",pkS:p=>`${rm(p)} per pack. Tap to choose several packs.`,pages:n=>`${n} pages`,pick:"➕ Choose",picked:"✔ Chosen",
-    alt:n=>`Sample sheet: ${n}`,cartT:"🛒 Your choice",none:"No packs chosen yet. Choose a bundle or packs above.",total:"Total",
-    hintAll:"💡 The Complete Bundle (all 17 packs) costs less than your choice.",verL:"Version",verN:{ms:"BM",en:"English",both:"BM + English"},
-    payT:"💳 How to pay",p1:"Scan this DuitNow QR with your banking or e-wallet app.",qrAlt:"DuitNow QR code for payment to Kelas Cikgu Tom",saveQ:"📥 Save QR",
-    p1n:"Viewing on your phone? Save the QR, then choose \"scan from gallery\" in your banking app.",
-    p2:"Enter the exact amount:",p3:"Tap the green button and attach your payment slip in WhatsApp.",
-    buy:"📤 Send slip on WhatsApp",buyOff:"Choose a pack first",buyNote:"The PDF is sent in WhatsApp as soon as the payment is checked. Your banking app shows the recipient's name when you pay.",
-    askBtn:"💬 Questions? Ask Cikgu Tom first",
-    msg:(items,v,t)=>`Hi Cikgu Tom, I have paid ${t} for:\n${items.map(x=>"• "+x).join("\n")}\nVersion: ${v}\nMy payment slip is attached.`,
-    askMsg:"Hi Cikgu Tom, I have a question about the worksheet packs.",
-    inT:"📦 Every pack has",inL:["✅ Print-ready A4 worksheets (PDF)","✅ A cover with tips for parents","✅ Name & Date lines on every sheet","✅ A Certificate of Achievement","✅ The same content as the Kelas Cikgu Tom app","🎁 Bonus: the FREE learning app"],
-    faqT:"❓ FAQ",faq:[["How many times can I print?","As often as you like for the children in your home."],["What age is it for?","4–6 years (preschool), to get ready for Year 1. Start with the Pre-Writing Bundle for 4-year-olds."],["Can I use it in a class/kindergarten?","Yes. Message Cikgu Tom for a classroom licence."],["When do I get the PDF?","Once the payment is checked, the PDF is sent in the same WhatsApp chat."]],
-    note:"This page does not store or send any information. Payment happens in your banking app and the PDF is sent in WhatsApp.",
-    gT:"For parents only",gQ:(a,b)=>`To open WhatsApp, answer: what is ${a} + ${b}?`,gNo:"Cancel",gYes:"Open WhatsApp",lockQ:(a,b)=>`This page is for parents. Answer: what is ${a} + ${b}?`,lockNo:"Go back",lockYes:"Open",gErr:"Wrong answer. Try again.",aHome:"Home",aLang:"Language",aVer:"Pack language"}
+  ms:{title:"Beli Akses",badge:"🤝 Produk usahawan Melayu tempatan",heroT:"Buka app Kelas Cikgu Tom 🔑",heroS:"Pilih pakej, bayar dengan selamat melalui ToyyibPay (FPX), dan terima kod akses. Akses 1 tahun untuk peranti keluarga anda.",
+    dur:"✅ Akses 1 tahun",buy:"Beli di ToyyibPay",best:"Paling berbaloi",priceNote:"Harga terkini dipaparkan di halaman pembayaran ToyyibPay.",
+    howT:"Cara dapat kod akses",how:["Pilih pakej dan bayar di ToyyibPay.","Cikgu Tom menghantar kod akses kepada anda melalui WhatsApp atau e-mel (Pakej Prasekolah & Combo turut menerima kata laluan PDF).","Buka menu utama, masukkan kod, dan mula belajar!"],
+    bonusT:"🖨️ Bonus: 17 pek Lembaran PDF",bonusP:"Termasuk dalam Pakej Prasekolah dan Combo. Buka dan cetak di rumah terus dari modul Lembaran PDF.",
+    stT:"👋 Tentang Cikgu Tom",st:"Assalamualaikum. Saya <b>Cikgu Tom</b>, seorang guru Melayu di Malaysia. Saya membina Kelas Cikgu Tom sendiri untuk membantu anak-anak kita bersedia ke Tahun 1 dan belajar di Tahun 1. Setiap pembelian menyokong usahawan kecil tempatan dan membantu saya terus menambah modul baharu. Terima kasih kerana menyokong. 🙏",
+    faqT:"Soalan lazim",faq:[["Berapa lama kod sah?","1 tahun dari bulan pembelian. Tarikh tamat dipaparkan di bawah menu utama."],["Boleh guna di beberapa telefon?","Boleh, untuk peranti keluarga anda sendiri. Masukkan kod yang sama di setiap peranti. Jangan kongsi kod dengan keluarga lain."],["Perlu akaun atau log masuk?","Tidak. Kod disemak dalam peranti sahaja; tiada maklumat anak dihantar kepada sesiapa."],["Tukar telefon atau padam data pelayar?","Masukkan semula kod yang sama."],["Selepas 1 tahun?","Beli semula pakej untuk mendapat kod baharu."]],
+    gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Untuk teruskan pembelian, jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Teruskan",gErr:"Jawapan salah. Cuba lagi.",
+    wa:p=>`Assalamualaikum Cikgu Tom, saya nak beli ${p} (akses 1 tahun).`,aHome:"Menu utama",aLang:"Bahasa"},
+  en:{title:"Buy Access",badge:"🤝 Made by a local Malay entrepreneur",heroT:"Unlock the Kelas Cikgu Tom app 🔑",heroS:"Choose a pack, pay securely via ToyyibPay (FPX), and receive an access code. 1-year access for your family's devices.",
+    dur:"✅ 1-year access",buy:"Buy on ToyyibPay",best:"Best value",priceNote:"The current price is shown on the ToyyibPay payment page.",
+    howT:"How to get your access code",how:["Choose a pack and pay on ToyyibPay.","Cikgu Tom sends your access code by WhatsApp or e-mail (Preschool & Combo also get the PDF password).","Open the main menu, enter the code, and start learning!"],
+    bonusT:"🖨️ Bonus: 17 PDF worksheet packs",bonusP:"Included in the Preschool Pack and Combo. Open and print at home straight from the PDF Worksheets module.",
+    stT:"👋 About Cikgu Tom",st:"Assalamualaikum! I'm <b>Cikgu Tom</b>, a Malay teacher in Malaysia. I built Kelas Cikgu Tom myself to help our children get ready for, and learn in, Year 1. Every purchase supports a small local business and helps me keep adding new modules. Thank you for your support! 🙏",
+    faqT:"FAQ",faq:[["How long is the code valid?","1 year from the month of purchase. The expiry date is shown at the bottom of the main menu."],["Can I use it on several phones?","Yes, on your own family's devices. Enter the same code on each device. Please do not share it with other families."],["Do I need an account or login?","No. The code is checked on the device only; no information about your child is sent to anyone."],["New phone or cleared browser data?","Just enter the same code again."],["After 1 year?","Buy the pack again to get a new code."]],
+    gT:"For parents only",gQ:(a,b)=>`To continue, answer: what is ${a} + ${b}?`,gNo:"Cancel",gYes:"Continue",gErr:"Wrong answer. Try again.",
+    wa:p=>`Assalamualaikum Cikgu Tom, I'd like to buy the ${p} (1-year access).`,aHome:"Home",aLang:"Language"}
 };
-const $=id=>document.getElementById(id);
-let lang=SiapSedia.getLang(),ver=lang,bundle=null,sel=new Set(),ans=0,mode="slip";
-const vi=()=>ver==="both"?1:0;
-const nm=p=>lang==="ms"?p[2]:p[3];
-const one=()=>ONE[vi()];
-function order(){ // [senarai nama, jumlah sen]
-  if(bundle){const b=BUNDLES.find(x=>x[0]===bundle);return [[(lang==="ms"?b[2]:b[3])],b[5][vi()]]}
-  const items=PACKS.filter(p=>sel.has(p[0]));return [items.map(nm),items.length*one()];
-}
+const $=id=>document.getElementById(id);let lang=SiapSedia.getLang(),pick=null,ans=0;
 function render(){
   const t=TX[lang];document.documentElement.lang=lang;document.title=t.title;
-  $("st").innerHTML=t.st;
-  for(const k of ["title","badge","stT","heroT","heroS","verT","bunT","bunS","pkT","cartT","payT","p1","p1n","p2","p3","inT","faqT","note"])$(k).textContent=t[k];
-  $("pkS").textContent=t.pkS(one());$("save").textContent=t.saveQ;$("qr").alt=t.qrAlt;$("buyNote").textContent=t.buyNote;$("ask").textContent=t.askBtn;
-  $("vers").setAttribute("aria-label",t.aVer);
-  for(const b of $("vers").children){const o=t.vers[b.dataset.v];b.innerHTML=`${o[0]}<small>${o[1]}</small>`;b.setAttribute("aria-pressed",b.dataset.v===ver)}
-  $("bundles").innerHTML=BUNDLES.map(b=>{const sum=b[4].length*one(),p=b[5][vi()];
-    return `<button class="bundle" data-b="${b[0]}" aria-pressed="${bundle===b[0]}"><span class="ic" aria-hidden="true">${b[1]}</span><b>${lang==="ms"?b[2]:b[3]}</b><span class="pr">${rm(p)}${sum>p?`<em>${t.save(sum-p)}</em>`:""}</span><small>${t.packsN(b[4].length)}: ${b[0]==="lengkap"?(lang==="ms"?"semua pek di bawah":"all packs below"):b[4].map(id=>nm(PACKS.find(p=>p[0]===id))).join(", ")}</small></button>`}).join("");
-  const img=ver==="en"?"en":ver==="ms"?"ms":lang;
-  $("packs").innerHTML=PACKS.map(p=>{const on=sel.has(p[0]);return `<div class="pk"><img src="img/${p[0]}-${img}.jpg" width="492" height="696" loading="lazy" alt="${t.alt(nm(p))}">
-    <b>${p[1]} ${nm(p)}</b><small>${t.pages(p[4])} · ${rm(one())}</small><button class="sel" data-p="${p[0]}" aria-pressed="${on}">${on?t.picked:t.pick}</button></div>`}).join("");
-  const [items,total]=order();
-  $("sum").innerHTML=items.length?`<ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul><div>${t.verL}: ${t.verN[ver]}</div><div class="tot"><span>${t.total}</span><b>${rm(total)}</b></div>${!bundle&&total>BUNDLES.find(b=>b[0]==="lengkap")[5][vi()]?`<p class="hint">${t.hintAll}</p>`:""}`:`<p class="none">${t.none}</p>`;
-  $("amt").textContent=items.length?rm(total):"—";
-  $("buy").disabled=!items.length;$("buy").textContent=items.length?t.buy:t.buyOff;
-  $("inL").innerHTML=t.inL.map(x=>`<li>${x}</li>`).join("");
-  $("faqL").innerHTML=t.faq.map(([q,a])=>`<dt>${q}</dt><dd>${a}</dd>`).join("");
+  for(const k of ["title","badge","heroT","heroS","priceNote","howT","bonusT","bonusP","stT","faqT"])$(k).textContent=t[k];
+  $("st").innerHTML=t.st;$("how").innerHTML=t.how.map(x=>`<li>${x}</li>`).join("");
+  $("faq").innerHTML=t.faq.map(([q,a])=>`<dt>${q}</dt><dd>${a}</dd>`).join("");
+  $("packs").innerHTML=PK.map(([id,ic,nm,li])=>`<div class="pk${id==="C"?" best":""}">${id==="C"?`<span class="tag">${t.best}</span>`:""}<div class="ic" aria-hidden="true">${ic}</div><b>${nm[lang]}</b><ul>${li[lang].map(x=>`<li>${x}</li>`).join("")}</ul><span class="dur">${t.dur}</span><button data-p="${id}">${t.buy}</button></div>`).join("");
+  const im=lang==="ms"?"ms":"en";$("samples").innerHTML=["huruf","sukukata","kira","sains","wang","emosi"].map(x=>`<img src="img/${x}-${im}.jpg" alt="" loading="lazy" width="492" height="696">`).join("");
   $("home").setAttribute("aria-label",t.aHome);$("langGrp").setAttribute("aria-label",t.aLang);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
 }
-// Pagar ibu bapa sebelum keluar ke WhatsApp
-function ask(m){mode=m;const t=TX[lang],lock=m==="masuk",a=(lock?11:5)+Math.floor(Math.random()*(lock?9:5)),b=5+Math.floor(Math.random()*5);ans=a+b;
-  $("gT").textContent=t.gT;$("gQ").textContent=lock?t.lockQ(a,b):t.gQ(a,b);$("gNo").textContent=lock?t.lockNo:t.gNo;$("gYes").textContent=lock?t.lockYes:t.gYes;
-  $("gA").value="";$("gErr").textContent="";$("gate").showModal();$("gA").focus()}
-function go(){
-  const t=TX[lang];if(+$("gA").value.trim()!==ans){$("gErr").textContent=t.gErr;$("gA").select();return}
-  $("gate").close();if(mode==="masuk"){unlock();try{sessionStorage.setItem("pek-buka","1")}catch(e){}return}
-  const [items,total]=order();
-  location.href=`https://wa.me/${WA}?text=${encodeURIComponent(mode==="slip"?t.msg(items,t.verN[ver],rm(total)):t.askMsg)}`;
-}
-$("vers").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ver=b.dataset.v;render()}});
-$("bundles").addEventListener("click",e=>{const b=e.target.closest(".bundle");if(!b)return;bundle=bundle===b.dataset.b?null:b.dataset.b;if(bundle)sel.clear();render()});
-$("packs").addEventListener("click",e=>{const b=e.target.closest(".sel");if(!b)return;const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);bundle=null;render()});
-$("buy").onclick=()=>ask("slip");$("ask").onclick=()=>ask("soalan");
-const unlock=()=>document.body.classList.remove("locked"),leave=()=>{location.href="../index.html"};
-$("gNo").onclick=()=>{if(mode==="masuk")leave();else $("gate").close()};$("gYes").onclick=go;
-$("gate").addEventListener("cancel",e=>{if(mode==="masuk"){e.preventDefault();leave()}});
-$("gA").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
-$("langMs").onclick=()=>{lang="ms";SiapSedia.setLang("ms");if(ver!=="both")ver="ms";render()};
-$("langEn").onclick=()=>{lang="en";SiapSedia.setLang("en");if(ver!=="both")ver="en";render()};
-addEventListener("pageshow",()=>{lang=SiapSedia.getLang();render()});
+// Pagar ibu bapa sebelum keluar ke ToyyibPay / WhatsApp
+function ask(p){pick=p;const t=TX[lang],a=11+Math.floor(Math.random()*9),b=5+Math.floor(Math.random()*5);ans=a+b;
+  $("gT").textContent=t.gT;$("gQ").textContent=t.gQ(a,b);$("gNo").textContent=t.gNo;$("gYes").textContent=t.gYes;$("gA").value="";$("gErr").textContent="";$("gate").showModal();$("gA").focus()}
+function go(){const t=TX[lang];if(+$("gA").value.trim()!==ans){$("gErr").textContent=t.gErr;$("gA").select();return}
+  $("gate").close();const nm=PK.find(x=>x[0]===pick)[2][lang];
+  location.href=TOYYIB[pick]||`https://wa.me/${WA}?text=${encodeURIComponent(t.wa(nm))}`}
+$("packs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)ask(b.dataset.p)});
+$("gNo").onclick=()=>$("gate").close();$("gYes").onclick=go;$("gA").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+$("langMs").onclick=()=>{lang="ms";SiapSedia.setLang("ms");render()};$("langEn").onclick=()=>{lang="en";SiapSedia.setLang("en");render()};
 render();
-let opened=false;try{opened=sessionStorage.getItem("pek-buka")==="1"}catch(e){}
-if(opened)unlock();else ask("masuk");
 }
 </script>
 </body>

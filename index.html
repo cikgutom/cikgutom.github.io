@@ -66,6 +66,17 @@ section:first-child>.cathead{margin-top:4px}
 .mod.folder .go{position:absolute;right:18px;top:50%;transform:translateY(-50%);font:800 30px "Baloo 2",sans-serif;color:#9fb0c4}
 .back{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:6px 20px;margin:0 0 6px;border-radius:999px;background:#fff;color:var(--paperInk);font:800 18px "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 .back:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+/* Skrin kunci (app berbayar): masukkan kod akses atau beli */
+.kunci{background:var(--paper);color:var(--paperInk);border-radius:28px;padding:20px;box-shadow:0 8px 0 var(--band),0 18px 30px rgba(0,0,0,.15);display:grid;gap:10px;max-width:560px}
+.kunci .big{font-size:56px;line-height:1}
+.kunci h2{margin:0;font:800 24px/1.2 "Baloo 2",sans-serif}
+.kunci p{margin:0;font:700 15px/1.45 Nunito,sans-serif;color:#55667d}
+.kunci input{min-height:56px;font:800 24px "Baloo 2",sans-serif;text-align:center;border:3px solid #c9d6e5;border-radius:14px;letter-spacing:2px;text-transform:uppercase;width:100%}
+.kunci .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kunci button,.kunci a.beli{min-height:56px;border:0;border-radius:16px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.kunci button{background:#25a85f;color:#fff}.kunci a.beli{background:#fff3c4;border:3px solid #ffc93c;color:#14263b}
+.kunci .msg{min-height:22px;font-weight:800}.kunci .msg.bad{color:#b4361c}.kunci .msg.ok{color:#1b7d47}
+.mod small.pdf{background:#e3ebf4}
 .stk li.lock{filter:grayscale(1) brightness(.6);opacity:.4}
 .stk .n{font:800 14px Nunito,sans-serif;margin-left:4px;white-space:nowrap}
 .mod .won{margin-left:6px;font-size:22px;vertical-align:middle}
@@ -100,7 +111,7 @@ dialog.ios{text-align:left}
 <main>
   <p class="hello" id="hello">Jom belajar! 👋</p>
   <div class="levels" id="levels" role="group"></div>
-  <a class="shopbar" href="pek/index.html"><span class="i" aria-hidden="true">🖨️</span><b id="shopT"></b><span class="go" aria-hidden="true">›</span><small id="shopS"></small></a>
+  <a class="shopbar" href="pek/index.html"><span class="i" aria-hidden="true">🔑</span><b id="shopT"></b><span class="go" aria-hidden="true">›</span><small id="shopS"></small></a>
   <div id="mods"></div>
   <button class="install" id="install" hidden></button>
   <a class="parents" id="parents" href="ibubapa/index.html"></a><a class="parents" id="about" href="tentang/index.html"></a>
@@ -118,12 +129,12 @@ const AUTHOR="Cikgu Tom"; // nama/gelaran pembuat yang dipaparkan di menu
 const TX={
   ms:{credit:a=>`🎒 Dibina dengan ❤️ oleh <b>${a}</b> untuk anak-anak Malaysia`,hello:"Jom belajar! 👋",soon:"🔒 Akan datang",note:"Tiada akaun diperlukan. Bintang dan pilihan bahasa disimpan dalam peranti ini sahaja. © 2026 Kelas Cikgu Tom. Hak cipta terpelihara.",aLang:"Bahasa",install:"📲 Pasang di skrin utama",iosT:"📲 Pasang di skrin utama",
     iosL:[`Tekan butang <b>Kongsi</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> di bar Safari (bawah di iPhone, atas di iPad).`,`Skrol ke bawah, tekan <b>Tambah ke Skrin Utama</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><br><small>(Add to Home Screen)</small>`,"Tekan <b>Tambah</b> (Add) di penjuru atas kanan.","Ikon 🎒 Cikgu Tom muncul di skrin utama. Tekan untuk buka seperti app!"],
-    iosTip:"Jika tiada pilihan itu, buka laman ini dalam Safari.",iosOk:"Faham 👍",beta:"🧪 Percubaan",shopT:"Ibu bapa: lembaran kerja PDF untuk dicetak",shopS:"17 pek · cetak di rumah · dari RM4.90",aLevel:"Tahap",back:"◀ Semua kategori",nMod:n=>`📂 ${n} modul`,parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Prasekolah & Tahun 1 · umur 4–7 tahun",
+    iosTip:"Jika tiada pilihan itu, buka laman ini dalam Safari.",iosOk:"Faham 👍",beta:"🧪 Percubaan",shopT:"Ibu bapa: beli atau perbaharui akses",shopS:"3 pakej · akses 1 tahun · kod dihantar selepas bayaran",aLevel:"Tahap",kunciH:lv=>`${lv} dikunci`,kunciP:"Masukkan kod akses yang diterima selepas pembelian. Kod disemak dalam peranti ini sahaja.",kunciB:"Buka",kunciBeli:"🛒 Beli akses",kunciBad:"Kod tidak sah. Semak semula huruf dan nombor.",kunciTamat:d=>`Kod ini sudah tamat pada ${d}. Sila perbaharui akses.`,kunciLain:p=>`Kod diterima (${p}), tetapi ia untuk tahap lain. Tukar tahap di atas.`,kunciOk:p=>`✅ ${p} dibuka!`,aktif:(p,d)=>`🔑 ${p} hingga ${d}`,pdfS:"📄 PDF",back:"◀ Semua kategori",nMod:n=>`📂 ${n} modul`,parents:"👪 Untuk ibu bapa",about:"ℹ️ Tentang & privasi",tagline:"Prasekolah & Tahun 1 · umur 4–7 tahun",
     stk:(c,n)=>`Pelekat ${c}: ${n}`,yayT:"🎉 Pelekat baharu!",yayP:m=>`Hebat! Kamu dapat pelekat untuk ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`Pelekat ${m}: sudah dapat`,stkLock:(m,s,n)=>`Pelekat ${m}: ${s} daripada ${n} bintang`},
   en:{credit:a=>`🎒 Made with ❤️ by <b>${a}</b> for Malaysian kids`,hello:"Let's learn! 👋",soon:"🔒 Coming soon",note:"No account needed. Stars and language choice are saved on this device only. © 2026 Kelas Cikgu Tom. All rights reserved.",aLang:"Language",install:"📲 Add to home screen",iosT:"📲 Add to home screen",
     iosL:[`Tap the <b>Share</b> button <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> in the Safari bar (bottom on iPhone, top on iPad).`,`Scroll down and tap <b>Add to Home Screen</b> <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,"Tap <b>Add</b> in the top-right corner.","The 🎒 Cikgu Tom icon appears on your home screen. Tap it to open like an app!"],
-    iosTip:"If you can't see that option, open this page in Safari.",iosOk:"Got it 👍",beta:"🧪 Trial",shopT:"Parents: printable PDF worksheets",shopS:"17 packs · print at home · from RM4.90",aLevel:"Level",back:"◀ All categories",nMod:n=>`📂 ${n} modules`,parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Preschool & Year 1 · ages 4–7",
+    iosTip:"If you can't see that option, open this page in Safari.",iosOk:"Got it 👍",beta:"🧪 Trial",shopT:"Parents: buy or renew access",shopS:"3 packs · 1-year access · code sent after payment",aLevel:"Level",kunciH:lv=>`${lv} is locked`,kunciP:"Enter the access code you received after purchase. The code is checked on this device only.",kunciB:"Unlock",kunciBeli:"🛒 Buy access",kunciBad:"Invalid code. Check the letters and numbers.",kunciTamat:d=>`This code expired on ${d}. Please renew your access.`,kunciLain:p=>`Code accepted (${p}), but it is for another level. Switch level above.`,kunciOk:p=>`✅ ${p} unlocked!`,aktif:(p,d)=>`🔑 ${p} until ${d}`,pdfS:"📄 PDF",back:"◀ All categories",nMod:n=>`📂 ${n} modules`,parents:"👪 For parents",about:"ℹ️ About & privacy",tagline:"Preschool & Year 1 · ages 4–7",
     stk:(c,n)=>`${c} stickers: ${n}`,yayT:"🎉 New sticker!",yayP:m=>`Awesome! You earned the sticker for ${m}.`,yayOk:"Yay! 🎉",
     stkGot:m=>`${m} sticker: earned`,stkLock:(m,s,n)=>`${m} sticker: ${s} of ${n} stars`}
 };
@@ -139,17 +150,26 @@ function render(){
   $("hello").textContent=t.hello;$("tagline").textContent=t.tagline;$("note").textContent=t.note;$("credit").innerHTML=t.credit(AUTHOR);$("parents").textContent=t.parents;$("shopT").textContent=t.shopT;$("shopS").textContent=t.shopS;$("about").textContent=t.about;$("install").textContent=t.install;$("langGrp").setAttribute("aria-label",t.aLang);
   $("langMs").setAttribute("aria-pressed",lang==="ms");$("langEn").setAttribute("aria-pressed",lang==="en");
   const card=m=>m.href
-    ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>⭐ ${stars(m)} / ${maxOf(m)}</small>${SiapSedia.stickerEarned(m)?`<span class="won" aria-hidden="true">${m.sticker[0]}</span>`:""}${m.beta?` <small class="beta">${t.beta}</small>`:""}</span></a></li>`
+    ?`<li><a class="mod" href="${m.href}"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b>${partsOf(m).length?`<small>⭐ ${stars(m)} / ${maxOf(m)}</small>`:`<small class="pdf">${t.pdfS}</small>`}${SiapSedia.stickerEarned(m)?`<span class="won" aria-hidden="true">${m.sticker[0]}</span>`:""}${m.beta?` <small class="beta">${t.beta}</small>`:""}</span></a></li>`
     :`<li><div class="mod soon" aria-disabled="true"><span class="ic" aria-hidden="true">${m.ic}</span><span><b>${m[lang]}</b><small>${t.soon}</small></span></div></li>`;
   // Menu ikut kategori (SiapSedia.cats): 📖 Bahasa / 🔢 Matematik / 🕌 Jawi
   // Tahap dipilih (Prasekolah / Tahun 1) — disimpan sebagai tetapan dalam peranti
+  const kh=(location.hash.match(/^#kunci-([a-z0-9]+)$/)||[])[1];if(kh&&SiapSedia.levels.some(l=>l[0]===kh))SiapSedia.writeJSON("siapsedia-tahap",kh);
   const LV=SiapSedia.levels,lvl=LV.find(l=>l[0]===SiapSedia.readJSON("siapsedia-tahap"))||LV[0];
+  // Status akses (pakej & tarikh tamat) di nota bawah
+  const fmt=d=>d.toLocaleDateString(lang==="ms"?"ms-MY":"en-GB",{day:"numeric",month:"short",year:"numeric"});
+  const akt=SiapSedia.akses.senarai().filter(x=>x.aktif);
+  $("note").textContent=t.note+(akt.length?" · "+akt.map(x=>t.aktif(SiapSedia.akses.PAKEJ[x.pakej][lang],fmt(x.tamat))).join(" · "):"");
   $("levels").setAttribute("aria-label",t.aLevel);
   $("levels").innerHTML=LV.map(l=>`<button data-lv="${l[0]}" aria-pressed="${l===lvl}">${lang==="ms"?l[1]:l[2]}</button>`).join("");
   const cats=SiapSedia.cats.filter(([c])=>lvl[3].includes(c)&&MODS.some(m=>m.cat===c));
   const section=([c,ms,en])=>{const list=MODS.filter(m=>m.cat===c);
     return `<section aria-labelledby="cat-${c}"><div class="cathead"><h2 class="cat" id="cat-${c}">${lang==="ms"?ms:en}</h2>${stickers(list,lang==="ms"?ms:en)}</div><ul class="mods">${list.map(card).join("")}</ul></section>`};
   const open=(location.hash.match(/^#f-([a-z0-9]+)$/)||[])[1],oc=cats.find(c=>c[0]===open);
+  // App berbayar: tiada akses untuk tahap ini → skrin kunci
+  if(!SiapSedia.akses.tahap(lvl[0])){$("mods").innerHTML=`<div class="kunci"><div class="big" aria-hidden="true">🔒</div><h2>${t.kunciH(lang==="ms"?lvl[1]:lvl[2])}</h2><p>${t.kunciP}</p>
+    <input id="kod" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="P2712-XXXX-XXXX" aria-label="${t.kunciP}">
+    <p class="msg" id="kodMsg" role="status"></p><div class="row"><button id="bukaKod">${t.kunciB}</button><a class="beli" href="pek/index.html">${t.kunciBeli}</a></div></div>`;return}
   if(lvl[0]!=="pra")$("mods").innerHTML=cats.map(section).join("");
   // Prasekolah: folder dibuka → butang kembali + modul dalam kategori itu
   else if(oc)$("mods").innerHTML=`<a class="back" href="#">${t.back}</a>`+section(oc);
@@ -174,6 +194,13 @@ function celebrate(){
   SiapSedia.markStickerSeen(m.id);try{d.showModal()}catch(e){}
 }
 $("yayOk").onclick=()=>{$("yay").close();celebrate()}; // jika ada lebih daripada satu pelekat baharu
+document.getElementById("mods").addEventListener("click",e=>{if(e.target.id==="bukaKod")cubaKod()});
+document.getElementById("mods").addEventListener("keydown",e=>{if(e.target.id==="kod"&&e.key==="Enter")cubaKod()});
+function cubaKod(){const t=TX[lang],r=SiapSedia.akses.buka($("kod").value),m=$("kodMsg");
+  if(!r.ok){m.className="msg bad";m.textContent=r.sebab==="tamat"?t.kunciTamat(r.r.tamat.toLocaleDateString()):t.kunciBad;return}
+  const p=SiapSedia.akses.PAKEJ[r.r.pakej],lv=SiapSedia.readJSON("siapsedia-tahap")||"pra";
+  if(!p.tahap.includes(lv)){m.className="msg ok";m.textContent=t.kunciLain(p[lang]);return}
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);render()}
 document.getElementById("levels").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SiapSedia.writeJSON("siapsedia-tahap",b.dataset.lv);if(location.hash)history.replaceState(null,"",location.pathname+location.search);render()});
 // Buka/tutup folder kategori (butang Back telefon juga berfungsi)
 addEventListener("hashchange",()=>{render();scrollTo(0,document.getElementById("levels").offsetTop-8)});
