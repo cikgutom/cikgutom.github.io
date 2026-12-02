@@ -183,7 +183,8 @@ window.SiapSedia=(()=>{
 /* ===== Akses berbayar (KP: kod pakej) =====
    Seluruh app dikunci. Pembeli (ToyyibPay) menerima kod akses mengikut pakej:
      P = Pakej Prasekolah (Prasekolah + Jom Baca + Lembaran PDF) · T = Pakej Tahun 1 · C = Combo (semua)
-   Format kod: P2712-K7MQ-X4DF → huruf pakej + tarikh tamat YYMM (akhir bulan itu) + 4 aksara rawak + 4 aksara semakan.
+   Format kod: P2612-K7MQ-X4DF → huruf pakej + YYMM (bulan kod dikeluarkan) + 4 aksara rawak + 4 aksara semakan.
+   AKSES SEUMUR HIDUP (v39): setiap kod sah kekal aktif selama-lamanya, termasuk kod lama yang dahulu bertarikh tamat 1 tahun.
    Kod disemak dalam peranti sahaja (tiada akaun, tiada pelayan) dan disimpan dalam storan pelayar.
    Penjana kod: alat/jana-kod.js (fail tempatan, JANGAN diterbitkan). GARAM mesti sama dalam kedua-dua fail. */
 (function(){
@@ -197,8 +198,7 @@ window.SiapSedia=(()=>{
     const L=k[0],yymm=k.slice(1,5),r=k.slice(5,9),c=k.slice(9);
     if(!PAKEJ[L]||!/^[0-9]{4}$/.test(yymm)||[...r+c].some(x=>!ABC.includes(x))||cek(L+yymm+r)!==c)return null;
     const y=2000+ +yymm.slice(0,2),m=+yymm.slice(2);if(m<1||m>12)return null;
-    const tamat=new Date(y,m,0,23,59,59);
-    return {kod:`${L}${yymm}-${r}-${c}`,pakej:L,tamat,aktif:Date.now()<=tamat.getTime()};
+    return {kod:`${L}${yymm}-${r}-${c}`,pakej:L,tamat:null,hayat:true,aktif:true};
   }
   const baca=()=>{const a=S.readJSON(SIMPAN);return Array.isArray(a)?a:[]};
   S.akses={

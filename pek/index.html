@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2f9bdc">
-<meta name="description" content="Beli akses app Kelas Cikgu Tom: Pakej Prasekolah, Pakej Tahun 1 atau Combo SiapSedia. Akses 1 tahun, bayar melalui ToyyibPay.">
+<meta name="description" content="Beli akses app Kelas Cikgu Tom: Pakej Prasekolah, Pakej Tahun 1 atau Combo SiapSedia. Akses seumur hidup, bayar sekali melalui ToyyibPay.">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
@@ -86,22 +86,22 @@ const PK=[
   ["T","🎒",{ms:"Pakej Tahun 1",en:"Year 1 Pack"},{ms:["8 subjek Tahun 1 ikut KP2027","54 topik kuiz, Matematik tanpa had soalan","BM, English, Matematik, Alam dan Manusia, Moral, PI, Bahasa Arab, PJ"],en:["8 Year 1 subjects following KP2027","54 quiz topics, unlimited Maths questions","BM, English, Maths, Alam dan Manusia, Moral, PI, Arabic, PE"]}],
   ["C","⭐",{ms:"Combo SiapSedia",en:"SiapSedia Combo"},{ms:["Semua modul Prasekolah + Jom Baca (fonik)","17 pek lembaran PDF untuk dimuat turun & dicetak (BM & English)","8 subjek Tahun 1 ikut KP2027","Untuk anak 4–7 tahun"],en:["All Preschool modules + Jom Baca (phonics)","17 PDF worksheet packs to download & print (BM & English)","8 Year 1 subjects following KP2027","For ages 4–7"]}]];
 const TX={
-  ms:{title:"Beli Akses",badge:"🤝 Produk usahawan Melayu tempatan",heroT:"Buka app Kelas Cikgu Tom 🔑",heroS:"Pilih pakej, bayar dengan selamat melalui ToyyibPay (FPX), dan terima kod akses. Akses 1 tahun untuk peranti keluarga anda.",
-    dur:"✅ Akses 1 tahun",buy:"Beli di ToyyibPay",best:"Paling berbaloi",promo:"Harga promosi",priceNote:"Jumlah sebenar dipaparkan di halaman pembayaran ToyyibPay.",
+  ms:{title:"Beli Akses",badge:"🤝 Produk usahawan Melayu tempatan",heroT:"Buka app Kelas Cikgu Tom 🔑",heroS:"Pilih pakej, bayar dengan selamat melalui ToyyibPay (FPX), dan terima kod akses. Bayar sekali, akses seumur hidup untuk peranti keluarga anda.",
+    dur:"✅ Akses seumur hidup",buy:"Beli di ToyyibPay",best:"Paling berbaloi",promo:"Harga promosi",priceNote:"Jumlah sebenar dipaparkan di halaman pembayaran ToyyibPay.",
     howT:"Cara dapat kod akses",how:["Pilih pakej dan bayar di ToyyibPay.","Cikgu Tom menghantar kod akses kepada anda melalui WhatsApp atau e-mel.","Buka menu utama, masukkan kod, dan mula belajar! Lembaran PDF boleh dimuat turun terus dari menu."],
     bonusT:"🖨️ Bonus: 17 pek Lembaran PDF",bonusP:"Termasuk dalam Pakej Prasekolah dan Combo. Buka dan cetak di rumah terus dari modul Lembaran PDF.",
     stT:"👋 Tentang Cikgu Tom",st:"Assalamualaikum. Saya <b>Cikgu Tom</b>, seorang guru Melayu di Malaysia. Saya membina Kelas Cikgu Tom sendiri untuk membantu anak-anak kita bersedia ke Tahun 1 dan belajar di Tahun 1. Setiap pembelian menyokong usahawan kecil tempatan dan membantu saya terus menambah modul baharu. Terima kasih kerana menyokong. 🙏",
-    faqT:"Soalan lazim",faq:[["Berapa lama kod sah?","1 tahun dari bulan pembelian. Tarikh tamat dipaparkan di bawah menu utama."],["Boleh guna di beberapa telefon?","Boleh, untuk peranti keluarga anda sendiri. Masukkan kod yang sama di setiap peranti. Jangan kongsi kod dengan keluarga lain."],["Perlu akaun atau log masuk?","Tidak. Kod disemak dalam peranti sahaja; tiada maklumat anak dihantar kepada sesiapa."],["Tukar telefon atau padam data pelayar?","Masukkan semula kod yang sama."],["Selepas 1 tahun?","Beli semula pakej untuk mendapat kod baharu."]],
+    faqT:"Soalan lazim",faq:[["Berapa lama kod sah?","Seumur hidup. Bayar sekali sahaja, tiada yuran tahunan. Kemas kini modul baharu juga percuma."],["Boleh guna di beberapa telefon?","Boleh, untuk peranti keluarga anda sendiri. Masukkan kod yang sama di setiap peranti. Jangan kongsi kod dengan keluarga lain."],["Perlu akaun atau log masuk?","Tidak. Kod disemak dalam peranti sahaja; tiada maklumat anak dihantar kepada sesiapa."],["Tukar telefon atau padam data pelayar?","Masukkan semula kod yang sama."],["Selepas 1 tahun?","Beli semula pakej untuk mendapat kod baharu."]],
     gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Untuk teruskan pembelian, jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Teruskan",gErr:"Jawapan salah. Cuba lagi.",
-    wa:p=>`Assalamualaikum Cikgu Tom, saya nak beli ${p} (akses 1 tahun).`,aHome:"Menu utama",aLang:"Bahasa"},
-  en:{title:"Buy Access",badge:"🤝 Made by a local Malay entrepreneur",heroT:"Unlock the Kelas Cikgu Tom app 🔑",heroS:"Choose a pack, pay securely via ToyyibPay (FPX), and receive an access code. 1-year access for your family's devices.",
-    dur:"✅ 1-year access",buy:"Buy on ToyyibPay",best:"Best value",promo:"Promo price",priceNote:"The final amount is shown on the ToyyibPay payment page.",
+    wa:p=>`Assalamualaikum Cikgu Tom, saya nak beli ${p} (akses seumur hidup).`,aHome:"Menu utama",aLang:"Bahasa"},
+  en:{title:"Buy Access",badge:"🤝 Made by a local Malay entrepreneur",heroT:"Unlock the Kelas Cikgu Tom app 🔑",heroS:"Choose a pack, pay securely via ToyyibPay (FPX), and receive an access code. Pay once, lifetime access for your family's devices.",
+    dur:"✅ Lifetime access",buy:"Buy on ToyyibPay",best:"Best value",promo:"Promo price",priceNote:"The final amount is shown on the ToyyibPay payment page.",
     howT:"How to get your access code",how:["Choose a pack and pay on ToyyibPay.","Cikgu Tom sends your access code by WhatsApp or e-mail.","Open the main menu, enter the code, and start learning! PDF worksheets can be downloaded straight from the menu."],
     bonusT:"🖨️ Bonus: 17 PDF worksheet packs",bonusP:"Included in the Preschool Pack and Combo. Open and print at home straight from the PDF Worksheets module.",
     stT:"👋 About Cikgu Tom",st:"Assalamualaikum! I'm <b>Cikgu Tom</b>, a Malay teacher in Malaysia. I built Kelas Cikgu Tom myself to help our children get ready for, and learn in, Year 1. Every purchase supports a small local business and helps me keep adding new modules. Thank you for your support! 🙏",
-    faqT:"FAQ",faq:[["How long is the code valid?","1 year from the month of purchase. The expiry date is shown at the bottom of the main menu."],["Can I use it on several phones?","Yes, on your own family's devices. Enter the same code on each device. Please do not share it with other families."],["Do I need an account or login?","No. The code is checked on the device only; no information about your child is sent to anyone."],["New phone or cleared browser data?","Just enter the same code again."],["After 1 year?","Buy the pack again to get a new code."]],
+    faqT:"FAQ",faq:[["How long is the code valid?","For life. Pay once, no yearly fee. New modules are included free."],["Can I use it on several phones?","Yes, on your own family's devices. Enter the same code on each device. Please do not share it with other families."],["Do I need an account or login?","No. The code is checked on the device only; no information about your child is sent to anyone."],["New phone or cleared browser data?","Just enter the same code again."],["After 1 year?","Buy the pack again to get a new code."]],
     gT:"For parents only",gQ:(a,b)=>`To continue, answer: what is ${a} + ${b}?`,gNo:"Cancel",gYes:"Continue",gErr:"Wrong answer. Try again.",
-    wa:p=>`Assalamualaikum Cikgu Tom, I'd like to buy the ${p} (1-year access).`,aHome:"Home",aLang:"Language"}
+    wa:p=>`Assalamualaikum Cikgu Tom, I'd like to buy the ${p} (lifetime access).`,aHome:"Home",aLang:"Language"}
 };
 const $=id=>document.getElementById(id);let lang=SiapSedia.getLang(),pick=null,ans=0;
 function render(){
