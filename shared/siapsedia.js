@@ -95,7 +95,7 @@ window.SiapSedia=(()=>{
     slug(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")},
     clip(lang,text){return new URL(`audio/${lang}/${this.slug(text)}`,ROOT).href},
     // Kunci kemajuan setiap modul (supaya menu utama boleh papar bintang)
-    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1",corak:"corak-susun-v1",wang:"wang-v1",masa:"masa-v1",sukujawi:"suku-kata-jawi-v1",sambungjawi:"sambung-jawi-v1",kedudukan:"kedudukan-3d-v1",sains:"sains-awal-v1",emosi:"emosi-keselamatan-v1",komuniti:"keluarga-komuniti-v1",doa:"doa-adab-v1",jombaca:"jom-baca-v1",t1bm:"t1-bm-v1",t1bi:"t1-bi-v1",t1mat:"t1-mat-v1",t1am:"t1-am-v1",t1moral:"t1-moral-v1",t1pi:"t1-pi-v1",t1ar:"t1-ar-v1",t1pj:"t1-pj-v1"},
+    keys:{huruf:"surih-abc-v1",nombor:"surih-nombor-v1",sukukata:"suku-kata-v1",hijaiyah:"surih-hijaiyah-v1",jawi:"surih-jawi-tunggal-v1",kira:"kira-padan-v1",garisan:"surih-garisan-v1",bunyi:"bunyi-awal-v1",padan:"padan-huruf-v1",warna:"warna-bentuk-v1",vokal:"vokal-v1",baca:"baca-perkataan-v1",ayat:"baca-ayat-v1",eja:"eja-perkataan-v1",tambah:"tambah-tolak-v1",nombor20:"nombor-20-v1",banding:"banding-ukur-v1",corak:"corak-susun-v1",wang:"wang-v1",masa:"masa-v1",sukujawi:"suku-kata-jawi-v1",sambungjawi:"sambung-jawi-v1",kedudukan:"kedudukan-3d-v1",sains:"sains-awal-v1",emosi:"emosi-keselamatan-v1",komuniti:"keluarga-komuniti-v1",doa:"doa-adab-v1",jombaca:"jom-baca-v1",t1bm:"t1-bm-v1",t1bi:"t1-bi-v1",t1mat:"t1-mat-v1",t1am:"t1-am-v1",t1moral:"t1-moral-v1",t1pi:"t1-pi-v1",t1ar:"t1-ar-v1",t1pj:"t1-pj-v1",gpbelon:"game-pra-belon-v1",gpmemori:"game-pra-memori-v1",gpkatak:"game-pra-katak-v1",gtbelon:"game-t1-belon-v1",gtmemori:"game-t1-memori-v1",gtkatak:"game-t1-katak-v1"},
     /* Senarai modul — SATU sumber untuk menu utama dan Halaman Ibu Bapa.
        Tambah modul baharu di sini (href kosong = "akan datang"). href relatif kepada akar laman.
        parts: kumpulan kemajuan dalam storan modul [kunci, label, max bintang].
@@ -141,12 +141,18 @@ window.SiapSedia=(()=>{
       {id:"t1pj",cat:"t1",href:"sekolah/index.html#t1-pj",ic:"🤸",ms:"Pendidikan Jasmani",en:"Physical Education",parts:[["konsep","Konsep Pergerakan",10],["lokomotor","Lokomotor & Bukan Lokomotor",10],["gimnastik","Irama & Gimnastik Asas",10],["manipulasi","Kemahiran Manipulasi",10],["rekreasi","Rekreasi & Pendidikan Luar",10],["kecergasan","Kecergasan Fizikal",10]],sticker:["🐎",15]},
       {id:"hijaiyah",cat:"jawi",href:"hijaiyah/index.html",ic:"📜",ms:"Surih Hijaiyah",en:"Trace Hijaiyah",beta:true,parts:[["N","",90]]},
       {id:"pdf",cat:"lembaran",href:"pdf/index.html",ic:"🖨️",ms:"Lembaran PDF",en:"PDF Worksheets",parts:[]},
+      {id:"gpbelon",cat:"gpra",href:"games/pra-belon/index.html",ic:"🎈",ms:"Pop Belon",en:"Balloon Pop",parts:[["R","A B C · A → a · 🍎 → 3",9]],sticker:["🐰",6]},
+      {id:"gpmemori",cat:"gpra",href:"games/pra-memori/index.html",ic:"🃏",ms:"Kad Memori",en:"Memory Cards",parts:[["R","A ↔ a · 3 ↔ 🍎 · 🐔 ↔ A",9]],sticker:["🐻",6]},
+      {id:"gpkatak",cat:"gpra",href:"games/pra-katak/index.html",ic:"🐸",ms:"Katak Lompat",en:"Frog Hop",parts:[["R","1 2 3 ? · A B C ? · 🍎 → 3",9]],sticker:["🦘",6]},
+      {id:"gtbelon",cat:"gt1",href:"games/t1-belon/index.html",ic:"🎈",ms:"Pop Belon Matematik",en:"Maths Balloon Pop",parts:[["R","➕ · ➖ · 42",9]],sticker:["🐒",6]},
+      {id:"gtmemori",cat:"gt1",href:"games/t1-memori/index.html",ic:"🃏",ms:"Kad Memori Kata",en:"Word Memory",parts:[["R","🐱 ↔ abc · BM ↔ EN · 4+3 ↔ 7",9]],sticker:["🦩",6]},
+      {id:"gtkatak",cat:"gt1",href:"games/t1-katak/index.html",ic:"🐸",ms:"Katak Lompat",en:"Frog Hop",parts:[["R","2 4 6 ? · ◀ 47 ▶ · 🐱 abc",9]],sticker:["🐯",6]},
       {id:"doa",cat:"jawi",href:"doa/index.html",ic:"🤲",ms:"Doa Harian & Adab",en:"Daily Prayers & Manners",beta:true,parts:[["D","🤲",24],["A","🙋✋",24],["R","🕌📖",24]]}
     ],
     // Kategori menu utama (ikut susunan)
     // Tahap di menu utama: [id, BM, EN, kategori yang dipapar]
-    levels:[["pra","🧸 Prasekolah","🧸 Preschool",["bahasa","mat","diri","jawi","lembaran"]],["t1","🎒 Tahun 1","🎒 Year 1",["t1"]]],
-    cats:[["t1","📚 Subjek Tahun 1","📚 Year 1 Subjects"],["bahasa","📖 Bahasa","📖 Language"],["mat","🔢 Matematik","🔢 Maths"],["diri","🌱 Diri & Dunia","🌱 Me & My World"],["jawi","🕌 Jawi & Agama","🕌 Jawi & Islam"],["lembaran","🖨️ Lembaran Kerja","🖨️ Worksheets"]],
+    levels:[["pra","🧸 Prasekolah","🧸 Preschool",["bahasa","mat","diri","jawi","gpra","lembaran"]],["t1","🎒 Tahun 1","🎒 Year 1",["t1","gt1"]]],
+    cats:[["t1","📚 Subjek Tahun 1","📚 Year 1 Subjects"],["gt1","🎮 Permainan","🎮 Games"],["bahasa","📖 Bahasa","📖 Language"],["mat","🔢 Matematik","🔢 Maths"],["diri","🌱 Diri & Dunia","🌱 Me & My World"],["jawi","🕌 Jawi & Agama","🕌 Jawi & Islam"],["gpra","🎮 Permainan","🎮 Games"],["lembaran","🖨️ Lembaran Kerja","🖨️ Worksheets"]],
     // Kumpulan kemajuan bahasa semasa untuk modul perLang ("ms" atau "ms-A" …)
     partsFor(m,lang){return m.perLang?m.parts.filter(p=>p[0]===lang||p[0].startsWith(lang+"-")):m.parts},
     // Jumlah bintang modul (semua kumpulan & bahasa) — untuk pelekat

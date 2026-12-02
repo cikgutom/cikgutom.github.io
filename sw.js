@@ -6,16 +6,17 @@
    Strategi: papar dari cache serta-merta (laju & berfungsi tanpa internet), dan kemas kini
    cache di latar belakang bila ada internet. Perubahan kelihatan pada lawatan seterusnya.
    Tiada data peribadi disimpan di sini — hanya fail laman & fon. */
-const VERSION="v36";
+const VERSION="v37";
 // Rakaman suara (folder audio/) disimpan dalam cache sendiri yang TIDAK dibuang bila VERSION naik,
 // supaya rakaman yang sudah dimuat turun kekal tanpa internet selepas laman dikemas kini.
 const CACHE="siapsedia-"+VERSION,FONTS="siapsedia-fonts",AUDIO="siapsedia-audio";
 const FILES=[
   "./","index.html","manifest.webmanifest",
   "icons/icon-192.png","icons/icon-512.png",
-  "shared/tema.css","shared/surih.css","shared/siapsedia.js","shared/surih.js","shared/huruf-arab.js","shared/kuiz.js","shared/kuiz.css","shared/kata.js","shared/kata-jawi.js","shared/kuiz-soalan.js","shared/kunci.js",
+  "shared/tema.css","shared/surih.css","shared/siapsedia.js","shared/surih.js","shared/huruf-arab.js","shared/kuiz.js","shared/kuiz.css","shared/kata.js","shared/kata-jawi.js","shared/kuiz-soalan.js","shared/kunci.js","shared/game.js","shared/game.css",
   "huruf/index.html","nombor/index.html","suku-kata/index.html","kira/index.html","garisan/index.html","ibubapa/index.html","bunyi/index.html",
-  "padan/index.html","warna/index.html","jawi/index.html","pek/index.html","tentang/index.html","vokal/index.html","baca/index.html","ayat/index.html","eja/index.html","tambah/index.html","nombor20/index.html","banding/index.html","corak/index.html","wang/index.html","masa/index.html","hijaiyah/index.html","suku-jawi/index.html","sambung-jawi/index.html","kedudukan/index.html","sains/index.html","emosi/index.html","komuniti/index.html","doa/index.html","jom-baca/index.html","pdf/index.html","pdf/senarai.json","sekolah/index.html","sekolah/t1-bm.js","sekolah/t1-bi.js","sekolah/t1-mat.js","sekolah/t1-am.js","sekolah/t1-moral.js","sekolah/t1-pi.js","sekolah/t1-ar.js","sekolah/t1-pj.js"
+  "padan/index.html","warna/index.html","jawi/index.html","pek/index.html","tentang/index.html","vokal/index.html","baca/index.html","ayat/index.html","eja/index.html","tambah/index.html","nombor20/index.html","banding/index.html","corak/index.html","wang/index.html","masa/index.html","hijaiyah/index.html","suku-jawi/index.html","sambung-jawi/index.html","kedudukan/index.html","sains/index.html","emosi/index.html","komuniti/index.html","doa/index.html","jom-baca/index.html","pdf/index.html","pdf/senarai.json","sekolah/index.html","sekolah/t1-bm.js","sekolah/t1-bi.js","sekolah/t1-mat.js","sekolah/t1-am.js","sekolah/t1-moral.js","sekolah/t1-pi.js","sekolah/t1-ar.js","sekolah/t1-pj.js",
+  "games/pra-belon/index.html","games/pra-memori/index.html","games/pra-katak/index.html","games/t1-belon/index.html","games/t1-memori/index.html","games/t1-katak/index.html"
 ];
 const isFont=u=>u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com";
 const isAudio=u=>/\/audio\//.test(u.pathname);

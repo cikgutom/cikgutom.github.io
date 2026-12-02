@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../../icons/icon-192.png">
+<title>Kad Memori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/tema.css">
+<link rel="stylesheet" href="../../shared/game.css">
+<script src="../../shared/siapsedia.js"></script>
+<script src="../../shared/game.js"></script>
+</head>
+<body>
+<script>
+{
+/* 🃏 Kad Memori (Prasekolah): A ↔ a, nombor ↔ kiraan, gambar ↔ huruf awal (ikut bahasa). */
+const G=SiapSedia.game,ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),abc=ABC.map(c=>c.toLowerCase());
+const OBJ=["🍎","🐟","🐱","🦆","🎈","🐞","🍓","🌸","🚗","🍌","🐥","⚽","🍊","⭐"];
+// Perkataan bergambar: setiap huruf awal berbeza (BM & EN dipilih berasingan, bukan terjemahan)
+const PIC={ms:[["ayam","🐔"],["bola","⚽"],["cawan","☕"],["daun","🍃"],["epal","🍎"],["gajah","🐘"],["ikan","🐟"],["jam","⌚"],["kucing","🐱"],["lembu","🐄"],["matahari","☀️"],["nanas","🍍"],["oren","🍊"],["pisang","🍌"],["rumah","🏠"],["sudu","🥄"],["telur","🥚"],["ular","🐍"],["zirafah","🦒"]],
+  en:[["apple","🍎"],["ball","⚽"],["cat","🐱"],["dog","🐶"],["egg","🥚"],["fish","🐟"],["grapes","🍇"],["house","🏠"],["ice cream","🍦"],["lion","🦁"],["moon","🌙"],["nose","👃"],["orange","🍊"],["pencil","✏️"],["queen","👸"],["rabbit","🐰"],["sun","☀️"],["tree","🌳"],["umbrella","☂️"],["van","🚐"],["watch","⌚"],["zebra","🦓"]]};
+G({id:"gpmemori",type:"memori",icon:"🃏",title:{ms:"Kad Memori",en:"Memory Cards"},rounds:[
+  {id:"U",ic:"A ↔ a",ms:"Huruf besar & kecil",en:"Big & small letters",
+   make:lang=>G.shuffle(ABC).slice(0,6).map(c=>[[c,c],[c.toLowerCase(),c]])},
+  {id:"N",ic:"3 ↔ 🍎",ms:"Nombor & kiraan",en:"Numbers & counting",
+   make:lang=>G.shuffle([1,2,3,4,5,6,7,8]).slice(0,6).map(n=>[[String(n),G.num(n,lang)],[G.pick(OBJ).repeat(n),G.num(n,lang),"","g"]])},
+  {id:"P",ic:"🐔 ↔ A",ms:"Gambar & huruf awal",en:"Picture & first letter",
+   make:lang=>G.shuffle(PIC[lang]).slice(0,6).map(([w,e])=>[[e,w],[w[0].toUpperCase(),w[0].toUpperCase()]])}
+]});
+}
+</script>
+</body>
+</html>

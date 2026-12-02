@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../../icons/icon-192.png">
+<title>Katak Lompat Tahun 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/tema.css">
+<link rel="stylesheet" href="../../shared/game.css">
+<script src="../../shared/siapsedia.js"></script>
+<script src="../../shared/game.js"></script>
+</head>
+<body>
+<script>
+{
+/* 🐸 Katak Lompat (Tahun 1): lompat 2/5/10, nombor sebelum & selepas (hingga 100), ejaan (BM/EN). */
+const G=SiapSedia.game,ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),abc=ABC.map(c=>c.toLowerCase());
+const OBJ=["🍎","🐟","🐱","🦆","🎈","🐞","🍓","🌸","🚗","🍌","🐥","⚽","🍊","⭐"];
+// Ejaan: [perkataan, emoji, 2 ejaan salah] — ditulis sendiri, ejaan salah bukan perkataan sebenar
+const EJA={ms:[["kucing","🐱","kuceng","kucin"],["sekolah","🏫","sekola","sekulah"],["ikan","🐟","ikam","ekan"],["rumah","🏠","romah","rumoh"],["bunga","🌸","bungga","bunge"],["kereta","🚗","kreta","kereto"],
+    ["pisang","🍌","pisan","pesang"],["gajah","🐘","gajeh","gaja"],["buku","📘","boku","bukuh"],["ayam","🐔","ayem","ayamm"],["telur","🥚","telor","tlur"],["payung","☂️","payong","paiyung"]],
+  en:[["cat","🐱","kat","catt"],["dog","🐶","dogg","dag"],["fish","🐟","fesh","fihs"],["book","📘","buk","bok"],["apple","🍎","aple","appel"],["house","🏠","hous","howse"],
+    ["bird","🐦","berd","brid"],["tree","🌳","tre","trea"],["ball","⚽","bal","boll"],["sun","☀️","san","sunn"],["duck","🦆","duk","dack"],["car","🚗","kar","carr"]]};
+G({id:"gtkatak",type:"katak",icon:"🐸",title:{ms:"Katak Lompat",en:"Frog Hop"},rounds:[
+  {id:"L",ic:"2 4 6 ?",ms:"Lompat 2, 5, 10",en:"Skip count 2, 5, 10",
+   make:lang=>Array.from({length:10},()=>{const st=G.pick([2,5,10]),s=st*G.rnd(0,Math.floor((100-3*st)/st)),a=s+3*st;
+     return {ask:`${s}, ${s+st}, ${s+2*st}, <b>?</b>`,say:[s,s+st,s+2*st].map(n=>G.num(n,lang)).join(", ")+(lang==="ms"?", apa seterusnya?":", what comes next?"),ans:String(a),sayA:G.num(a,lang),
+       opts:G.near(a,[a+1,a-1,a+st,a-st,a+2].filter(v=>v>=0&&v<=100))}})},
+  {id:"S",ic:"◀ 47 ▶",ms:"Sebelum & selepas",en:"Before & after",
+   make:lang=>Array.from({length:10},()=>{const n=G.rnd(2,99),af=Math.random()<.5,a=af?n+1:n-1;
+     const q=lang==="ms"?`Nombor ${af?"selepas":"sebelum"} <b>${n}</b>?`:`What comes ${af?"after":"before"} <b>${n}</b>?`;
+     const sq=lang==="ms"?`Nombor ${af?"selepas":"sebelum"} ${G.num(n,lang)}?`:`What comes ${af?"after":"before"} ${G.num(n,lang)}?`;
+     return {ask:q,say:sq,ans:String(a),sayA:G.num(a,lang),opts:G.near(a,[n,af?n-1:n+1,a+10,a-10].filter(v=>v>=1&&v<=100))}})},
+  {id:"E",ic:"🐱 abc",ms:"Ejaan",en:"Spelling",
+   make:lang=>G.shuffle(EJA[lang]).slice(0,10).map(([w,e,x,y])=>({ask:`<span class="emo">${e}</span>`,say:w,ans:w,opts:G.shuffle([w,x,y])}))}
+]});
+}
+</script>
+</body>
+</html>

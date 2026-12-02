@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../../icons/icon-192.png">
+<title>Pop Belon Matematik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/tema.css">
+<link rel="stylesheet" href="../../shared/game.css">
+<script src="../../shared/siapsedia.js"></script>
+<script src="../../shared/game.js"></script>
+</head>
+<body>
+<script>
+{
+/* 🎈 Pop Belon Matematik (Tahun 1, KP2027): tambah hingga 30, tolak dalam lingkungan 30, nombor hingga 100. */
+const G=SiapSedia.game,ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),abc=ABC.map(c=>c.toLowerCase());
+const OBJ=["🍎","🐟","🐱","🦆","🎈","🐞","🍓","🌸","🚗","🍌","🐥","⚽","🍊","⭐"];
+const nearN=(c,lo,hi)=>[-3,-2,-1,1,2,3,10,-10].map(d=>c+d).filter(v=>v>=lo&&v<=hi);
+G({id:"gtbelon",type:"belon",icon:"🎈",title:{ms:"Pop Belon Matematik",en:"Maths Balloon Pop"},rise:8.5,gap:1150,rounds:[
+  {id:"P",ic:"➕",ms:"Tambah hingga 30",en:"Add up to 30",
+   make:lang=>Array.from({length:10},()=>{const a=G.rnd(2,20),b=G.rnd(1,Math.min(10,30-a)),c=a+b;
+     return {ask:`${a} + ${b} = <b>?</b>`,say:`${G.num(a,lang)} ${lang==="ms"?"tambah":"plus"} ${G.num(b,lang)}`,ans:String(c),sayA:G.num(c,lang),pool:nearN(c,0,40)}})},
+  {id:"M",ic:"➖",ms:"Tolak dalam 30",en:"Subtract within 30",
+   make:lang=>Array.from({length:10},()=>{const a=G.rnd(5,30),b=G.rnd(1,Math.min(10,a)),c=a-b;
+     return {ask:`${a} − ${b} = <b>?</b>`,say:`${G.num(a,lang)} ${lang==="ms"?"tolak":"minus"} ${G.num(b,lang)}`,ans:String(c),sayA:G.num(c,lang),pool:nearN(c,0,30)}})},
+  {id:"N",ic:"42",ms:"Nombor hingga 100",en:"Numbers to 100",
+   make:lang=>Array.from({length:10},()=>{const n=G.rnd(11,99),r=(n%10)*10+Math.floor(n/10),p=nearN(n,1,100);if(n%10&&r!==n)p.push(r,r);
+     return {ask:`<span class="wd">${G.num(n,lang)}</span>`,say:G.num(n,lang),ans:String(n),pool:p}})}
+]});
+}
+</script>
+</body>
+</html>

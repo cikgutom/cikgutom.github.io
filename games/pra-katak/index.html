@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../../icons/icon-192.png">
+<title>Katak Lompat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/tema.css">
+<link rel="stylesheet" href="../../shared/game.css">
+<script src="../../shared/siapsedia.js"></script>
+<script src="../../shared/game.js"></script>
+</head>
+<body>
+<script>
+{
+/* 🐸 Katak Lompat (Prasekolah): nombor seterusnya, huruf seterusnya, kira objek. */
+const G=SiapSedia.game,ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),abc=ABC.map(c=>c.toLowerCase());
+const OBJ=["🍎","🐟","🐱","🦆","🎈","🐞","🍓","🌸","🚗","🍌","🐥","⚽","🍊","⭐"];
+const nums=(a,lang)=>a.map(n=>G.num(n,lang)).join(", ");
+G({id:"gpkatak",type:"katak",icon:"🐸",title:{ms:"Katak Lompat",en:"Frog Hop"},rounds:[
+  {id:"N",ic:"1 2 3 ?",ms:"Nombor seterusnya",en:"What number next?",
+   make:lang=>Array.from({length:10},()=>{const s=G.rnd(1,16),a=s+3;
+     return {ask:`${s}, ${s+1}, ${s+2}, <b>?</b>`,say:nums([s,s+1,s+2],lang)+(lang==="ms"?", apa seterusnya?":", what comes next?"),ans:String(a),sayA:G.num(a,lang),opts:G.near(a,[a-1,a+1,a+2,a-2])}})},
+  {id:"H",ic:"A B C ?",ms:"Huruf seterusnya",en:"What letter next?",
+   make:lang=>Array.from({length:10},()=>{const i=G.rnd(0,22),a=ABC[i+3];
+     return {ask:`${ABC[i]}, ${ABC[i+1]}, ${ABC[i+2]}, <b>?</b>`,say:`${ABC[i]}, ${ABC[i+1]}, ${ABC[i+2]}`,ans:a,opts:G.near(a,[ABC[i+1],ABC[i+2],ABC[i+4]].filter(Boolean))}})},
+  {id:"K",ic:"🍎 → 3",ms:"Kira objek",en:"Count objects",
+   make:lang=>G.shuffle([1,2,3,4,5,6,7,8,9,10]).map(n=>({ask:`<span class="grp">${G.pick(OBJ).repeat(n)}</span>`,say:lang==="ms"?"Ada berapa?":"How many?",ans:String(n),sayA:G.num(n,lang),opts:G.near(n,[n-1,n+1,n+2,n-2].filter(v=>v>0))}))}
+]});
+}
+</script>
+</body>
+</html>

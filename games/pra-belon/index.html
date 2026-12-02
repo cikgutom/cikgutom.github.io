@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../../icons/icon-192.png">
+<title>Pop Belon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/tema.css">
+<link rel="stylesheet" href="../../shared/game.css">
+<script src="../../shared/siapsedia.js"></script>
+<script src="../../shared/game.js"></script>
+</head>
+<body>
+<script>
+{
+/* 🎈 Pop Belon (Prasekolah): huruf besar, huruf kecil, kira objek 1–10. Kandungan ditulis sendiri. */
+const G=SiapSedia.game,ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),abc=ABC.map(c=>c.toLowerCase());
+const OBJ=["🍎","🐟","🐱","🦆","🎈","🐞","🍓","🌸","🚗","🍌","🐥","⚽","🍊","⭐"];
+G({id:"gpbelon",type:"belon",icon:"🎈",title:{ms:"Pop Belon",en:"Balloon Pop"},rise:8,gap:1150,rounds:[
+  {id:"U",ic:"A B C",ms:"Huruf besar",en:"Capital letters",
+   make:lang=>G.shuffle(ABC).slice(0,10).map(c=>({ask:`<b>${c}</b>`,say:c,ans:c,pool:ABC}))},
+  {id:"L",ic:"A → a",ms:"Huruf kecil",en:"Small letters",
+   make:lang=>G.shuffle(ABC).slice(0,10).map(c=>({ask:`<b>${c}</b> → <b>?</b>`,say:c,ans:c.toLowerCase(),pool:abc}))},
+  {id:"N",ic:"🍎 → 3",ms:"Kira 1–10",en:"Count 1–10",
+   make:lang=>G.shuffle([1,2,3,4,5,6,7,8,9,10]).map(n=>({ask:`<span class="grp">${G.pick(OBJ).repeat(n)}</span>`,say:lang==="ms"?"Ada berapa?":"How many?",ans:String(n),sayA:G.num(n,lang),pool:[1,2,3,4,5,6,7,8,9,10]}))}
+]});
+}
+</script>
+</body>
+</html>
