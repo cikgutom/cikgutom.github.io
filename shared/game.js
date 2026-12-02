@@ -6,6 +6,7 @@
      memori → 6 pasangan [[html, sebutan, bahasa?, kelas?], [html, sebutan, bahasa?, kelas?]]
      katak  → 10 soalan {ask:html, say, ans, opts:[3 pilihan], sayA?}
    Bintang terbaik (1–3) setiap pusingan disimpan dalam store.R[id] — sama format dengan parts [["R","",max]].
+   cfg.sayLang: paksa bahasa suara (contoh Jawi: sentiasa "ms"). Teks Jawi dipapar dengan fon Noto Naskh Arabic (muat dalam halaman).
    Tiada data peribadi; storan melalui SiapSedia.readJSON/writeJSON. */
 (function(){
 const S=window.SiapSedia;
@@ -41,7 +42,7 @@ function game(cfg){
   let lang=S.getLang(),ri=0,state="start",G=null;
   let store=S.readJSON(SK);if(!store||typeof store!=="object")store={};if(!store.R||typeof store.R!=="object")store.R={};
   const t=()=>TX[lang],rd=()=>R[ri];
-  const say=(text,l)=>{l=l||lang;S.speakSeq([[String(text),0,S.clip(l,String(text))]],l)};
+  const say=(text,l)=>{l=l||cfg.sayLang||lang;S.speakSeq([[String(text),0,S.clip(l,String(text))]],l)};
   const goodWord=()=>pick(t().good);
 
   document.body.insertAdjacentHTML("afterbegin",`<header class="top"><div class="brand"><a class="home" id="home" href="${cfg.home||"../../index.html"}">🏠</a><h1 id="title"></h1></div>
@@ -64,7 +65,7 @@ function game(cfg){
     const r=rd();stop();store.R[r.id]=Math.max(+store.R[r.id]||0,st);S.writeJSON(SK,store);renderRounds();renderTotal();state="end";const T=t();
     stage.innerHTML=`<div class="intro"><div class="big stars" aria-label="${st} ${T.stars}">${"⭐".repeat(st)}<span class="off">${"⭐".repeat(3-st)}</span></div><h2>${T.res[st]}</h2>
       <div class="row"><button class="gbtn" id="again">${T.again}</button>${R.length>1?`<button class="gbtn go" id="nextR">${T.next}</button>`:""}</div></div>`;
-    say(T.res[st]);
+    say(T.res[st],lang); // maklum balas ikut bahasa UI
   }
   const msg=s=>{const m=$("msg");if(m)m.textContent=s};
   const scoreMiss=m=>m<=1?3:m<=4?2:1;
@@ -109,7 +110,7 @@ function game(cfg){
 
   /* ---------- 🃏 Kad Memori ---------- */
   function startMemori(){
-    const pairs=rd().make(lang),side=(p,k)=>({k,h:p[0],s:p[1],l:p[2]||lang,c:p[3]||""});
+    const pairs=rd().make(lang),side=(p,k)=>({k,h:p[0],s:p[1],l:p[2]||cfg.sayLang||lang,c:p[3]||""});
     const cards=shuffle(pairs.flatMap((p,k)=>[side(p[0],k),side(p[1],k)]));
     G={type:"memori",cards,open:[],moves:0,found:0,n:pairs.length,lock:false};
     stage.innerHTML=`<div class="gbar"><div class="ask small">${t().how.memori}</div><span class="prog" id="prog">${t().moves(0)}</span></div>
@@ -139,8 +140,8 @@ function game(cfg){
   function moveFrog(p){const tr=$("track"),d=tr&&tr.querySelectorAll("i")[p],f=$("frog");if(!d||!f)return;f.style.left=(d.offsetLeft+d.offsetWidth/2)+"px"}
   function katakQ(){
     const q=G.qs[G.qi];G.qmiss=0;G.lock=false;$("ask").innerHTML=q.ask;$("prog").textContent=`${G.qi+1}/${G.qs.length}`;
-    const long=q.opts.some(o=>String(o).length>3);
-    $("pads").innerHTML=q.opts.map(o=>`<button class="pad${long?" txt":""}" data-v="${esc(o)}">${esc(o)}</button>`).join("");msg("");say(q.say);
+    const ar=q.opts.some(o=>/[؀-ۿݐ-ݿ]/.test(o)),long=!ar&&q.opts.some(o=>String(o).length>3);
+    $("pads").innerHTML=q.opts.map(o=>`<button class="pad${long?" txt":""}${ar?" jwp":""}" data-v="${esc(o)}">${esc(o)}</button>`).join("");msg("");say(q.say);
   }
   function jump(b){
     if(!G||G.lock)return;const q=G.qs[G.qi];

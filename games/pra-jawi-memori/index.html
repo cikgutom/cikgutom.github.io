@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f9bdc">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../../icons/icon-192.png">
+<title>Kad Memori Jawi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/tema.css">
+<link rel="stylesheet" href="../../shared/game.css">
+<script src="../../shared/siapsedia.js"></script>
+<script src="../../shared/kata-jawi.js"></script>
+<script src="../../shared/game.js"></script>
+</head>
+<body>
+<script>
+{
+/* 🧪 Percubaan: ejaan & bentuk huruf Jawi perlu disemak guru (data sama dengan modul Jawi).
+   Pengecualian Jawi: butang & arahan ikut bahasa; huruf/perkataan sentiasa Melayu dan suara sentiasa BM. */
+const G=SiapSedia.game,J=SiapSedia.jawi;
+// Huruf Jawi tunggal ikut susunan carta (sama dengan jawi/index.html): [huruf, nama]
+const HURUF=[["ا","alif"],["ب","ba"],["ت","ta"],["ث","tsa"],["ج","jim"],["ح","ha"],["خ","kho"],["چ","cha"],["د","dal"],["ذ","dzal"],["ر","ro"],["ز","zai"],["س","sin"],["ش","syin"],["ص","shod"],["ض","dhod"],["ط","tho"],["ظ","zho"],["ع","ain"],["غ","ghain"],["ڠ","nga"],["ف","fa"],["ڤ","pa"],["ق","qaf"],["ك","kaf"],["ݢ","ga"],["ل","lam"],["م","mim"],["ن","nun"],["و","wau"],["ۏ","va"],["ه","ha"],["ء","hamzah"],["ي","ya"],["ڽ","nya"]];
+const UNIK=HURUF.filter(h=>HURUF.filter(x=>x[1]===h[1]).length===1); // tanpa "ha" berganda (ح / ه)
+const MUDAH=UNIK.filter(h=>"ا ب ت ج چ د ر ز س ڠ ف ڤ ك ݢ ل م ن و ي ڽ".split(" ").includes(h[0]));
+const nama=h=>(HURUF.find(x=>x[0]===h)||[h,h])[1];
+// Huruf awal perkataan (emoji dipilih supaya papar pada peranti lama)
+const AWAL=[["ا","ayam","🐔"],["ب","buku","📘"],["ت","tikus","🐭"],["ج","jam","⏰"],["چ","cicak","🦎"],["د","dadu","🎲"],["ر","rumah","🏠"],["ز","zirafah","🦒"],["س","sudu","🥄"],["ف","filem","🎬"],["ڤ","pisang","🍌"],["ك","kucing","🐱"],["ݢ","gajah","🐘"],["ل","lembu","🐄"],["م","mata","👁️"],["ن","nanas","🍍"],["ه","harimau","🐯"],["ڽ","nyamuk","🦟"]];
+const KON=["b","t","j","d","k","l","m","n","s","p","r","g"],VOK=["a","i","u"];
+const suku=()=>G.pick(KON)+G.pick(VOK);
+const sukuPool=r=>[...VOK.map(v=>J.suku(r[0]+v)),...KON.map(c=>J.suku(c+r[1]))];
+const rumi=w=>w.replace(/-/g,"");
+const seq=(a,i)=>`<span class="seq" dir="rtl">${a.slice(i,i+3).map(x=>x[0]).join(" ")} ؟</span>`;
+const AYO={ms:"Baca perkataan ini. Gambar yang mana?"};
+G({id:"gpjmemori",type:"memori",icon:"🃏",sayLang:"ms",title:{ms:"Kad Memori Jawi",en:"Jawi Memory Cards"},rounds:[
+  {id:"H",ic:"ب ↔ ba",ms:"Huruf & nama",en:"Letter & name",
+   make:()=>G.shuffle(MUDAH).slice(0,6).map(([h,n])=>[[h,n,"","jwp"],[n,n,"","w"]])},
+  {id:"K",ic:"🥛 ↔ سوسو",ms:"Gambar & perkataan",en:"Picture & word",
+   make:()=>G.shuffle(J.kata).slice(0,6).map(([w,e])=>[[e,rumi(w)],[J.jawi(w),rumi(w),"","jwp"]])},
+  {id:"S",ic:"bu ↔ بو",ms:"Suku kata",en:"Syllables",
+   make:()=>{const s=new Set();while(s.size<6)s.add(suku());return [...s].map(r=>[[r,r,"","w"],[J.suku(r),r,"","jwp"]])}}
+]});
+}
+</script>
+</body>
+</html>

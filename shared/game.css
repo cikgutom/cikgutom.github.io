@@ -23,7 +23,7 @@
 .gbtn:focus-visible,.sayq:focus-visible,.pad:focus-visible,.mc:focus-visible,.bln:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .gbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .sayq{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:#e3f2fd;font-size:26px;cursor:pointer}
-.ask{flex:1;font:800 clamp(24px,6.5vw,36px)/1.15 "Baloo 2",sans-serif;text-align:center}
+.ask{flex:1;font:800 clamp(24px,6.5vw,36px)/1.15 "Baloo 2","Noto Naskh Arabic",sans-serif;text-align:center}
 .ask.small{font:800 16px/1.3 Nunito,sans-serif;text-align:left}
 .ask .grp{display:block;line-break:anywhere;overflow-wrap:anywhere;word-break:break-all;font-size:clamp(22px,5.6vw,30px);letter-spacing:1px;line-height:1.25}
 .ask .wd{display:block;font-size:clamp(20px,5.4vw,28px)}
@@ -31,10 +31,17 @@
 .prog{flex:none;font-weight:800;color:var(--muted);font-size:15px}
 .msg{min-height:1.5em;text-align:center;font-weight:800;font-size:18px;margin:10px 0 0}
 
+/* Jawi: fon Naskh, saiz lebih besar (huruf Arab kelihatan kecil dalam Baloo) */
+.jw{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:1.2em;line-height:1.5}
+.ask .seq{display:block;font-family:"Noto Naskh Arabic",serif;font-size:1.25em;line-height:1.5;word-spacing:.25em}
+.pad.jwp{font-size:clamp(26px,7vw,36px)}
+.mc .face.jwp{font-size:clamp(24px,7vw,34px)}
+.pad.jwp,.mc .face.jwp{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.4}
+
 /* 🎈 Belon */
 .sky{position:relative;height:clamp(320px,54vh,470px);border-radius:20px;overflow:hidden;background:linear-gradient(#bfe6ff,#eef9ff);touch-action:manipulation}
 .bln{position:absolute;bottom:-110px;width:min(72px,19%);aspect-ratio:5/6;border:0;padding:0;background:none;cursor:pointer;animation:rise linear forwards}
-.bln .bb{display:grid;place-items:center;width:100%;height:100%;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;color:#fff;font:800 clamp(24px,7vw,34px)/1 "Baloo 2",sans-serif;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12);text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.bln .bb{display:grid;place-items:center;width:100%;height:100%;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;color:#fff;font:800 clamp(24px,7vw,34px)/1 "Baloo 2","Noto Naskh Arabic",sans-serif;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12);text-shadow:0 2px 0 rgba(0,0,0,.3)}
 .bln::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:26px;background:#7f93a8}
 .c0 .bb{background:#ff6b4a}.c1 .bb{background:#2f86dc}.c2 .bb{background:#25a862}.c3 .bb{background:#9b51e0}.c4 .bb{background:#e8559f}.c5 .bb{background:#e8930c}
 @keyframes rise{to{transform:translateY(calc(-1 * var(--h,500px)))}}
@@ -49,7 +56,7 @@
 /* 🃏 Memori */
 .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media(min-width:560px){.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.mc{min-height:84px;aspect-ratio:1;border:0;border-radius:16px;background:linear-gradient(135deg,#3d8be0,#2a6fc4);color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18);padding:4px;font:800 clamp(22px,7vw,34px)/1.1 "Baloo 2",sans-serif;display:grid;place-items:center}
+.mc{min-height:84px;aspect-ratio:1;border:0;border-radius:16px;background:linear-gradient(135deg,#3d8be0,#2a6fc4);color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18);padding:4px;font:800 clamp(22px,7vw,34px)/1.1 "Baloo 2","Noto Naskh Arabic",sans-serif;display:grid;place-items:center}
 .mc .face{display:none}
 .mc .back{font-size:30px;opacity:.9}
 .mc.up,.mc.done{background:#fff;color:var(--paperInk);box-shadow:inset 0 0 0 3px #dbe5f0,0 5px 0 rgba(0,0,0,.12)}
@@ -69,7 +76,7 @@
 .frog.hop{animation:hop .45s ease-out}
 @keyframes hop{50%{transform:translate(-50%,-110%)}}
 .pads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pad{min-height:96px;border:0;border-radius:50%/46%;background:radial-gradient(circle at 35% 30%,#7be6a4,#2fbf71);color:#0b3a1f;font:800 clamp(24px,7vw,36px)/1.05 "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 6px 0 #1b7d47;padding:6px}
+.pad{min-height:96px;border:0;border-radius:50%/46%;background:radial-gradient(circle at 35% 30%,#7be6a4,#2fbf71);color:#0b3a1f;font:800 clamp(24px,7vw,36px)/1.05 "Baloo 2","Noto Naskh Arabic",sans-serif;cursor:pointer;box-shadow:0 6px 0 #1b7d47;padding:6px}
 .pad.txt{font-size:clamp(16px,4.6vw,23px);overflow-wrap:anywhere}
 .pad.ok{background:var(--sun);box-shadow:0 6px 0 var(--sunDk)}
 .pad.hint{box-shadow:0 0 0 5px var(--sun),0 6px 0 #1b7d47;animation:pulse 1s infinite}
