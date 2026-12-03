@@ -6,7 +6,7 @@
    Strategi: papar dari cache serta-merta (laju & berfungsi tanpa internet), dan kemas kini
    cache di latar belakang bila ada internet. Perubahan kelihatan pada lawatan seterusnya.
    Tiada data peribadi disimpan di sini — hanya fail laman & fon. */
-const VERSION="v39";
+const VERSION="v40";
 // Rakaman suara (folder audio/) disimpan dalam cache sendiri yang TIDAK dibuang bila VERSION naik,
 // supaya rakaman yang sudah dimuat turun kekal tanpa internet selepas laman dikemas kini.
 const CACHE="siapsedia-"+VERSION,FONTS="siapsedia-fonts",AUDIO="siapsedia-audio";
@@ -34,6 +34,7 @@ self.addEventListener("fetch",e=>{
   const r=e.request;if(r.method!=="GET")return;
   const u=new URL(r.url),font=isFont(u);
   if(u.origin!==location.origin&&!font)return;
+  if(u.pathname.endsWith(".mp4"))return; // video demo: terus dari rangkaian (permintaan separa tidak boleh disimpan dalam cache)
   e.respondWith(caches.open(font?FONTS:isAudio(u)?AUDIO:CACHE).then(async c=>{
     const hit=await c.match(r,{ignoreSearch:!font});
     const net=fetch(r).then(res=>{if(res.ok||res.type==="opaque")c.put(r,res.clone());return res}).catch(()=>null);

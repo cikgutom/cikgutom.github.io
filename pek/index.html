@@ -15,7 +15,7 @@
 <script src="../shared/siapsedia.js"></script>
 <style>
 /* Halaman beli akses app (untuk ibu bapa). TIADA harga di sini: harga hanya di ToyyibPay, supaya boleh ditukar bila-bila masa.
-   LAYOUT: lencana & cerita → 3 kad pakej → cara dapat kod → cerita → soalan lazim */
+   LAYOUT: manfaat + butang beli → gambar app → video demo → kad pakej → contoh PDF → cara dapat kod → cerita → soalan lazim */
 .wrap{max-width:960px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:grid;gap:16px}
 .card{background:var(--paper);color:var(--paperInk);border-radius:26px;padding:clamp(16px,3vw,24px);box-shadow:0 10px 0 var(--band),0 24px 40px rgba(0,0,0,.18)}
 .card h2,.card h3{margin:0 0 8px;font:800 clamp(21px,4vw,26px)/1.2 "Baloo 2",sans-serif}
@@ -37,6 +37,15 @@
 .steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:#fff3c4;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif}
 .samples{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:8px}
 .samples img{width:100%;height:auto;border-radius:10px;border:1px solid #e3eaf2;background:#fff}
+.cta{min-height:60px;width:100%;max-width:420px;border:0;border-radius:18px;background:#1b7d47;color:#fff;font:800 20px/1.2 "Baloo 2",sans-serif;cursor:pointer;padding:10px 18px;margin-top:6px}
+.ben{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:6px;font:700 16px/1.45 Nunito,sans-serif}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px;margin:0}
+.shots figure{flex:0 0 min(52vw,190px);margin:0;scroll-snap-align:start}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:480/1038;border-radius:18px;border:4px solid #14263b}
+.shots figcaption{text-align:center;font:800 14.5px/1.3 Nunito,sans-serif;margin-top:8px}
+.vid{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:0 auto;border-radius:20px;background:#2f9bdc}
+.card p.note{font-size:13px;text-align:center;margin-top:8px}
+.shots:focus-visible,.vid:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 dl.faq{margin:0;display:grid;gap:10px}dl.faq dt{font:800 16px "Baloo 2",sans-serif}dl.faq dd{margin:0;font:600 15px/1.5 Nunito,sans-serif;color:#33465c}
 dialog{border:0;border-radius:24px;padding:22px;max-width:min(92vw,380px);background:var(--paper);color:var(--paperInk)}
 dialog::backdrop{background:rgba(10,25,45,.55)}
@@ -55,9 +64,12 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
   <div class="seg" role="group" id="langGrp"><button id="langMs" lang="ms">BM</button><button id="langEn" lang="en">EN</button></div>
 </header>
 <div class="wrap">
-  <section class="card"><span class="umkm" id="badge"></span><h2 id="heroT"></h2><p id="heroS"></p></section>
+  <section class="card"><span class="umkm" id="badge"></span><h2 id="heroT"></h2><p id="heroS"></p><ul class="ben" id="ben"></ul><button class="cta" id="cta"></button></section>
+  <section class="card"><h3 id="shT"></h3><div class="shots" id="shots" tabindex="0" role="group" aria-labelledby="shT"></div></section>
+  <section class="card"><h3 id="vidT"></h3><video class="vid" id="vid" controls playsinline preload="none" poster="img/demo.jpg" src="img/demo.mp4"></video><p class="note" id="vidN"></p></section>
   <section class="packs" id="packs"></section>
   <p class="note" id="priceNote"></p>
+  <section class="card"><h3 id="bonusT"></h3><p id="bonusP"></p><div class="samples" id="samples"></div></section>
   <section class="card"><h3 id="howT"></h3><ol class="steps" id="how"></ol></section>
   <section class="card"><h3 id="stT"></h3><p id="st"></p></section>
   <section class="card"><h3 id="faqT"></h3><dl class="faq" id="faq"></dl></section>
@@ -85,28 +97,40 @@ const PK=[
   ["P","🧸",{ms:"Pakej Prasekolah",en:"Preschool Pack"},{ms:["Semua modul Prasekolah (bahasa, matematik, diri & dunia, Jawi)","Jom Baca: siri membaca fonik","17 pek lembaran PDF untuk dimuat turun & dicetak"],en:["All Preschool modules (language, maths, me & my world, Jawi)","Jom Baca phonics reading series","17 PDF worksheet packs to download & print"]}],
   ["T","🎒",{ms:"Pakej Tahun 1",en:"Year 1 Pack"},{ms:["8 subjek Tahun 1 ikut KP2027","54 topik kuiz, Matematik tanpa had soalan","BM, English, Matematik, Alam dan Manusia, Moral, PI, Bahasa Arab, PJ"],en:["8 Year 1 subjects following KP2027","54 quiz topics, unlimited Maths questions","BM, English, Maths, Alam dan Manusia, Moral, PI, Arabic, PE"]}],
   ["C","⭐",{ms:"Combo SiapSedia",en:"SiapSedia Combo"},{ms:["Semua modul Prasekolah + Jom Baca (fonik)","17 pek lembaran PDF untuk dimuat turun & dicetak (BM & English)","8 subjek Tahun 1 ikut KP2027","Untuk anak 4–7 tahun"],en:["All Preschool modules + Jom Baca (phonics)","17 PDF worksheet packs to download & print (BM & English)","8 Year 1 subjects following KP2027","For ages 4–7"]}]];
+// Gambar skrin app (img/app-<nama>.jpg) dan contoh lembaran PDF (img/<id>-<bahasa>.jpg)
+const SH=[["menu-pra","Menu Prasekolah","Preschool menu"],["surih","Surih huruf","Trace letters"],["jombaca","Jom Baca (fonik)","Jom Baca (Malay phonics)"],["t1-mat","8 subjek Tahun 1","8 Year 1 subjects"],["belon","Game belajar","Learning games"],["pdf","Lembaran PDF","PDF worksheets"]];
+const CONTOH=[["huruf","Surih huruf","Trace letters"],["nombor","Surih nombor","Trace numbers"],["sukukata","Suku kata","Syllables"],["kira","Kira & padan","Count & match"],["tambah","Tambah & tolak","Add & take away"],["sains","Sains awal","Early science"]];
 const TX={
-  ms:{title:"Beli Akses",badge:"🤝 Produk usahawan Melayu tempatan",heroT:"Buka app Kelas Cikgu Tom 🔑",heroS:"Pilih pakej, bayar dengan selamat melalui ToyyibPay (FPX), dan terima kod akses. Bayar sekali, akses seumur hidup untuk peranti keluarga anda.",
+  ms:{title:"Beli Akses",badge:"🤝 Produk usahawan Melayu tempatan",heroT:"Bantu anak bersedia ke Tahun 1, belajar sambil main 🎒",heroS:"Kelas Cikgu Tom ialah app belajar untuk anak 4–7 tahun, di telefon atau tablet.",
+    ben:["✏️ Surih huruf & nombor, membaca dan mengira","📚 8 subjek Tahun 1 ikut KP2027","🖨️ 17 pek lembaran PDF untuk dicetak","♾️ Bayar sekali, akses seumur hidup"],cta:"Dapatkan Combo",
+    shT:"📱 Tengok dalam app",vidT:"🎬 Demo 42 saat",vidN:"Suara dalam video ini dijana dengan AI.",
     dur:"✅ Akses seumur hidup",buy:"Beli di ToyyibPay",best:"Paling berbaloi",promo:"Harga promosi",priceNote:"Jumlah sebenar dipaparkan di halaman pembayaran ToyyibPay.",
     howT:"Cara dapat kod akses",how:["Pilih pakej dan bayar di ToyyibPay.","Cikgu Tom menghantar kod akses kepada anda melalui WhatsApp atau e-mel.","Buka menu utama, masukkan kod, dan mula belajar! Lembaran PDF boleh dimuat turun terus dari menu."],
-    bonusT:"🖨️ Bonus: 17 pek Lembaran PDF",bonusP:"Termasuk dalam Pakej Prasekolah dan Combo. Buka dan cetak di rumah terus dari modul Lembaran PDF.",
+    bonusT:"🖨️ Contoh lembaran PDF",bonusP:"17 pek, BM & English. Semuanya termasuk dalam Combo.",
     stT:"👋 Tentang Cikgu Tom",st:"Assalamualaikum. Saya <b>Cikgu Tom</b>, seorang guru Melayu di Malaysia. Saya membina Kelas Cikgu Tom sendiri untuk membantu anak-anak kita bersedia ke Tahun 1 dan belajar di Tahun 1. Setiap pembelian menyokong usahawan kecil tempatan dan membantu saya terus menambah modul baharu. Terima kasih kerana menyokong. 🙏",
-    faqT:"Soalan lazim",faq:[["Berapa lama kod sah?","Seumur hidup. Bayar sekali sahaja, tiada yuran tahunan. Kemas kini modul baharu juga percuma."],["Boleh guna di beberapa telefon?","Boleh, untuk peranti keluarga anda sendiri. Masukkan kod yang sama di setiap peranti. Jangan kongsi kod dengan keluarga lain."],["Perlu akaun atau log masuk?","Tidak. Kod disemak dalam peranti sahaja; tiada maklumat anak dihantar kepada sesiapa."],["Tukar telefon atau padam data pelayar?","Masukkan semula kod yang sama."],["Selepas 1 tahun?","Beli semula pakej untuk mendapat kod baharu."]],
+    faqT:"Soalan lazim",faq:[["Berapa lama kod sah?","Seumur hidup. Bayar sekali sahaja, tiada yuran tahunan. Kemas kini modul baharu juga percuma."],["Boleh guna di beberapa telefon?","Boleh, untuk peranti keluarga anda sendiri. Masukkan kod yang sama di setiap peranti. Jangan kongsi kod dengan keluarga lain."],["Perlu akaun atau log masuk?","Tidak. Kod disemak dalam peranti sahaja; tiada maklumat anak dihantar kepada sesiapa."],["Tukar telefon atau padam data pelayar?","Masukkan semula kod yang sama."],["Apa maksud label 🧪 Percubaan?","Modul Jawi & Agama, Pendidikan Islam dan Bahasa Arab masih menunggu semakan guru, jadi isinya mungkin dibetulkan. Kemas kini adalah percuma."]],
     gT:"Untuk ibu bapa sahaja",gQ:(a,b)=>`Untuk teruskan pembelian, jawab: berapa ${a} + ${b}?`,gNo:"Batal",gYes:"Teruskan",gErr:"Jawapan salah. Cuba lagi.",
     wa:p=>`Assalamualaikum Cikgu Tom, saya nak beli ${p} (akses seumur hidup).`,aHome:"Menu utama",aLang:"Bahasa"},
-  en:{title:"Buy Access",badge:"🤝 Made by a local Malay entrepreneur",heroT:"Unlock the Kelas Cikgu Tom app 🔑",heroS:"Choose a pack, pay securely via ToyyibPay (FPX), and receive an access code. Pay once, lifetime access for your family's devices.",
+  en:{title:"Buy Access",badge:"🤝 Made by a local Malay entrepreneur",heroT:"Help your child get ready for Year 1 through play 🎒",heroS:"Kelas Cikgu Tom is a learning app for ages 4–7, on a phone or tablet.",
+    ben:["✏️ Trace letters & numbers, read and count","📚 8 Year 1 subjects following KP2027","🖨️ 17 PDF worksheet packs to print","♾️ Pay once, lifetime access"],cta:"Get the Combo",
+    shT:"📱 Look inside the app",vidT:"🎬 42-second demo",vidN:"The video is in Malay. Its voice is AI-generated.",
     dur:"✅ Lifetime access",buy:"Buy on ToyyibPay",best:"Best value",promo:"Promo price",priceNote:"The final amount is shown on the ToyyibPay payment page.",
     howT:"How to get your access code",how:["Choose a pack and pay on ToyyibPay.","Cikgu Tom sends your access code by WhatsApp or e-mail.","Open the main menu, enter the code, and start learning! PDF worksheets can be downloaded straight from the menu."],
-    bonusT:"🖨️ Bonus: 17 PDF worksheet packs",bonusP:"Included in the Preschool Pack and Combo. Open and print at home straight from the PDF Worksheets module.",
+    bonusT:"🖨️ Sample PDF worksheets",bonusP:"17 packs, BM & English. All included in the Combo.",
     stT:"👋 About Cikgu Tom",st:"Assalamualaikum! I'm <b>Cikgu Tom</b>, a Malay teacher in Malaysia. I built Kelas Cikgu Tom myself to help our children get ready for, and learn in, Year 1. Every purchase supports a small local business and helps me keep adding new modules. Thank you for your support! 🙏",
-    faqT:"FAQ",faq:[["How long is the code valid?","For life. Pay once, no yearly fee. New modules are included free."],["Can I use it on several phones?","Yes, on your own family's devices. Enter the same code on each device. Please do not share it with other families."],["Do I need an account or login?","No. The code is checked on the device only; no information about your child is sent to anyone."],["New phone or cleared browser data?","Just enter the same code again."],["After 1 year?","Buy the pack again to get a new code."]],
+    faqT:"FAQ",faq:[["How long is the code valid?","For life. Pay once, no yearly fee. New modules are included free."],["Can I use it on several phones?","Yes, on your own family's devices. Enter the same code on each device. Please do not share it with other families."],["Do I need an account or login?","No. The code is checked on the device only; no information about your child is sent to anyone."],["New phone or cleared browser data?","Just enter the same code again."],["What does the 🧪 trial label mean?","The Jawi & Islamic, Pendidikan Islam and Arabic modules are still awaiting teacher review, so content may be corrected. Updates are free."]],
     gT:"For parents only",gQ:(a,b)=>`To continue, answer: what is ${a} + ${b}?`,gNo:"Cancel",gYes:"Continue",gErr:"Wrong answer. Try again.",
     wa:p=>`Assalamualaikum Cikgu Tom, I'd like to buy the ${p} (lifetime access).`,aHome:"Home",aLang:"Language"}
 };
 const $=id=>document.getElementById(id);let lang=SiapSedia.getLang(),pick=null,ans=0;
 function render(){
   const t=TX[lang];document.documentElement.lang=lang;document.title=t.title;
-  for(const k of ["title","badge","heroT","heroS","priceNote","howT","stT","faqT"])$(k).textContent=t[k];
+  for(const k of ["title","badge","heroT","heroS","priceNote","howT","stT","faqT","shT","vidT","vidN","bonusT","bonusP"])$(k).textContent=t[k];
+  const en=lang==="en"?2:1;
+  $("cta").textContent=t.cta+(PROMO?" · "+PROMO.harga:"");$("vid").setAttribute("aria-label",t.vidT);
+  $("ben").innerHTML=t.ben.map(x=>`<li>${x}</li>`).join("");
+  $("shots").innerHTML=SH.map(x=>`<figure><img src="img/app-${x[0]}.jpg" width="480" height="1038" alt="" loading="lazy"><figcaption>${x[en]}</figcaption></figure>`).join("");
+  $("samples").innerHTML=CONTOH.map(x=>`<img src="img/${x[0]}-${lang}.jpg" alt="${x[en]}" loading="lazy">`).join("");
   $("st").innerHTML=t.st;$("how").innerHTML=t.how.map(x=>`<li>${x}</li>`).join("");
   $("faq").innerHTML=t.faq.map(([q,a])=>`<dt>${q}</dt><dd>${a}</dd>`).join("");
   $("packs").innerHTML=PK.filter(([id])=>DIJUAL[id]).map(([id,ic,nm,li])=>`<div class="pk${id==="C"?" best":""}">${id==="C"?`<span class="tag">${t.best}</span>`:""}<div class="ic" aria-hidden="true">${ic}</div><b>${nm[lang]}</b>${PROMO?`<div class="pr"><b>${PROMO.harga}</b><s>${PROMO.asal[id]}</s><small>${t.promo}</small></div>`:""}<ul>${li[lang].map(x=>`<li>${x}</li>`).join("")}</ul><span class="dur">${t.dur}</span><button data-p="${id}">${t.buy}</button></div>`).join("");
@@ -120,6 +144,7 @@ function go(){const t=TX[lang];if(+$("gA").value.trim()!==ans){$("gErr").textCon
   $("gate").close();const nm=PK.find(x=>x[0]===pick)[2][lang];
   location.href=TOYYIB[pick]||`https://wa.me/${WA}?text=${encodeURIComponent(t.wa(nm))}`}
 $("packs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)ask(b.dataset.p)});
+$("cta").onclick=()=>ask("C");
 $("gNo").onclick=()=>$("gate").close();$("gYes").onclick=go;$("gA").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 $("langMs").onclick=()=>{lang="ms";SiapSedia.setLang("ms");render()};$("langEn").onclick=()=>{lang="en";SiapSedia.setLang("en");render()};
 render();
